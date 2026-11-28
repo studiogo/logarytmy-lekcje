@@ -452,7 +452,7 @@
       .kz .kb {
         display: none;
       }
-      .kz .pole:focus-within .kb {
+      .kz .kb.on {
         display: flex;
       }
       .q input,
@@ -656,6 +656,28 @@
         color: var(--mut);
         font-size: 0.8rem;
       }
+      /* czytelność: karty pytań, hierarchia, cele dotyku 44 px */
+      .q { border: 1px solid var(--line); background: var(--card2); border-radius: 14px; padding: 14px 12px; margin-top: 14px; }
+      .q .t { font-size: 1.05rem; font-weight: 600; line-height: 1.45; }
+      .q .t .qn { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 28px; border-radius: 99px; background: var(--pink); color: #160a14; font-size: 0.9rem; margin-right: 6px; vertical-align: 1px; }
+      .czyt { font-size: 0.95rem; line-height: 1.5; margin: 8px 0 6px; }
+      .znaki { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; margin: 8px 0 6px; }
+      .znaki .zt { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); font-weight: 800; margin-bottom: 2px; }
+      .zn { display: flex; align-items: baseline; gap: 10px; line-height: 1.35; }
+      .zs { flex: 0 0 44px; text-align: center; font-weight: 800; font-size: 1.05rem; color: var(--tx); background: color-mix(in srgb, var(--cyan) 16%, transparent); border-radius: 6px; padding: 1px 0; white-space: nowrap; }
+      .zo { color: var(--tx); font-size: 0.92rem; }
+      .say { line-height: 1.6; }
+      .say .znaki { margin-top: 12px; }
+      .op { gap: 8px; }
+      .op button { flex: 1 1 auto; min-height: 44px; }
+      .q button.sprawdz, .nav button, .q .hbtn, .wyslij { min-height: 44px; }
+      .kb { gap: 6px; }
+      .kb button { min-width: 44px; min-height: 44px; font-size: 1.1rem; }
+      .q input { min-height: 46px; }
+      .q .rysq { margin: 10px 0 12px; }
+      h3 { margin-top: 24px; }
+      nav.tabs { grid-template-columns: repeat(6, 1fr); gap: 4px; padding: 6px 0; }
+      nav.tabs button { font-size: 0.78rem; padding: 8px 1px; min-height: 40px; border-radius: 9px; white-space: nowrap; overflow: hidden; }
     </style>
   </head>
   <body>
@@ -2898,66 +2920,66 @@ const KARTKOWKA = {
 const ZNAKI = [
   [
     (t) => /\\\{/.test(t) || /\{\s*[^\s}]/.test(t.replace(/\\[a-zA-Z]+(\{[^}]*\})+/g, "").replace(/\^\{[^}]*\}/g, "")),
-    "{ } – klamry: w środku są elementy zbioru (albo przepis na nie)",
+    "{ } – zbiór: w środku jego elementy",
   ],
-  [(t) => /\\notin|∉/.test(t), "∉ – nie należy do zbioru (nie ma go w środku)"],
+  [(t) => /\\notin|∉/.test(t), "∉ – nie należy do (nie ma go w środku)"],
   [
     (t) => /\\in(?![a-zA-Z])|∈/.test(t.replace(/\\notin/g, "")),
-    "∈ – należy do zbioru (jest w środku)",
+    "∈ – należy do (jest w środku)",
   ],
   [
     (t) => /\\not\\subset|⊄/.test(t),
-    "⊄ – nie jest podzbiorem: nie mieści się cały w drugim zbiorze",
+    "⊄ – nie mieści się cały w",
   ],
   [
     (t) => /\\subset|⊂/.test(t.replace(/\\not\\subset/g, "")),
-    "⊂ – jest podzbiorem: cały mieści się w drugim zbiorze",
+    "⊂ – mieści się cały w (podzbiór)",
   ],
-  [(t) => /\\emptyset|∅/.test(t), "∅ – zbiór pusty: nie ma w nim nic"],
+  [(t) => /\\emptyset|∅/.test(t), "∅ – zbiór pusty, bez niczego"],
   [
     (t, w) => w.some((m) => /\\\{[^]*:[^]*\\\}/.test(m)),
-    ": – w klamrach czytasz „takich, że”; po nim stoi warunek",
+    ": – takich, że (dalej warunek)",
   ],
-  [(t) => /\\mathbb\{N\}|ℕ/.test(t), "ℕ – liczby naturalne: 0, 1, 2, 3, …"],
+  [(t) => /\\mathbb\{N\}|ℕ/.test(t), "ℕ – naturalne: 0, 1, 2, 3, …"],
   [
     (t) => /\\mathbb\{Z\}|ℤ/.test(t),
-    "ℤ – liczby całkowite: …, −2, −1, 0, 1, 2, …",
+    "ℤ – całkowite: …, −1, 0, 1, …",
   ],
   [
     (t) => /\\mathbb\{Q\}|ℚ/.test(t),
-    "ℚ – liczby wymierne: te, które da się zapisać ułamkiem",
+    "ℚ – wymierne: da się je zapisać ułamkiem",
   ],
   [
     (t) => /\\mathbb\{R\}|ℝ/.test(t),
-    "ℝ – liczby rzeczywiste: wszystkie liczby z osi",
+    "ℝ – rzeczywiste: wszystkie liczby z osi",
   ],
   [
     (t) => /\^2|²/.test(t),
-    "n² – kwadrat: liczba razy ona sama, np. 3² = 3 · 3 = 9",
+    "n² – n razy n, np. 3² = 9",
   ],
   [
     (t) => /\\sqrt|√/.test(t),
-    "√ – pierwiastek: √9 to liczba, która razy ona sama daje 9, czyli 3",
+    "√ – pierwiastek: √9 = 3, bo 3 · 3 = 9",
   ],
   [
     (t) => /\\cap|∩/.test(t),
-    "∩ – część wspólna: to, co jest w obu zbiorach naraz",
+    "∩ – część wspólna: to, co w obu",
   ],
   [
     (t) => /\\cup|∪/.test(t),
-    "∪ – suma: wszystko z obu zbiorów, każdy element raz",
+    "∪ – suma: wszystko z obu",
   ],
   [
     (t) => /\\setminus/.test(t) || /[A-ZLJ] \\ [A-Z(]/.test(t),
-    "\\ – różnica: elementy pierwszego zbioru bez tych z drugiego",
+    "\\ – bez: pierwszy zbiór bez drugiego",
   ],
   [
     (t, w) => /′/.test(t) || w.some((m) => /[A-Z)]'/.test(m)),
-    "A′ – dopełnienie: wszystko z U, czego nie ma w A",
+    "A′ – wszystko poza A",
   ],
   [
     (t, w) => w.some((m) => /(^|[^\\a-zA-Z])U([^a-zA-Z]|$)/.test(m)),
-    "U – przestrzeń: wszystko, o czym mowa w zadaniu (cały prostokąt)",
+    "U – cały prostokąt: wszystko w zadaniu",
   ],
   [
     (t, w) => w.some((m) => /</.test(m)) || /(^|\s)<\s/.test(t),
@@ -2968,19 +2990,19 @@ const ZNAKI = [
   [(t) => /\\ge(?![a-zA-Z])|≥/.test(t), "≥ – większe albo równe"],
   [
     (t) => /\\infty|∞/.test(t),
-    "∞ – nieskończoność: bez końca; przy niej nawias zawsze okrągły",
+    "∞ – bez końca; nawias przy nim zawsze ( )",
   ],
   [
     (t, w) => w.some((m) => /[\[(][^;$]*;[^$]*[\])]/.test(m)),
-    "(a; b) – przedział: wszystkie liczby od a do b; nawias okrągły – koniec nie należy, kwadratowy – należy",
+    "( [ – przedział: ( koniec nie należy, [ należy",
   ],
-  [(t) => /\\pi|π/.test(t), "π – liczba pi, około 3,14"],
+  [(t) => /\\pi|π/.test(t), "π – około 3,14"],
   [
     (t) => /\\frac/.test(t),
-    "ułamek z kreską, np. ½ to 1 podzielone na 2, czyli 0,5",
+    "½ – ułamek: 1 : 2 = 0,5",
   ],
-  [(t) => /\\cdot|·/.test(t), "· – razy (mnożenie)"],
-  [(t) => /\\approx|≈/.test(t), "≈ – w przybliżeniu, około"],
+  [(t) => /\\cdot|·/.test(t), "· – razy"],
+  [(t) => /\\approx|≈/.test(t), "≈ – około"],
 ];
 
 /* ramka z objaśnieniem znaków, które występują w podanych tekstach (HTML, z zapisem matematycznym między $) */
@@ -2991,12 +3013,11 @@ function znakiHTML(...teksty) {
     .replace(/<svg[^]*?<\/svg>/g, " ")
     .replace(/<\/?[a-zA-Z][^>]*>/g, " ");
   const w = t.match(/\$[^$]+\$/g) || [];
-  const lista = ZNAKI.filter(([test]) => test(t, w)).map(
-    ([, o]) => `<div>${o}</div>`,
-  );
-  return lista.length
-    ? `<div class="znaki"><b>Znaki tutaj:</b>${lista.join("")}</div>`
-    : "";
+  const lista = ZNAKI.filter(([test]) => test(t, w)).map(([, o]) => {
+    const k = o.indexOf(" – ");
+    return `<div class="zn"><span class="zs">${o.slice(0, k)}</span><span class="zo">${o.slice(k + 3)}</span></div>`;
+  });
+  return lista.length ? `<div class="znaki"><div class="zt">Znaki</div>${lista.join("")}</div>` : "";
 }
 
 const CZ_REL =
@@ -3325,7 +3346,7 @@ const CZYT = {
         d.className = "q";
         d.dataset.id = id;
         const zrob = pam.get("q:" + id) === "1";
-        let h = `<div class="t"><b>${nr}.</b> ${q.t}</div>`;
+        let h = `<div class="t"><b class="qn">${nr}</b> ${q.t}</div>`;
         const cz = q.cz || CZYT[id];
         if (cz) h += `<div class="czyt"><b>Czytasz:</b> ${cz}</div>`;
         h += znakiHTML(q.t, (q.opcje || []).join(" "), cz);
@@ -3472,6 +3493,10 @@ const CZYT = {
         );
         sec.appendChild(s);
         s.querySelectorAll("textarea[data-k]").forEach((t) => {
+          t.addEventListener("focus", () => {
+            s.querySelectorAll(".kz .kb.on").forEach((k) => k.classList.remove("on"));
+            t.parentElement.querySelector(".kb").classList.add("on");
+          });
           t.parentElement.querySelectorAll(".kb button").forEach((b) => {
             b.addEventListener("pointerdown", (e) => e.preventDefault());
             b.onclick = () => {
@@ -3530,7 +3555,7 @@ const CZYT = {
         ["d1", "Dzień 1"],
         ["d2", "Dzień 2"],
         ["d3", "Dzień 3"],
-        ["kart", "Kartkówka"],
+        ["kart", "Test"],
         ["sciaga", "Ściąga"],
       ];
       function start() {
