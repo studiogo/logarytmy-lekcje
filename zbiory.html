@@ -983,6 +983,18 @@ const M = String.raw;
 const TN = ["Tak", "Nie"];
 const REL = [M`$A \subset B$`, M`$B \subset A$`, "żadne z nich"];
 const GARAZ = ["🏎️ sportowe", "🚙 terenówka", "🏍️ motor"];
+/* zapis {n ∈ ℕ : n² < 30} rozłożony na kawałki; k = ile kawałków już wyjaśnionych */
+const KAW = [
+  { z: "{", o: "zbiór (worek) liczb", k: KOL.wyn },
+  { z: "n", o: "„jakaś liczba”, puste miejsce na liczbę", k: KOL.A },
+  { z: "∈ ℕ", o: "z liczb naturalnych: 0, 1, 2, 3…", k: KOL.C },
+  { z: ":", o: "takich, że", k: KOL.tx },
+  { z: "n² < 30", o: "n · n jest mniejsze od 30", k: KOL.B },
+  { z: "}", o: "koniec zbioru", k: KOL.wyn },
+];
+const ZAPIS = (k) =>
+  `<div style="text-align:center;font-weight:800;font-size:1.55rem;line-height:1.3;white-space:nowrap;margin:6px 0 12px">${KAW.map((c, i) => `<span style="color:${i < k ? c.k : "#4a4a7a"};${i === k - 1 ? "text-decoration:underline;text-underline-offset:6px" : ""}">${c.z}</span>`).join(" ")}</div>` +
+  (k ? `<div style="display:flex;flex-direction:column;gap:5px">${KAW.slice(0, k).map((c, i) => `<div style="display:flex;gap:10px;align-items:baseline${i === k - 1 ? ";font-weight:700" : ""}"><span style="color:${c.k};font-weight:800;font-size:1.1rem;min-width:84px;text-align:right">${c.z}</span><span>${c.o}</span></div>`).join("")}</div>` : "");
 const A5 = () => worek({ n: "A", el: ["−5", "−1", "0", "3", "9"], k: KOL.B });
 
 DNI.push({
@@ -995,7 +1007,7 @@ DNI.push({
     {
       tytul: "Zbiór to garaż",
       wstep:
-        "Zbiór to po prostu zestaw rzeczy. Liczy się tylko jedno: co jest w środku.",
+        "Zbiór to grupa rzeczy, o której da się powiedzieć jedno: ta rzecz do niej należy albo nie należy. Każda rzecz w zbiorze to jego element.",
       tablica: [
         {
           r: () => worek({ n: "G", el: GARAZ, k: KOL.A, pod: "Garaż Lucii" }),
@@ -1005,6 +1017,10 @@ DNI.push({
           r: () =>
             worek({ n: "G", el: GARAZ, k: KOL.A, pod: "G = {🏎️, 🚙, 🏍️}" }),
           s: "Zbiór oznaczasz wielką literą. Elementy wypisujesz w nawiasie klamrowym { }, po przecinku.",
+        },
+        {
+          r: () => worek({ n: "A", el: ["2", "4", "6"], k: KOL.B, pod: M`$A = \{2, 4, 6\}$` }),
+          s: M`Zbiór może składać się z czegokolwiek: aut, ludzi, liter. W matematyce prawie zawsze to <b>liczby</b>. $A = \{2, 4, 6\}$ czytasz: „zbiór $A$, w którym są liczby 2, 4 i 6, i nic więcej”. Liczba 2 to element tego zbioru, liczby 5 w nim nie ma.`,
         },
         {
           r: () =>
@@ -1102,10 +1118,38 @@ DNI.push({
       ],
     },
     {
-      tytul: "Warunek to bramka",
+      tytul: "Zapis z warunkiem: jak go przeczytać",
       wstep:
-        "Zamiast wypisywać elementy, możesz podać warunek. Wtedy trzeba umieć przejść od warunku do listy.",
+        "Najważniejszy zapis tego działu. Wygląda jak szyfr, więc rozbieramy go na kawałki, znak po znaku.",
       tablica: [
+        {
+          r: () => ZAPIS(0),
+          s: "Długiego zbioru nie da się wypisać w całości, więc zamiast listy podaje się <b>przepis</b>, jakie liczby do niego należą. Tak wygląda taki przepis. To zwykłe zdanie zapisane skrótami. Czytasz je od lewej, kawałek po kawałku.",
+        },
+        {
+          r: () => ZAPIS(1),
+          s: "Klamry { } już znasz: to worek, czyli zbiór. Wszystko między nimi mówi, jakie liczby wrzucamy do worka.",
+        },
+        {
+          r: () => ZAPIS(2),
+          s: "Litera n to „jakaś liczba”. To puste miejsce, w które będziesz po kolei wstawiać liczby: 0, 1, 2… Jak słowo „gracz” w regulaminie gry: „każdy gracz, który ma 16 lat, może wejść”. Zamiast n może stać x albo inna litera, znaczy to samo.",
+        },
+        {
+          r: () => ZAPIS(3),
+          s: "∈ ℕ czytasz „należy do liczb naturalnych”. Mówi, skąd bierzesz liczby do sprawdzania: 0, 1, 2, 3 i tak dalej. Bez ujemnych i bez ułamków.",
+        },
+        {
+          r: () => ZAPIS(4),
+          s: "Dwukropek czytasz „takich, że”. Po nim zawsze stoi warunek.",
+        },
+        {
+          r: () => ZAPIS(5),
+          s: "n² to n razy n (kwadrat liczby). Na przykład 3² = 3 · 3 = 9. Zapis n² < 30 znaczy: kwadrat tej liczby jest mniejszy od 30. To jest warunek, czyli bramka, przez którą liczba musi przejść.",
+        },
+        {
+          r: () => ZAPIS(6) + wzor("„Zbiór wszystkich liczb naturalnych, których kwadrat jest mniejszy od 30”", KOL.wyn),
+          s: "Złożone razem: „zbiór wszystkich liczb naturalnych, których kwadrat jest mniejszy od 30”. Polecenie <b>wypisz elementy</b> znaczy: podaj wszystkie liczby, które pasują, w klamrach, po przecinku. Na następnych krokach znajdziesz je bramką.",
+        },
         {
           r: () =>
             bramka({
@@ -1113,7 +1157,7 @@ DNI.push({
               war: M`$n^2 < 30$`,
               l: [0, 1, 2, 3, 4, 5, 6].map((v) => ({ v })),
             }),
-          s: M`Zbiór można opisać <b>warunkiem</b>. To jak bramka przed klubem w grze: wchodzi tylko ten, kto spełnia warunek. Zapis $\{n \in \mathbb{N} : n^2 < 30\}$ czytasz: „liczby $n$ z naturalnych, takie że $n^2 < 30$”. Dwukropek znaczy „takie, że”. Sprawdzasz liczby od zera w górę, aż wyjdzie za dużo.`,
+          s: M`Teraz szukasz tych liczb. Warunek działa jak bramka przed klubem w grze: wchodzi tylko ten, kto go spełnia. Bierzesz liczby naturalne od zera w górę i każdą sprawdzasz: czy jej kwadrat jest mniejszy od 30?`,
         },
         {
           r: () =>
@@ -1197,20 +1241,27 @@ DNI.push({
       ],
       sprawdz: [
         {
-          t: M`Wypisz elementy zbioru $\{n \in \mathbb{N} : n^2 < 10\}$.`,
+          t: M`Jak czytasz zapis $\{n \in \mathbb{N} : n^2 < 10\}$?`,
+          typ: "wybor",
+          opcje: ["liczby naturalne mniejsze od 10", "liczby naturalne, których kwadrat jest mniejszy od 10", "liczba n jest mniejsza od 10 do kwadratu"],
+          a: "liczby naturalne, których kwadrat jest mniejszy od 10",
+          why: M`$n \in \mathbb{N}$ to „liczba naturalna”, dwukropek to „takich, że”, a $n^2 < 10$ to „kwadrat liczby jest mniejszy od 10”. Warunek dotyczy kwadratu, nie samej liczby.`,
+        },
+        {
+          t: M`Wypisz elementy zbioru $\{n \in \mathbb{N} : n^2 < 10\}$, czyli wszystkie liczby naturalne (0, 1, 2…), których kwadrat jest mniejszy od 10.`,
           typ: "zbior",
           a: "0, 1, 2, 3",
           why: M`$3^2 = 9 < 10$, ale $4^2 = 16$.`,
         },
         {
-          t: M`Wypisz elementy zbioru $\{x \in \mathbb{Z} : x^2 < 10\}$.`,
+          t: M`Wypisz elementy zbioru $\{x \in \mathbb{Z} : x^2 < 10\}$, czyli wszystkie liczby całkowite (także ujemne), których kwadrat jest mniejszy od 10.`,
           typ: "zbior",
           a: "-3, -2, -1, 0, 1, 2, 3",
           hint: M`Teraz bierzesz też liczby ujemne. $(-3)^2 = 9$.`,
           why: "Te same liczby co wyżej i do tego ich ujemne odpowiedniki.",
         },
         {
-          t: M`Wypisz elementy zbioru $\{x \in \mathbb{R} : x^2 = 7\}$.`,
+          t: M`Wypisz elementy zbioru $\{x \in \mathbb{R} : x^2 = 7\}$, czyli wszystkie liczby, których kwadrat jest równy 7.`,
           typ: "zbior",
           a: "-√7, √7",
           why: M`$(\sqrt7)^2 = 7$ i $(-\sqrt7)^2 = 7$. Znak pierwiastka wpiszesz przyciskiem √.`,
@@ -2642,21 +2693,21 @@ const MAPA = `<div class="mapa">
   <p class="lead">Cały temat to jeden łańcuch. Każdy krok korzysta z poprzedniego. Nie musisz tego teraz rozumieć: wracaj tu po każdym dniu i sprawdzaj, ile już znasz.</p>
   ${KROK("dzień 1", KOL.A, "<b>Zbiór</b> to zestaw elementów. Liczy się tylko, co jest w środku.")}
   ${STRZ("pytasz o jeden element")}
-  ${KROK("dzień 1", KOL.A, M`<b>Należenie:</b> $x \in A$ albo $x \notin A$`)}
+  ${KROK("dzień 1", KOL.A, "<b>Należenie:</b> czy dana rzecz jest w zbiorze, czy jej nie ma")}
   ${STRZ("zamiast listy podajesz warunek")}
-  ${KROK("dzień 1", KOL.A, M`<b>Zbiór z warunku:</b> $\{x \in \mathbb{Z} : x^2 < 10\}$`)}
+  ${KROK("dzień 1", KOL.A, "<b>Zbiór opisany warunkiem:</b> np. „liczby całkowite, których kwadrat jest mniejszy od 10”. Skrótowego zapisu nauczysz się w dniu 1.")}
   ${STRZ("pytasz o cały zbiór: czy każdy element A jest w B?")}
-  ${KROK("dzień 1", KOL.A, M`<b>Podzbiór</b> $A \subset B$. W obie strony: zbiory równe.`)}
+  ${KROK("dzień 1", KOL.A, "<b>Podzbiór:</b> cały jeden zbiór mieści się w drugim. Gdy mieści się w obie strony, zbiory są równe.")}
   ${STRZ("z dwóch zbiorów robisz nowy")}
-  ${KROK("dzień 2", KOL.B, M`<b>Działania:</b> $\cap$ (i), $\cup$ (lub), $\setminus$ (bez), $A'$ (wszystko poza A)`)}
+  ${KROK("dzień 2", KOL.B, "<b>Działania:</b> część wspólna (to, co w obu), suma (wszystko z obu), różnica (jeden bez drugiego), dopełnienie (wszystko poza zbiorem)")}
   ${STRZ("zbiory liczb rysujesz na osi")}
   ${KROK("dzień 3", KOL.C, "<b>Oś liczbowa:</b> każda liczba ma swój punkt")}
   ${STRZ("warunek z nierównością daje kawałek osi")}
-  ${KROK("dzień 3", KOL.C, M`<b>Przedział:</b> $(a; b)$, $[a; b]$, $(a; \infty)$… To też zbiór!`)}
+  ${KROK("dzień 3", KOL.C, "<b>Przedział:</b> wszystkie liczby na kawałku osi, np. od −2 do 3. To też zbiór!")}
   ${STRZ("dwa warunki naraz to część wspólna z dnia 2")}
-  ${KROK("dzień 3", KOL.C, M`$-2 < x < 3$ to $(-2; \infty) \cap (-\infty; 3) = (-2; 3)$`)}
+  ${KROK("dzień 3", KOL.C, "„większe od −2 i mniejsze od 3” to dwa warunki naraz, czyli przedział od −2 do 3")}
   ${STRZ("na przedziale liczysz")}
-  ${KROK("dzień 3", KOL.C, M`liczysz liczby całkowite w środku, długość $b - a$ i środek $\frac{a + b}{2}$; z odległości od punktu robisz przedział`)}
+  ${KROK("dzień 3", KOL.C, "liczysz, ile jest w nim liczb całkowitych, jaka jest jego długość i gdzie jest środek; z odległości od punktu robisz przedział")}
 </section>
 </div>`;
 
