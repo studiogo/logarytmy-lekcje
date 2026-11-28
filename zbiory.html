@@ -1,0 +1,3307 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zbiory i przedziały: 3 dni do kartkówki</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    ></script>
+    <style>
+      :root {
+        --bg: #0f0f1e;
+        --card: #1a1a33;
+        --card2: #222244;
+        --tx: #f2f2fa;
+        --mut: #a6a6c8;
+        --line: #34345c;
+        --pink: #ff4fa3;
+        --cyan: #2ee6f0;
+        --vio: #b48cff;
+        --yel: #ffd84d;
+        --ok: #3ee08f;
+        --bad: #ff5c6c;
+        --org: #ff9b45;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          17px/1.55 -apple-system,
+          system-ui,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 0 14px 40px;
+      }
+      .hero {
+        background: linear-gradient(
+          160deg,
+          #ff4fa3 0%,
+          #ff9b45 45%,
+          #7c4dff 100%
+        );
+        color: #14051a;
+        padding: 22px 18px 18px;
+        border-radius: 0 0 22px 22px;
+        margin: 0 -14px 12px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 1.75rem;
+        line-height: 1.1;
+        font-weight: 900;
+        font-style: italic;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+      }
+      .hero p {
+        margin: 6px 0 0;
+        font-weight: 600;
+      }
+      nav.tabs {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 8px 0;
+      }
+      nav.tabs button {
+        font: 600 0.95rem/1.2 inherit;
+        padding: 9px 4px;
+        border-radius: 10px;
+        border: 2px solid var(--line);
+        background: var(--card);
+        color: var(--tx);
+      }
+      nav.tabs button.on {
+        border-color: var(--pink);
+        background: color-mix(in srgb, var(--pink) 22%, var(--card));
+      }
+      nav.tabs button .ptk {
+        color: var(--ok);
+      }
+      .tabsec {
+        display: none;
+      }
+      .tabsec.on {
+        display: block;
+      }
+      h2 {
+        font-size: 1.3rem;
+        margin: 0 0 0.4em;
+      }
+      h3 {
+        font-size: 1.08rem;
+        margin: 18px 0 6px;
+        color: var(--cyan);
+      }
+      section.cz {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px;
+        margin: 0 0 18px;
+      }
+      .dzien-head {
+        background: var(--card2);
+        border: 2px solid var(--vio);
+        border-radius: 16px;
+        padding: 14px;
+        margin: 6px 0 18px;
+      }
+      .dzien-head .meta {
+        color: var(--mut);
+        font-size: 0.92rem;
+      }
+      .nr {
+        display: inline-block;
+        background: var(--pink);
+        color: #160a14;
+        border-radius: 99px;
+        padding: 1px 11px;
+        font-size: 0.85rem;
+        font-weight: 800;
+        margin-bottom: 6px;
+      }
+      .lead {
+        color: var(--mut);
+      }
+      .box {
+        border-left: 4px solid var(--yel);
+        padding: 6px 12px;
+        margin: 12px 0;
+        background: color-mix(in srgb, var(--yel) 9%, transparent);
+        border-radius: 0 8px 8px 0;
+      }
+      .board-wrap {
+        margin: 10px 0 4px;
+      }
+      .board {
+        background: #0b0b18;
+        border: 2px solid transparent;
+        border-radius: 14px;
+        background-image:
+          linear-gradient(#0b0b18, #0b0b18),
+          linear-gradient(120deg, var(--pink), var(--cyan));
+        background-origin: border-box;
+        background-clip: padding-box, border-box;
+        padding: 10px;
+        min-height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .scr {
+        width: 100%;
+      }
+      .scr.nowa {
+        animation: poj 0.45s ease;
+      }
+      @keyframes poj {
+        from {
+          opacity: 0.15;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .say {
+        background: var(--card2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin-top: 8px;
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .nav button {
+        font: 700 1rem inherit;
+        padding: 10px 18px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--pink);
+        color: #160a14;
+      }
+      .nav button.wst {
+        background: var(--card2);
+        color: var(--tx);
+        border: 2px solid var(--line);
+      }
+      .nav button:disabled {
+        opacity: 0.3;
+      }
+      .nav .ile {
+        color: var(--mut);
+        font-size: 0.9rem;
+      }
+      svg.rys {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      svg.mini {
+        display: inline-block;
+        vertical-align: middle;
+      }
+      .pod {
+        text-align: center;
+        margin-top: 6px;
+        font-size: 1.02rem;
+      }
+      .wzor {
+        text-align: center;
+        font-size: 1.25rem;
+        margin: 8px 0;
+        font-weight: 700;
+      }
+      .karta {
+        border: 2px solid var(--k);
+        border-radius: 12px;
+        padding: 8px 10px;
+        margin: 6px 0;
+        background: color-mix(in srgb, var(--k) 9%, transparent);
+      }
+      .rzad {
+        display: flex;
+        gap: 8px;
+      }
+      .rzad > * {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      .worek-wrap {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: center;
+      }
+      .worek {
+        position: relative;
+        border: 3px solid var(--k);
+        border-radius: 50%/42%;
+        padding: 30px 16px 22px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 7px;
+        min-height: 118px;
+        min-width: 150px;
+        max-width: 100%;
+        background: color-mix(in srgb, var(--k) 8%, transparent);
+      }
+      .worek .wn {
+        position: absolute;
+        top: 6px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-weight: 900;
+        color: var(--k);
+        font-size: 1.15rem;
+      }
+      .chip {
+        display: inline-block;
+        background: var(--card2);
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        padding: 3px 8px;
+        font-size: 0.98rem;
+        white-space: nowrap;
+      }
+      .chip.zle {
+        border-color: var(--bad);
+        color: var(--bad);
+      }
+      .poza {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .pusto {
+        color: var(--mut);
+        font-style: italic;
+      }
+      .bramka {
+        width: 100%;
+      }
+      .bh {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 10px;
+        font-size: 0.95rem;
+        margin-bottom: 8px;
+      }
+      .bh b {
+        color: var(--yel);
+      }
+      .bl {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+      }
+      .bk {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 52px;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 3px 5px;
+        background: var(--card);
+      }
+      .bk b {
+        font-size: 1.1rem;
+      }
+      .bk small {
+        font-size: 0.75rem;
+        color: var(--mut);
+        white-space: nowrap;
+      }
+      .bk i {
+        font-style: normal;
+        font-weight: 900;
+      }
+      .bk.ok {
+        border-color: var(--ok);
+      }
+      .bk.ok i {
+        color: var(--ok);
+      }
+      .bk.zle {
+        border-color: var(--bad);
+        opacity: 0.75;
+      }
+      .bk.zle i {
+        color: var(--bad);
+      }
+      .bw {
+        text-align: center;
+        margin-top: 10px;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--yel);
+      }
+      .pary {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .pr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+      }
+      .pl {
+        color: var(--mut);
+        font-size: 0.85rem;
+        min-width: 84px;
+      }
+      .pp {
+        border: 2px solid var(--line);
+        border-radius: 9px;
+        padding: 2px 8px;
+      }
+      .pp.nowe {
+        border-color: var(--yel);
+        color: var(--yel);
+      }
+      .tb {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.88rem;
+        margin: 6px 0;
+      }
+      .tb th,
+      .tb td {
+        border: 1px solid var(--line);
+        padding: 5px 4px;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .tb th {
+        font-size: 0.78rem;
+        color: var(--mut);
+        font-weight: 600;
+      }
+      .q {
+        border-top: 1px dashed var(--line);
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+      .q .t {
+        margin-bottom: 8px;
+      }
+      .q .in {
+        display: flex;
+        gap: 8px;
+      }
+      .kz .kb {
+        display: none;
+      }
+      .kz .pole:focus-within .kb {
+        display: flex;
+      }
+      .q input,
+      .kz textarea {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 1.05rem;
+        padding: 9px 10px;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        background: #0b0b18;
+        color: var(--tx);
+      }
+      .q input:focus,
+      .kz textarea:focus {
+        outline: none;
+        border-color: var(--cyan);
+      }
+      .q button.sprawdz {
+        flex: 0 0 auto;
+        font: 700 1rem inherit;
+        padding: 9px 14px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--cyan);
+        color: #06222a;
+      }
+      .kb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 6px;
+      }
+      .kb button {
+        font: 600 1.05rem/1 inherit;
+        min-width: 38px;
+        padding: 7px 6px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--card2);
+        color: var(--tx);
+      }
+      .op {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .op button {
+        font: 600 1rem/1.3 inherit;
+        padding: 8px 12px;
+        border-radius: 10px;
+        border: 2px solid var(--line);
+        background: var(--card2);
+        color: var(--tx);
+        text-align: left;
+      }
+      .op button.ok {
+        border-color: var(--ok);
+        color: var(--ok);
+      }
+      .op button.bad {
+        border-color: var(--bad);
+        color: var(--bad);
+      }
+      .q .fb {
+        margin-top: 8px;
+        display: none;
+      }
+      .q .fb.ok {
+        display: block;
+        color: var(--ok);
+      }
+      .q .fb.bad {
+        display: block;
+        color: var(--bad);
+      }
+      .q .fb .why {
+        color: var(--tx);
+        display: block;
+        margin-top: 4px;
+      }
+      .q .hbtn {
+        font: 600 0.95rem inherit;
+        background: transparent;
+        color: var(--yel);
+        border: 2px solid var(--yel);
+        border-radius: 10px;
+        margin: 0 0 8px;
+        padding: 5px 12px;
+      }
+      .hint {
+        display: none;
+        border-left: 4px solid var(--yel);
+        padding: 6px 12px;
+        margin: 0 0 8px;
+        background: color-mix(in srgb, var(--yel) 9%, transparent);
+        border-radius: 0 8px 8px 0;
+      }
+      .hint.on {
+        display: block;
+      }
+      .q .rysq {
+        margin: 4px 0 10px;
+      }
+      .odp {
+        display: none;
+        margin-top: 6px;
+        color: var(--yel);
+        font-size: 0.95rem;
+      }
+      .postep {
+        font-weight: 800;
+        color: var(--ok);
+        margin-top: 6px;
+      }
+      .ksiazka {
+        background: var(--card2);
+        border: 2px dashed var(--org);
+        border-radius: 14px;
+        padding: 12px 14px;
+      }
+      .ksiazka li {
+        margin: 4px 0;
+      }
+      .mapa .krok {
+        background: var(--card);
+        border: 2px solid var(--k);
+        border-radius: 14px;
+        padding: 10px 12px;
+      }
+      .mapa .krok b {
+        color: var(--k);
+      }
+      .mapa .strz {
+        text-align: center;
+        color: var(--mut);
+        font-size: 0.92rem;
+        padding: 4px 0;
+      }
+      .mapa .strz span {
+        display: block;
+        font-size: 1.3rem;
+        line-height: 1;
+        color: var(--tx);
+      }
+      .kz {
+        border-top: 1px dashed var(--line);
+        padding-top: 12px;
+        margin-top: 12px;
+      }
+      .kz .pole {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        margin: 6px 0;
+      }
+      .kz .pole .pl2 {
+        min-width: 26px;
+        font-weight: 700;
+        padding-top: 9px;
+      }
+      .kz textarea {
+        width: 100%;
+        min-height: 44px;
+        resize: vertical;
+        font-family: inherit;
+      }
+      .wyslij {
+        font: 800 1.05rem inherit;
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--pink);
+        color: #160a14;
+        width: 100%;
+        margin-top: 14px;
+      }
+      #kart-tekst {
+        width: 100%;
+        min-height: 160px;
+        margin-top: 10px;
+        display: none;
+        background: #0b0b18;
+        color: var(--tx);
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 8px;
+        font:
+          14px/1.4 ui-monospace,
+          monospace;
+      }
+      .katex {
+        font-size: 1.06em;
+      }
+      .wszystko .krokdruk {
+        border-top: 1px solid var(--line);
+        margin-top: 10px;
+        padding-top: 8px;
+      }
+      .wszystko .krokdruk .ilek {
+        color: var(--mut);
+        font-size: 0.8rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="hero">
+        <h1>Zbiory i przedziały</h1>
+        <p>3 dni do kartkówki · podręcznik str. 62–73</p>
+      </div>
+      <nav class="tabs" id="tabs"></nav>
+      <div id="tresc"></div>
+    </main>
+    <script>
+/* Rysunki do programu „Zbiory i przedziały”: diagramy Venna, oś liczbowa, zbiory w zbiorach, worek z elementami, bramka warunku, pary i tabele. Każda funkcja zwraca HTML albo SVG jako tekst; dane lekcji wołają je leniwie (przez funkcję), żeby każdy rysunek dostał własne identyfikatory. */
+
+const KOL = {
+  A: "#2ee6f0",
+  B: "#ff4fa3",
+  C: "#b48cff",
+  wyn: "#ffd84d",
+  ok: "#3ee08f",
+  zle: "#ff5c6c",
+  tx: "#f2f2fa",
+  mut: "#a6a6c8",
+  linia: "#4a4a7a",
+  tlo: "#14142a",
+};
+let _uid = 0;
+
+/* geometria diagramów: dwa koła, dwa koła rozłączne, trzy koła */
+const GEO = {
+  2: {
+    w: 340,
+    h: 210,
+    u: { x: 8, y: 8, w: 324, h: 194 },
+    c: [
+      { n: "A", x: 128, y: 110, r: 74 },
+      { n: "B", x: 212, y: 110, r: 74 },
+    ],
+    lab: { A: [48, 34], B: [292, 34] },
+  },
+  r: {
+    w: 340,
+    h: 190,
+    u: { x: 8, y: 8, w: 324, h: 174 },
+    c: [
+      { n: "A", x: 92, y: 98, r: 64 },
+      { n: "B", x: 248, y: 98, r: 64 },
+    ],
+    lab: { A: [30, 28], B: [310, 28] },
+  },
+  3: {
+    w: 340,
+    h: 262,
+    u: { x: 8, y: 8, w: 324, h: 246 },
+    c: [
+      { n: "A", x: 132, y: 98, r: 68 },
+      { n: "B", x: 208, y: 98, r: 68 },
+      { n: "C", x: 170, y: 164, r: 68 },
+    ],
+    lab: { A: [44, 34], B: [296, 34], C: [262, 238] },
+  },
+};
+
+/* rozmieszcza napisy w kawałkach diagramu: siatka punktów, każdy punkt dostaje klucz kawałka (np. "AB", "0" = poza kołami),
+   potem wybór punktów jak najdalej od siebie i od krawędzi */
+function rozmiesc(g, el, skip) {
+  const pts = {};
+  for (let y = g.u.y + 12; y <= g.u.y + g.u.h - 12; y += 5)
+    for (let x = g.u.x + 14; x <= g.u.x + g.u.w - 14; x += 5) {
+      let k = "";
+      let m = 99;
+      const mr = Math.min(x - g.u.x, g.u.x + g.u.w - x, y - g.u.y, g.u.y + g.u.h - y);
+      for (const c of g.c) {
+        const d = Math.hypot(x - c.x, y - c.y);
+        if (d < c.r) k += c.n;
+        m = Math.min(m, Math.abs(d - c.r));
+      }
+      if (!k) k = "0";
+      if (m < 15 || mr < 17) continue;
+      if (skip.some(([sx, sy]) => Math.hypot(x - sx, y - sy) < 24)) continue;
+      (pts[k] = pts[k] || []).push({ x, y, m });
+    }
+  const out = [];
+  for (const [k, items] of Object.entries(el)) {
+    const cand = pts[k] || [];
+    const wyb = [];
+    for (const t of items) {
+      let best = null,
+        bs = -1;
+      for (const p of cand) {
+        const dmin = wyb.length
+          ? Math.min(
+              ...wyb.map((q) => Math.hypot((p.x - q.x) / 1.4, p.y - q.y)),
+            )
+          : 1e9;
+        const s = Math.min(dmin, p.m * 2.2);
+        if (s > bs) {
+          bs = s;
+          best = p;
+        }
+      }
+      if (best) {
+        wyb.push(best);
+        out.push({ x: best.x, y: best.y, t });
+      }
+    }
+  }
+  return out;
+}
+
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+/* diagram Venna. o.zb: "AB" albo "ABC"; o.rozl: koła rozłączne; o.el: {A:[...], AB:[...], B:[...], "0":[...]};
+   o.pok: kawałki do zażółcenia; o.nazwy: {A:"L"} napisy przy kołach; o.U: napis przestrzeni; o.duze: duże liczby; o.mini: ikonka */
+function venn(o = {}) {
+  const typ = o.rozl ? "r" : (o.zb || "AB").length === 3 ? 3 : 2;
+  const g = GEO[typ];
+  const id = ++_uid;
+  const pok = o.pok || [];
+  const el = o.el || {};
+  const nazwy = o.nazwy || {};
+  let defs = "",
+    fill = "";
+  for (const c of g.c)
+    defs += `<clipPath id="k${id}${c.n}"><circle cx="${c.x}" cy="${c.y}" r="${c.r}"/></clipPath>`;
+  for (const key of pok) {
+    const czarne = g.c
+      .filter((c) => !key.includes(c.n))
+      .map((c) => `<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="#000"/>`)
+      .join("");
+    defs += `<mask id="m${id}${key}" maskUnits="userSpaceOnUse" x="0" y="0" width="${g.w}" height="${g.h}"><rect x="0" y="0" width="${g.w}" height="${g.h}" fill="#fff"/>${czarne}</mask>`;
+    let r = `<rect x="${g.u.x}" y="${g.u.y}" width="${g.u.w}" height="${g.u.h}" rx="10" fill="${KOL.wyn}" fill-opacity="0.55" mask="url(#m${id}${key})"/>`;
+    for (const c of g.c)
+      if (key.includes(c.n)) r = `<g clip-path="url(#k${id}${c.n})">${r}</g>`;
+    fill += r;
+  }
+  const kola = g.c
+    .map(
+      (c) =>
+        `<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="${KOL[c.n]}" fill-opacity="0.07" stroke="${KOL[c.n]}" stroke-width="${o.mini ? 5 : 3}"/>`,
+    )
+    .join("");
+  let napisy = "";
+  for (const c of g.c) {
+    const [lx, ly] = g.lab[c.n];
+    napisy += `<text x="${lx}" y="${ly}" fill="${KOL[c.n]}" font-size="${o.mini ? 46 : 19}" font-weight="800" text-anchor="middle" dominant-baseline="middle">${esc(nazwy[c.n] || c.n)}</text>`;
+  }
+  if (!o.mini) {
+    const uTxt = o.U || "U";
+    napisy += `<text x="${g.w / 2}" y="${g.u.y + 17}" fill="${KOL.mut}" font-size="14" font-weight="700" text-anchor="middle">${esc(uTxt)}</text>`;
+    const skip = [...Object.values(g.lab)];
+    for (let dx = -uTxt.length * 4.3; dx <= uTxt.length * 4.3; dx += 10) skip.push([g.w / 2 + dx, g.u.y + 14]);
+    for (const it of rozmiesc(g, el, skip)) {
+      const fs = o.fs || (o.duze ? 24 : 16);
+      napisy += `<text x="${it.x}" y="${it.y}" fill="${KOL.tx}" font-size="${fs}" font-weight="700" text-anchor="middle" dominant-baseline="middle">${esc(it.t)}</text>`;
+    }
+  }
+  const styl = o.mini ? ` style="width:${o.mini}px"` : "";
+  return `<svg class="rys${o.mini ? " mini" : ""}" viewBox="0 0 ${g.w} ${g.h}"${styl} role="img"><defs>${defs}</defs><rect x="${g.u.x}" y="${g.u.y}" width="${g.u.w}" height="${g.u.h}" rx="10" fill="${KOL.tlo}" stroke="${KOL.linia}" stroke-width="2"/>${fill}${kola}${napisy}</svg>`;
+}
+
+/* liczba do napisu: polski minus i przecinek */
+function fmt(v) {
+  if (v === Infinity) return "∞";
+  if (v === -Infinity) return "−∞";
+  const s = Number.isInteger(v)
+    ? String(v)
+    : String(Math.round(v * 100) / 100).replace(".", ",");
+  return s.replace("-", "−");
+}
+
+/* oś liczbowa. o.od, o.do: zakres; o.co: odstęp kresek; o.etyk: "all" albo lista wartości / {v,t};
+   o.pas: [{a, b, la, lb ("o" puste, "c" pełne), k: kolor, y: poziom nad osią, t: napis}]; o.pkt: [{x, t, k, typ}];
+   o.kropki: liczby całkowite zaznaczone kropkami; o.luk: [{a, b, t}] strzałki nad osią */
+function os(o) {
+  const W = 340,
+    L = 18,
+    R = W - 24;
+  const poz = Math.max(0, ...(o.pas || []).map((p) => p.y || 0), o.luk ? 2 : 0);
+  const gora =
+    (o.pkt && o.pkt.some((p) => p.t) ? 22 : 8) +
+    (o.kropki ? 18 : 0) +
+    (o.pkt && o.pkt.some((p) => p.wyzej) ? 16 : 0);
+  const H = gora + 30 + poz * 28 + 22;
+  const yA = H - 24;
+  const lo = o.od,
+    hi = o.do,
+    co = o.co || 1;
+  const X = (v) =>
+    v === -Infinity
+      ? L - 6
+      : v === Infinity
+        ? R + 8
+        : L + ((v - lo) / (hi - lo)) * (R - L);
+  let s = "";
+  s += `<line x1="${L - 10}" y1="${yA}" x2="${R + 12}" y2="${yA}" stroke="${KOL.mut}" stroke-width="2"/>`;
+  s += `<polygon points="${R + 18},${yA} ${R + 8},${yA - 5} ${R + 8},${yA + 5}" fill="${KOL.mut}"/>`;
+  const etyk = o.etyk || "all";
+  for (let v = lo; v <= hi + 1e-9; v += co) {
+    const vv = Math.round(v * 1000) / 1000;
+    s += `<line x1="${X(vv)}" y1="${yA - 5}" x2="${X(vv)}" y2="${yA + 5}" stroke="${KOL.mut}" stroke-width="1.5"/>`;
+    if (etyk === "all")
+      s += `<text x="${X(vv)}" y="${yA + 19}" fill="${KOL.mut}" font-size="12.5" text-anchor="middle">${fmt(vv)}</text>`;
+  }
+  if (etyk !== "all")
+    for (const e of etyk) {
+      const v = typeof e === "object" ? e.v : e,
+        t = typeof e === "object" ? e.t : fmt(e);
+      s += `<line x1="${X(v)}" y1="${yA - 6}" x2="${X(v)}" y2="${yA + 6}" stroke="${KOL.tx}" stroke-width="2"/>`;
+      s += `<text x="${X(v)}" y="${yA + 19}" fill="${KOL.tx}" font-size="13" font-weight="700" text-anchor="middle">${esc(t)}</text>`;
+    }
+  for (const p of o.pas || []) {
+    const y = yA - (p.y || 0) * 28,
+      k = p.k || KOL.wyn;
+    const x1 = X(p.a),
+      x2 = X(p.b);
+    s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${k}" stroke-width="6" stroke-linecap="butt"/>`;
+    if (p.b === Infinity)
+      s += `<polygon points="${R + 20},${y} ${R + 6},${y - 7} ${R + 6},${y + 7}" fill="${k}"/>`;
+    if (p.a === -Infinity)
+      s += `<polygon points="${L - 16},${y} ${L - 2},${y - 7} ${L - 2},${y + 7}" fill="${k}"/>`;
+    for (const [v, typ] of [
+      [p.a, p.la],
+      [p.b, p.lb],
+    ]) {
+      if (!isFinite(v)) continue;
+      if (p.y)
+        s += `<line x1="${X(v)}" y1="${y}" x2="${X(v)}" y2="${yA}" stroke="${k}" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      s +=
+        typ === "c"
+          ? `<circle cx="${X(v)}" cy="${y}" r="6.5" fill="${k}"/>`
+          : `<circle cx="${X(v)}" cy="${y}" r="6" fill="${KOL.tlo}" stroke="${k}" stroke-width="3"/>`;
+    }
+    if (p.t) {
+      const xm =
+        isFinite(p.a) && isFinite(p.b)
+          ? (x1 + x2) / 2
+          : isFinite(p.a)
+            ? Math.min(x1 + 44, R - 14)
+            : Math.max(x2 - 44, L + 14);
+      s += `<text x="${xm}" y="${y - 10}" fill="${k}" font-size="13" font-weight="700" text-anchor="middle">${esc(p.t)}</text>`;
+    }
+  }
+  for (const l of o.luk || []) {
+    const x1 = X(l.a),
+      x2 = X(l.b),
+      y = yA - 40;
+    s += `<path d="M${x1},${yA - 8} Q${(x1 + x2) / 2},${y - 10} ${x2},${yA - 8}" fill="none" stroke="${KOL.C}" stroke-width="2.5"/>`;
+    s += `<circle cx="${x2}" cy="${yA - 8}" r="3.5" fill="${KOL.C}"/>`;
+    s += `<text x="${(x1 + x2) / 2}" y="${y - 2}" fill="${KOL.C}" font-size="13" font-weight="700" text-anchor="middle">${esc(l.t)}</text>`;
+  }
+  for (const v of o.kropki || []) {
+    s += `<circle cx="${X(v)}" cy="${yA}" r="5" fill="${KOL.wyn}"/>`;
+    s += `<text x="${X(v)}" y="${yA - 12}" fill="${KOL.wyn}" font-size="12.5" font-weight="700" text-anchor="middle">${fmt(v)}</text>`;
+  }
+  for (const p of o.pkt || []) {
+    const k = p.k || KOL.B;
+    s +=
+      p.typ === "o"
+        ? `<circle cx="${X(p.x)}" cy="${yA}" r="5.5" fill="${KOL.tlo}" stroke="${k}" stroke-width="2.5"/>`
+        : `<circle cx="${X(p.x)}" cy="${yA}" r="5.5" fill="${k}"/>`;
+    if (p.t)
+      s += `<text x="${X(p.x)}" y="${yA - 13 - (p.wyzej ? 16 : 0)}" fill="${k}" font-size="13.5" font-weight="700" text-anchor="middle">${esc(p.t)}</text>`;
+  }
+  const styl = o.mini ? ` style="width:${o.mini}px"` : "";
+  return `<svg class="rys${o.mini ? " mini" : ""}" viewBox="0 0 ${W} ${H}"${styl} role="img">${s}</svg>`;
+}
+
+/* zbiory w zbiorach (np. ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ): warstwy od zewnętrznej, każda z napisem i przykładami */
+function zagn(warstwy) {
+  const W = 340,
+    pas = 32,
+    bok = 14,
+    n = warstwy.length;
+  const H = 60 + (n - 1) * (pas + 8);
+  let s = "";
+  warstwy.forEach((w, i) => {
+    const x = 8 + i * bok,
+      y = 8 + i * pas,
+      wd = W - 16 - 2 * i * bok,
+      h = H - 16 - i * (pas + 8);
+    const k = w.k || KOL.A;
+    s += `<rect x="${x}" y="${y}" width="${wd}" height="${h}" rx="12" fill="${k}" fill-opacity="0.08" stroke="${k}" stroke-width="2.5"/>`;
+    s += `<text x="${x + 12}" y="${y + 21}" fill="${k}" font-size="17" font-weight="800">${esc(w.t)}</text>`;
+    if (w.ex)
+      s += `<text x="${x + 12 + (w.dl || 40)}" y="${y + 21}" fill="${KOL.tx}" font-size="14.5">${esc(w.ex)}</text>`;
+  });
+  return `<svg class="rys" viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;
+}
+
+/* worek: zbiór jako owal z elementami w środku i opcjonalnie rzeczami obok (poza zbiorem) */
+function worek(o) {
+  const chips = (o.el || [])
+    .map((e) => `<span class="chip">${e}</span>`)
+    .join("");
+  const poza = o.poza
+    ? `<div class="poza">${o.poza.map((e) => `<span class="chip ${e.zle ? "zle" : ""}">${e.t || e}</span>`).join("")}</div>`
+    : "";
+  const pusty = !o.el || !o.el.length ? `<span class="pusto">pusto</span>` : "";
+  return `<div class="worek-wrap"><div class="worek" style="--k:${o.k || KOL.A}"><span class="wn">${o.n}</span>${chips}${pusty}</div>${poza}</div>${o.pod ? `<div class="pod">${o.pod}</div>` : ""}`;
+}
+
+/* bramka warunku: skąd bierzemy liczby, warunek i liczby sprawdzane po kolei (ok: true / false / undefined = jeszcze nie) */
+function bramka(o) {
+  const l = o.l
+    .map(
+      (c) =>
+        `<span class="bk ${c.ok === true ? "ok" : c.ok === false ? "zle" : ""}"><b>${c.v}</b><small>${c.o || "&nbsp;"}</small><i>${c.ok === true ? "✓" : c.ok === false ? "✗" : "?"}</i></span>`,
+    )
+    .join("");
+  return `<div class="bramka"><div class="bh"><span>Skąd biorę: <b>${o.pula}</b></span><span>Warunek: <b>${o.war}</b></span></div><div class="bl">${l}</div>${o.wyn ? `<div class="bw">${o.wyn}</div>` : ""}</div>`;
+}
+
+/* pary / podzbiory w rzędach; nowe = podświetlone */
+function pary(rzedy) {
+  return `<div class="pary">${rzedy
+    .map(
+      (r) =>
+        `<div class="pr"><span class="pl">${r.l}</span>${r.p.map((p) => `<span class="pp ${r.nowe ? "nowe" : ""}">${p}</span>`).join("")}</div>`,
+    )
+    .join("")}</div>`;
+}
+
+/* tabela z nagłówkiem */
+function tab(nag, wiersze) {
+  return `<table class="tb"><tr>${nag.map((h) => `<th>${h}</th>`).join("")}</tr>${wiersze
+    .map((w) => `<tr>${w.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+    .join("")}</table>`;
+}
+
+/* karta z napisem; k = kolor ramki */
+const karta = (html, k) =>
+  `<div class="karta" style="--k:${k || KOL.A}">${html}</div>`;
+/* wzór w dużej czcionce na środku rysunku */
+const wzor = (html, k) =>
+  `<div class="wzor" style="color:${k || KOL.tx}">${html}</div>`;
+
+</script>
+    <script>
+      const DNI = [];
+    </script>
+    <script>
+/* Dzień 1 programu „Zbiory i przedziały”: zbiór i element, opis warunkiem, podzbiór, wypisywanie podzbiorów (podręcznik str. 62–64). */
+const M = String.raw;
+const TN = ["Tak", "Nie"];
+const REL = [M`$A \subset B$`, M`$B \subset A$`, "żadne z nich"];
+const GARAZ = ["🏎️ sportowe", "🚙 terenówka", "🏍️ motor"];
+const A5 = () => worek({ n: "A", el: ["−5", "−1", "0", "3", "9"], k: KOL.B });
+
+DNI.push({
+  nr: 1,
+  tytul: "Zbiory: liczy się, co jest w środku",
+  strony: "Podręcznik str. 62–64",
+  czas: "4 części po około 10 minut; zadania z podręcznika możesz zrobić osobno, później",
+  cel: M`Po dzisiaj umiesz: czytać znaki $\in$, $\notin$, $\subset$, $\emptyset$, wypisać elementy zbioru opisanego warunkiem i sprawdzić, czy jeden zbiór jest podzbiorem drugiego.`,
+  czesci: [
+    {
+      tytul: "Zbiór to garaż",
+      wstep:
+        "Zbiór to po prostu zestaw rzeczy. Liczy się tylko jedno: co jest w środku.",
+      tablica: [
+        {
+          r: () => worek({ n: "G", el: GARAZ, k: KOL.A, pod: "Garaż Lucii" }),
+          s: "W GTA VI Lucia ma garaż. Stoją w nim: auto sportowe, terenówka i motor. W matematyce taki garaż to <b>zbiór</b>, a każda rzecz w środku to <b>element</b> zbioru.",
+        },
+        {
+          r: () =>
+            worek({ n: "G", el: GARAZ, k: KOL.A, pod: "G = {🏎️, 🚙, 🏍️}" }),
+          s: "Zbiór oznaczasz wielką literą. Elementy wypisujesz w nawiasie klamrowym { }, po przecinku.",
+        },
+        {
+          r: () =>
+            worek({
+              n: "G",
+              el: [GARAZ[2], GARAZ[0], GARAZ[1]],
+              k: KOL.A,
+              pod: "{🏍️, 🏎️, 🚙} = {🏎️, 🚙, 🏍️}",
+            }),
+          s: "Kolejność nie ma znaczenia. Garaż jest ten sam, czy motor stoi z lewej, czy z prawej. Dwa zbiory są <b>równe</b>, gdy mają dokładnie te same elementy.",
+        },
+        {
+          r: () =>
+            worek({
+              n: "G",
+              el: GARAZ,
+              k: KOL.A,
+              poza: [{ t: "🚁 helikopter", zle: true }],
+              pod: M`🏎️ $\in G$ &nbsp;&nbsp;&nbsp; 🚁 $\notin G$`,
+            }),
+          s: M`Znak $\in$ czytasz „należy do”. Auto sportowe $\in G$, bo stoi w garażu. Helikopter $\notin G$, bo go tam nie ma. Kreska przez znak znaczy „nie”.`,
+        },
+        {
+          r: () => worek({ n: "P", el: [], k: KOL.C, pod: M`$P = \emptyset$` }),
+          s: M`Na początku gry garaż jest pusty. Zbiór bez żadnego elementu to <b>zbiór pusty</b>. Zapisujesz go znakiem $\emptyset$. Uwaga: $\{0\}$ to nie jest zbiór pusty, bo siedzi w nim zero. Zbiór pusty piszesz samym znakiem $\emptyset$, bez klamer, nigdy $\{\emptyset\}$.`,
+        },
+        {
+          r: () =>
+            karta(
+              "<b>Skończony</b><br>G = {🏎️, 🚙, 🏍️}<br><small>3 elementy, da się policzyć do końca</small>",
+              KOL.A,
+            ) +
+            karta(
+              M`<b>Nieskończony</b><br>$\mathbb{N} = \{0, 1, 2, 3, \dots\}$<br><small>zawsze jest następna liczba</small>`,
+              KOL.B,
+            ),
+          s: "Garaż ma 3 elementy. Da się je policzyć do końca, więc to <b>zbiór skończony</b>. Liczb naturalnych nie policzysz do końca, bo zawsze jest następna. To <b>zbiór nieskończony</b>. Trzy kropki „…” znaczą: dalej tak samo, bez końca.",
+        },
+        {
+          r: () =>
+            tab(
+              ["znak", "nazwa", "co w nim jest"],
+              [
+                [M`$\mathbb{N}$`, "naturalne", M`$0, 1, 2, 3, \dots$`],
+                [
+                  M`$\mathbb{Z}$`,
+                  "całkowite",
+                  M`$\dots, -2, -1, 0, 1, 2, \dots$`,
+                ],
+                [
+                  M`$\mathbb{Q}$`,
+                  "wymierne",
+                  M`liczby, które zapiszesz jako ułamek: $\frac12$, $-0{,}75$, też $7 = \frac71$`,
+                ],
+                [
+                  M`$\mathbb{R}$`,
+                  "rzeczywiste",
+                  M`wszystkie liczby, też $\sqrt2$ i $\pi$, których nie da się zapisać ułamkiem`,
+                ],
+              ],
+            ),
+          s: "Cztery zbiory liczb, które wracają w prawie każdym zadaniu. Litery ℕ, ℤ, ℚ, ℝ to stałe skróty z podręcznika. Uwaga: w Twoim podręczniku 0 jest liczbą naturalną.",
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`Czy $\sqrt9 \in A$?`, hint: M`Najpierw policz $\sqrt9$, potem szukaj wyniku w $A$.`,
+          rys: A5,
+          typ: "wybor",
+          opcje: TN,
+          a: "Tak",
+          why: M`$\sqrt9 = 3$, a 3 jest w $A$.`,
+        },
+        {
+          t: M`Czy $1 \in A$? (zbiór $A$ z rysunku wyżej)`,
+          typ: "wybor",
+          opcje: TN,
+          a: "Nie",
+          why: "W A jest −1, a nie 1. Minus robi różnicę.",
+        },
+        {
+          t: M`Czy $\{7, 1, 5\} = \{1, 5, 7\}$?`,
+          typ: "wybor",
+          opcje: TN,
+          a: "Tak",
+          why: "Te same elementy w innej kolejności. Kolejność się nie liczy.",
+        },
+        {
+          t: "Zbiór liczb naturalnych mniejszych od 1000 jest:",
+          typ: "wybor",
+          opcje: ["skończony", "nieskończony"],
+          a: "skończony",
+          why: "Ma 1000 elementów: od 0 do 999. Dużo, ale da się je policzyć do końca.",
+        },
+      ],
+    },
+    {
+      tytul: "Warunek to bramka",
+      wstep:
+        "Zamiast wypisywać elementy, możesz podać warunek. Wtedy trzeba umieć przejść od warunku do listy.",
+      tablica: [
+        {
+          r: () =>
+            bramka({
+              pula: M`$\mathbb{N}$`,
+              war: M`$n^2 < 30$`,
+              l: [0, 1, 2, 3, 4, 5, 6].map((v) => ({ v })),
+            }),
+          s: M`Zbiór można opisać <b>warunkiem</b>. To jak bramka przed klubem w grze: wchodzi tylko ten, kto spełnia warunek. Zapis $\{n \in \mathbb{N} : n^2 < 30\}$ czytasz: „liczby $n$ z naturalnych, takie że $n^2 < 30$”. Dwukropek znaczy „takie, że”. Sprawdzasz liczby od zera w górę, aż wyjdzie za dużo.`,
+        },
+        {
+          r: () =>
+            bramka({
+              pula: M`$\mathbb{N}$`,
+              war: M`$n^2 < 30$`,
+              l: [0, 1, 2, 3, 4, 5, 6].map((v) => ({
+                v,
+                o: `${v}² = ${v * v}`,
+                ok: v * v < 30,
+              })),
+            }),
+          s: "Sprawdzasz liczby naturalne po kolei: 0, 1, 2… Przy 6 wychodzi 36, a to więcej niż 30. Większe liczby mają jeszcze większe kwadraty, więc dalej nie trzeba szukać.",
+        },
+        {
+          r: () =>
+            bramka({
+              pula: M`$\mathbb{N}$`,
+              war: M`$n^2 < 30$`,
+              l: [0, 1, 2, 3, 4, 5, 6].map((v) => ({
+                v,
+                o: `${v}² = ${v * v}`,
+                ok: v * v < 30,
+              })),
+              wyn: M`$\{0, 1, 2, 3, 4, 5\}$`,
+            }),
+          s: "Przeszło sześć liczb. To ten sam zbiór, tylko zapisany przez wypisanie elementów.",
+        },
+        {
+          r: () =>
+            bramka({
+              pula: M`$\mathbb{Z}$`,
+              war: M`$x^2 < 30$`,
+              l: [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6].map((v) => ({
+                v: fmt(v),
+                o: `${v * v}`,
+                ok: v * v < 30,
+              })),
+              wyn: M`$\{-5, -4, \dots, 4, 5\}$: 11 liczb`,
+            }),
+          s: M`Litera w zapisie ($n$ czy $x$) nie ma znaczenia, to po prostu „jakaś liczba”. Zmieniasz tylko to, skąd bierzesz liczby: teraz $\mathbb{Z}$, czyli także ujemne. $(-5)^2 = 25$, więc $-5$ też przechodzi. Ten sam warunek, a zbiór ma już 11 elementów. <b>Zawsze najpierw sprawdź, z jakiego zbioru bierzesz liczby.</b>`,
+        },
+        {
+          r: () =>
+            bramka({
+              pula: M`$\mathbb{R}$`,
+              war: M`$x^2 = 5$`,
+              l: [
+                { v: "2", o: "4", ok: false },
+                { v: "√5", o: "5", ok: true },
+                { v: "−√5", o: "5", ok: true },
+                { v: "3", o: "9", ok: false },
+              ],
+              wyn: M`$\{-\sqrt5, \sqrt5\}$`,
+            }),
+          s: M`Gdy bierzesz z $\mathbb{R}$, w grę wchodzą też pierwiastki. $x^2 = 5$ pyta: jaka liczba pomnożona przez siebie daje 5? Dodatnia: $\sqrt5$. Ale też ujemna: $-\sqrt5$, bo minus razy minus daje plus. Dlatego są <b>dwie</b> odpowiedzi. Gdy po prawej stronie stoi liczba ujemna, np. $x^2 = -4$, nie pasuje nic: wynik to $\emptyset$. A gdyby brać tylko z $\mathbb{Z}$, nawet $x^2 = 5$ dałoby $\emptyset$, bo $2^2 = 4$, a $3^2 = 9$.`,
+        },
+        {
+          r: () =>
+            tab(
+              ["słowami", "wypisanie", "warunkiem"],
+              [
+                [
+                  "liczby całkowite, których kwadraty są równe 4",
+                  M`$\{-2, 2\}$`,
+                  M`$\{x \in \mathbb{Z} : x^2 = 4\}$`,
+                ],
+                [
+                  "liczby naturalne, których kwadraty są mniejsze od 30",
+                  M`$\{0, 1, \dots, 5\}$`,
+                  M`$\{n \in \mathbb{N} : n^2 < 30\}$`,
+                ],
+              ],
+            ),
+          s: "Każdy zbiór możesz opisać na trzy sposoby: słowami, wypisaniem albo warunkiem. W zadaniach zwykle dostajesz jeden sposób, a masz zapisać inny.",
+        },
+        {
+          r: () => wzor(`<span style="color:${KOL.mut};font-weight:400">„liczby całkowite, których kwadraty są równe 9”</span>`) + `<div class="rzad">${karta(M`<b>skąd biorę</b><br>$x \in \mathbb{Z}$`, KOL.A)}${karta(M`<b>warunek</b><br>$x^2 = 9$`, KOL.B)}</div>` + wzor(M`$\{x \in \mathbb{Z} : x^2 = 9\}$`, KOL.wyn),
+          s: M`W drugą stronę: ze słów robisz zapis warunkiem. Wyciągasz z opisu dwie rzeczy. <b>Skąd biorę</b> liczby: „całkowite” to $x \in \mathbb{Z}$. <b>Warunek</b>: „kwadraty są równe 9” to $x^2 = 9$. Wstawiasz je w klamry: najpierw skąd biorę, potem dwukropek, potem warunek.`,
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`Wypisz elementy zbioru $\{n \in \mathbb{N} : n^2 < 10\}$.`,
+          typ: "zbior",
+          a: "0, 1, 2, 3",
+          why: M`$3^2 = 9 < 10$, ale $4^2 = 16$.`,
+        },
+        {
+          t: M`Wypisz elementy zbioru $\{x \in \mathbb{Z} : x^2 < 10\}$.`,
+          typ: "zbior",
+          a: "-3, -2, -1, 0, 1, 2, 3",
+          hint: M`Teraz bierzesz też liczby ujemne. $(-3)^2 = 9$.`,
+          why: "Te same liczby co wyżej i do tego ich ujemne odpowiedniki.",
+        },
+        {
+          t: M`Wypisz elementy zbioru $\{x \in \mathbb{R} : x^2 = 7\}$.`,
+          typ: "zbior",
+          a: "-√7, √7",
+          why: M`$(\sqrt7)^2 = 7$ i $(-\sqrt7)^2 = 7$. Znak pierwiastka wpiszesz przyciskiem √.`,
+        },
+        {
+          t: "Który zapis to „zbiór liczb naturalnych, których kwadraty są mniejsze od 20”?",
+          typ: "wybor",
+          opcje: [M`$\{x \in \mathbb{Z} : x^2 < 20\}$`, M`$\{n \in \mathbb{N} : n^2 < 20\}$`, M`$\{n \in \mathbb{N} : n < 20\}$`],
+          a: M`$\{n \in \mathbb{N} : n^2 < 20\}$`,
+          why: M`„Naturalne”, więc $\mathbb{N}$. Warunek dotyczy kwadratu, więc $n^2 < 20$.`,
+        },
+      ],
+    },
+    {
+      tytul: "Podzbiór: cały mieści się w drugim",
+      wstep: M`Znak $\subset$ mówi, że jeden zbiór leży w całości w drugim.`,
+      tablica: [
+        {
+          r: () =>
+            zagn([
+              { t: "M", ex: "wszystkie auta w Vice City", k: KOL.B, dl: 28 },
+              { t: "G", ex: "🏎️ 🚙 🏍️ garaż Lucii", k: KOL.A, dl: 28 },
+            ]),
+          s: M`Każde auto z garażu Lucii jest też autem w Vice City. Mówisz: $G$ jest <b>podzbiorem</b> $M$ (albo: $G$ jest <b>zawarty w</b> $M$), i piszesz $G \subset M$. Cały pierwszy zbiór mieści się w drugim. Mogą też być równe.`,
+        },
+        {
+          r: () =>
+            venn({
+              rozl: true,
+              nazwy: { A: "B", B: "C" },
+              U: "A",
+              el: { A: ["1", "2", "3"], B: ["6", "7"], 0: ["4", "5"] },
+            }),
+          s: M`Na liczbach: $A = \{1, 2, 3, 4, 5, 6, 7\}$ to cały prostokąt. Zbiory $B = \{1, 2, 3\}$ i $C = \{6, 7\}$ leżą w nim w całości. Dlatego $B \subset A$ i $C \subset A$.`,
+        },
+        {
+          r: () =>
+            venn({
+              U: " ", el: { A: ["8"], AB: ["1", "2"], B: ["3", "4", "5"] },
+              pok: ["A"],
+            }),
+          s: M`Teraz $A = \{1, 2, 8\}$ i $B = \{1, 2, 3, 4, 5\}$. Liczba 8 jest w $A$, ale nie ma jej w $B$ (żółty kawałek). Jeden taki element wystarczy: $A$ nie jest podzbiorem $B$. Piszesz $A \not\subset B$.`,
+        },
+        {
+          r: () =>
+            `<div class="rzad">${karta(M`<b>$\in$</b> element w zbiorze<br>$3 \in \{1, 2, 3\}$`, KOL.A)}${karta(M`<b>$\subset$</b> zbiór w zbiorze<br>$\{3\} \subset \{1, 2, 3\}$`, KOL.B)}</div>`,
+          s: M`Częsty błąd: pomylić $\in$ z $\subset$. Znak $\in$ stawiasz między elementem a zbiorem. Znak $\subset$ stawiasz między dwoma zbiorami. Dlatego $3 \in A$, ale $\{3\} \subset A$.`,
+        },
+        {
+          r: () =>
+            zagn([
+              { t: "ℝ", ex: "√2    π", k: KOL.C },
+              { t: "ℚ", ex: "½    −0,75", k: KOL.B },
+              { t: "ℤ", ex: "−3    −10", k: KOL.A },
+              { t: "ℕ", ex: "0    7    100", k: KOL.wyn },
+            ]),
+          s: M`Zbiory liczb leżą jeden w drugim jak pudełka: $\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$. Każda liczba naturalna jest całkowita, każda całkowita jest wymierna ($7 = \frac71$). W drugą stronę już nie: $-3 \in \mathbb{Z}$, ale $-3 \notin \mathbb{N}$. Dlatego $\mathbb{Z} \not\subset \mathbb{N}$. Podobnie $\mathbb{R} \not\subset \mathbb{Q}$: liczb $\sqrt2$ i $\pi$ nie da się zapisać jako ułamka. To <b>liczby niewymierne</b>: są w $\mathbb{R}$, ale nie w $\mathbb{Q}$.`,
+        },
+        {
+          r: () =>
+            karta(
+              M`$A \subset A$ <small>każdy zbiór jest swoim podzbiorem</small>`,
+              KOL.A,
+            ) +
+            karta(
+              M`$\emptyset \subset A$ <small>pusty garaż „mieści się” w każdym</small>`,
+              KOL.C,
+            ) +
+            karta(
+              M`gdy $A \subset B$ i $B \subset A$, to $A = B$`,
+              KOL.B,
+            ),
+          s: M`Trzy zasady z ramki w podręczniku. Każdy zbiór jest podzbiorem samego siebie. Zbiór pusty jest podzbiorem każdego zbioru: nie ma w nim żadnego elementu, który mógłby wystawać. A gdy $A \subset B$ i $B \subset A$, to zbiory są równe.`,
+        },
+        {
+          r: () =>
+            zagn([
+              { t: "B", ex: "8    24", k: KOL.B, dl: 28 },
+              { t: "A", ex: "1   2   3   4   6   12", k: KOL.A, dl: 28 },
+            ]) + `<div class="pod">A – dzielniki 12, B – dzielniki 24</div>`,
+          s: M`Typowe zadanie: $A$ to dzielniki 12, $B$ to dzielniki 24 (w tych zadaniach chodzi o dzielniki naturalne). $A = \{1, 2, 3, 4, 6, 12\}$, $B = \{1, 2, 3, 4, 6, 8, 12, 24\}$. Każdy dzielnik 12 dzieli też 24, bo $24 = 2 \cdot 12$. Więc $A \subset B$. W drugą stronę nie: $8 \in B$, ale $8 \notin A$. Na kartkówce uzasadniasz krótko: „Każdy dzielnik 12 dzieli 24, więc $A \subset B$. $8 \in B$ i $8 \notin A$, więc $B \not\subset A$”.`,
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`$A = \{2, 4, 6\}$, $B = \{1, 2, 3, 4, 5, 6\}$. Co jest prawdą?`,
+          typ: "wybor",
+          opcje: REL,
+          a: REL[0],
+          why: M`Każdy element $A$ (2, 4 i 6) jest w $B$. W drugą stronę nie: $1 \in B$, a $1 \notin A$.`,
+        },
+        {
+          t: M`$A$ – dzielniki liczby 6, $B$ – dzielniki liczby 15. Co jest prawdą?`,
+          typ: "wybor",
+          opcje: REL,
+          a: REL[2],
+          why: M`$A = \{1, 2, 3, 6\}$, $B = \{1, 3, 5, 15\}$. $2 \in A$, a $2 \notin B$. $5 \in B$, a $5 \notin A$.`,
+        },
+        {
+          t: "Który zapis jest poprawny?",
+          typ: "wybor",
+          opcje: [M`$3 \subset \{1, 2, 3\}$`, M`$\{3\} \subset \{1, 2, 3\}$`],
+          a: M`$\{3\} \subset \{1, 2, 3\}$`,
+          why: M`3 to element, a $\{3\}$ to zbiór. Znak $\subset$ stawiasz między dwoma zbiorami.`,
+        },
+        {
+          t: M`Czy $\emptyset \subset \{5, 7\}$?`,
+          typ: "wybor",
+          opcje: TN,
+          a: "Tak",
+          why: "Zbiór pusty jest podzbiorem każdego zbioru.",
+        },
+        {
+          t: M`Dlaczego $\mathbb{Z} \not\subset \mathbb{N}$?`,
+          typ: "wybor",
+          opcje: [
+            M`bo $-1 \in \mathbb{Z}$, a $-1 \notin \mathbb{N}$`,
+            M`bo $0 \notin \mathbb{N}$`,
+            M`bo $\frac12 \in \mathbb{Z}$`,
+          ],
+          a: M`bo $-1 \in \mathbb{Z}$, a $-1 \notin \mathbb{N}$`,
+          why: "Wystarczy jedna liczba całkowita, która nie jest naturalna. Każda ujemna się nada.",
+        },
+      ],
+    },
+    {
+      tytul: "Wypisywanie podzbiorów bez gubienia",
+      wstep:
+        "Zadania „wypisz wszystkie podzbiory” łatwo zepsuć, gubiąc jeden. Pomaga stała kolejność.",
+      tablica: [
+        {
+          r: () =>
+            worek({
+              n: "L",
+              el: ["1", "2", "3", "4"],
+              k: KOL.A,
+              pod: "lobby: gracze 1, 2, 3, 4",
+            }),
+          s: "W trybie online wybierasz 2 graczy z 4 do misji. Taki wybór to <b>podzbiór dwuelementowy</b>. Kolejność się nie liczy: para {1, 2} to ta sama para co {2, 1}.",
+        },
+        {
+          r: () =>
+            pary([
+              { l: "z jedynką", p: ["{1, 2}", "{1, 3}", "{1, 4}"], nowe: true },
+            ]),
+          s: "Metoda bez gubienia: bierzesz pierwszy element i łączysz go po kolei z każdym następnym.",
+        },
+        {
+          r: () =>
+            pary([
+              { l: "z jedynką", p: ["{1, 2}", "{1, 3}", "{1, 4}"] },
+              { l: "z dwójką", p: ["{2, 3}", "{2, 4}"], nowe: true },
+            ]),
+          s: "Potem drugi element, ale tylko z tymi dalej na liście. Pary {2, 1} nie piszesz, bo była już jako {1, 2}.",
+        },
+        {
+          r: () =>
+            pary([
+              { l: "z jedynką", p: ["{1, 2}", "{1, 3}", "{1, 4}"] },
+              { l: "z dwójką", p: ["{2, 3}", "{2, 4}"] },
+              { l: "z trójką", p: ["{3, 4}"], nowe: true },
+            ]) + `<div class="pod">razem 3 + 2 + 1 = 6</div>`,
+          s: "Na końcu trójka z czwórką. Czwórka nie ma już nowej pary. Razem 3 + 2 + 1 = 6 podzbiorów.",
+        },
+        {
+          r: () =>
+            pary([
+              { l: "bez 0", p: ["{1, 2, 3}"], nowe: true },
+              { l: "bez 1", p: ["{0, 2, 3}"], nowe: true },
+              { l: "bez 2", p: ["{0, 1, 3}"], nowe: true },
+              { l: "bez 3", p: ["{0, 1, 2}"], nowe: true },
+            ]) +
+            `<div class="pod">podzbiory trzyelementowe zbioru {0, 1, 2, 3}</div>`,
+          s: "Sztuczka: wybrać 3 elementy z 4 to to samo co wybrać 1 do wyrzucenia. Dlatego zbiór {0, 1, 2, 3} ma 4 podzbiory trzyelementowe. To zadanie 6 ze strony 64. Uwaga: gdy zadanie każe wypisać <b>wszystkie</b> podzbiory, bez podanej liczby elementów, dopisz też $\emptyset$ i cały zbiór.",
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`Wypisz wszystkie podzbiory dwuelementowe zbioru $\{a, b, c\}$.`,
+          typ: "rodzina",
+          a: "{a, b}, {a, c}, {b, c}",
+          hint: "Najpierw a z każdą następną literą, potem b z następnymi.",
+          why: "Z a: {a, b} i {a, c}. Z b już tylko {b, c}. Razem 3.",
+        },
+        {
+          t: M`Ile podzbiorów dwuelementowych ma zbiór $\{1, 2, 3, 4, 5\}$?`,
+          typ: "liczba",
+          a: "10",
+          hint: "Z jedynką 4 pary, z dwójką 3 nowe, potem 2, potem 1.",
+          why: "4 + 3 + 2 + 1 = 10.",
+        },
+        {
+          t: M`Ile podzbiorów czteroelementowych ma zbiór $\{a, b, c, d, e\}$?`,
+          typ: "liczba",
+          a: "5",
+          hint: "Wybrać 4 z 5 to wybrać jeden do wyrzucenia.",
+          why: "Wyrzucasz a, b, c, d albo e: 5 możliwości.",
+        },
+      ],
+    },
+  ],
+  zadania: [
+    {
+      t: "Wypisz elementy zbioru naturalnych dzielników liczby 20.",
+      typ: "zbior",
+      a: "1, 2, 4, 5, 10, 20",
+      why: "Pary, które dają 20: 1 · 20, 2 · 10, 4 · 5.",
+    },
+    {
+      t: "E – zbiór liczb całkowitych, których kwadraty są mniejsze od 5. Wypisz jego elementy.",
+      typ: "zbior",
+      a: "-2, -1, 0, 1, 2",
+      why: M`$2^2 = 4 < 5$, ale $3^2 = 9$. Ujemne też: $(-2)^2 = 4$.`,
+    },
+    {
+      t: "D – zbiór liczb naturalnych, których kwadraty są mniejsze od 5. Wypisz jego elementy.",
+      typ: "zbior",
+      a: "0, 1, 2",
+      why: "Naturalne, czyli bez ujemnych. Porównaj z poprzednim zadaniem: inny zbiór, z którego bierzesz, i inny wynik.",
+    },
+    {
+      t: "F – zbiór liczb rzeczywistych, których kwadraty są równe 5. Wypisz jego elementy.",
+      typ: "zbior",
+      a: "-√5, √5",
+      why: M`$(\sqrt5)^2 = 5$ i $(-\sqrt5)^2 = 5$.`,
+    },
+    {
+      t: M`$A = \{-3, -2, -1, \frac12, 1, 2, 3\}$ i $B = \{x \in \mathbb{Z} : x^2 \le 15\}$. Czy $A = B$?`,
+      typ: "wybor",
+      opcje: TN,
+      a: "Nie",
+      why: M`$B = \{-3, -2, -1, 0, 1, 2, 3\}$, bo $3^2 = 9 \le 15$, a $4^2 = 16$. W $B$ jest 0, którego nie ma w $A$. W $A$ jest $\frac12$, które nie jest liczbą całkowitą.`,
+    },
+    {
+      t: M`$A$ – dzielniki liczby 18, $B$ – dzielniki liczby 30. Co jest prawdą?`,
+      typ: "wybor",
+      opcje: REL,
+      a: REL[2],
+      why: M`$A = \{1, 2, 3, 6, 9, 18\}$, $B = \{1, 2, 3, 5, 6, 10, 15, 30\}$. $9 \in A$, ale $9 \notin B$. $5 \in B$, ale $5 \notin A$.`,
+    },
+    {
+      t: "Wypisz nieparzyste liczby naturalne, których kwadrat jest mniejszy od 50.",
+      typ: "zbior",
+      a: "1, 3, 5, 7",
+      why: M`$7^2 = 49 < 50$, a $9^2 = 81$. Zero jest parzyste, więc odpada.`,
+    },
+    {
+      t: M`Ile podzbiorów trzyelementowych zbioru $\{0, 1, 2, 3, 4\}$ daje 0, gdy pomnożysz jego elementy?`,
+      typ: "liczba",
+      a: "6",
+      hint: "Iloczyn jest równy 0 tylko wtedy, gdy jednym z elementów jest 0. Do zera dobierasz 2 elementy z {1, 2, 3, 4}.",
+      why: "Pary z {1, 2, 3, 4}: 3 + 2 + 1 = 6. Każda para razem z zerem daje jeden taki podzbiór.",
+    },
+  ],
+  podrecznik: [
+    "str. 62: ćwiczenia 1 i 2",
+    "str. 63: ćwiczenia 3, 4 i 5",
+    "str. 64: zadania 1, 2, 4 i 5",
+    "str. 64: zadanie 7 (dla chętnych)",
+  ],
+});
+
+</script>
+    <script>
+/* Dzień 2 programu „Zbiory i przedziały”: część wspólna, suma, różnica, dopełnienie, trzy zbiory i zadania z treścią (podręcznik str. 65–68). */
+const GAR = {
+  A: ["🏎️", "🏍️"],
+  AB: ["🚙", "🚤"],
+  B: ["🛻", "🚁"],
+  0: ["🚓", "🚌"],
+};
+const G2 =
+  (o = {}) =>
+  () =>
+    venn({
+      el: GAR,
+      nazwy: { A: "L", B: "J" },
+      U: "U: wszystkie pojazdy",
+      fs: 22,
+      ...o,
+    });
+const TRZY = {
+  A: ["1"],
+  AB: ["2"],
+  ABC: ["4"],
+  AC: ["7"],
+  B: ["3"],
+  BC: ["5"],
+  C: ["6", "8"],
+  0: ["9"],
+};
+const V3 = (pok, pod) => () =>
+  venn({ zb: "ABC", el: TRZY, pok }) +
+  (pod ? `<div class="pod">${pod}</div>` : "");
+const LIT = { A: ["a", "b", "c"], AB: ["d", "e"], B: ["f", "g"], 0: ["h"] };
+const ZNAK = (z, kto, opis, k) =>
+  karta(
+    `<div style="font-size:2rem;line-height:1.1">${z}</div><b>${kto}</b><br><small>${opis}</small>`,
+    k,
+  );
+
+DNI.push({
+  nr: 2,
+  tytul: "Działania na zbiorach",
+  strony: "Podręcznik str. 65–68",
+  czas: "4 części po około 10 minut; zadania z podręcznika możesz zrobić osobno, później",
+  cel: M`Po dzisiaj umiesz: wyznaczyć $A \cap B$, $A \cup B$, $A \setminus B$ i $A'$ z listy albo z diagramu, czytać diagram z trzema kołami i rozwiązać zadanie z treścią rysunkiem.`,
+  czesci: [
+    {
+      tytul: M`Część wspólna $\cap$: to, co jest w obu`,
+      wstep:
+        "Dwa garaże, dwie postacie z GTA VI. Zobaczysz, jak z dwóch zbiorów robi się nowy.",
+      tablica: [
+        {
+          r: G2(),
+          s: "Prostokąt U to wszystkie pojazdy z tej planszy (jest ich 8). Taki zbiór „wszystkiego, o czym mówimy” nazywa się <b>przestrzenią</b>. Koło L to pojazdy Lucii, koło J to pojazdy Jasona. Terenówkę 🚙 i motorówkę 🚤 mają oboje, więc stoją tam, gdzie koła na siebie zachodzą. Radiowóz 🚓 i autobus 🚌 nie należą do żadnego z nich.",
+        },
+        {
+          r: () =>
+            G2({ pok: ["AB"] })() + `<div class="pod">L ∩ J = {🚙, 🚤}</div>`,
+          s: M`<b>Część wspólna</b> (w podręczniku też <b>iloczyn</b>, choć niczego tu nie mnożysz) to elementy, które należą do L <b>i</b> do J naraz. Znak $\cap$ czytasz „i”. Na rysunku to żółty kawałek, gdzie koła na siebie zachodzą.`,
+        },
+        {
+          r: () =>
+            venn({
+              el: { A: ["1", "3"], AB: ["2", "4"], B: ["0", "6", "8", "10"] },
+              pok: ["AB"],
+            }) + `<div class="pod">${M`$A \cap B = \{2, 4\}$`}</div>`,
+          s: M`To samo na liczbach. $A = \{1, 2, 3, 4\}$, $B = \{0, 2, 4, 6, 8, 10\}$. Przechodzisz po elementach $A$ i przy każdym pytasz: czy jest też w $B$? 1 nie, 2 tak, 3 nie, 4 tak. $A \cap B = \{2, 4\}$.`,
+        },
+        {
+          r: () =>
+            venn({
+              rozl: true,
+              U: "U: liczby naturalne",
+              el: { A: ["0", "2", "4", "…"], B: ["1", "3", "5", "…"] },
+            }) + `<div class="pod">${M`$A \cap B = \emptyset$`}</div>`,
+          s: M`Gdy zbiory nie mają nic wspólnego, $A \cap B = \emptyset$. Takie zbiory są <b>rozłączne</b>, a ich koła rysujesz osobno. Przykład: liczby parzyste $A$ i nieparzyste $B$. Żadna liczba nie jest naraz parzysta i nieparzysta.`,
+        },
+        {
+          r: () =>
+            venn({
+              nazwy: { A: "P", B: "D" },
+              U: "U: liczby naturalne",
+              el: {
+                A: ["2", "4", "6", "…"],
+                AB: ["0", "10", "20"],
+                B: ["5", "15", "…"],
+              },
+              pok: ["AB"],
+            }),
+          s: M`A liczby parzyste $P$ i liczby podzielne przez 5, czyli $D$? Te zbiory nie są rozłączne: $10 \in P$ i $10 \in D$. Wystarczy jeden wspólny element.`,
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`$A = \{1, 3, 5, 7\}$, $B = \{2, 3, 4, 5, 6\}$. Wyznacz $A \cap B$.`,
+          typ: "zbior",
+          a: "3, 5",
+        },
+        {
+          t: M`$A = \{0, 2, 4, 6, 8, 10, 12, 14, 16, 18\}$, $B = \{0, 3, 6, 9, 12, 15, 18\}$. Wyznacz $A \cap B$.`,
+          typ: "zbior",
+          a: "0, 6, 12, 18",
+          why: "Wspólne są liczby podzielne naraz przez 2 i przez 3, czyli przez 6.",
+        },
+        {
+          t: "Czy zbiory liczb parzystych i liczb podzielnych przez 3 są rozłączne?",
+          typ: "wybor",
+          opcje: TN,
+          a: "Nie",
+          why: "6 jest w obu.",
+        },
+        {
+          t: M`$A = \{1, 2, 3\}$, $B = \{4, 5\}$. Wyznacz $A \cap B$.`,
+          typ: "zbior",
+          a: "∅",
+          why: "Nie mają wspólnego elementu, więc wynik to zbiór pusty. Wpisujesz go przyciskiem ∅.",
+        },
+      ],
+    },
+    {
+      tytul: M`Suma $\cup$: wszystko z obu, bez powtórek`,
+      wstep: "Drugie działanie zbiera wszystko razem.",
+      tablica: [
+        {
+          r: () =>
+            G2({ pok: ["A", "AB", "B"] })() +
+            `<div class="pod">L ∪ J = {🏎️, 🏍️, 🚙, 🚤, 🛻, 🚁}</div>`,
+          s: M`<b>Suma</b> zbiorów to elementy, które należą do L <b>lub</b> do J (albo do obu). Znak $\cup$ czytasz „lub”. To wszystkie pojazdy, którymi może jechać ktoś z tej dwójki.`,
+        },
+        {
+          r: () =>
+            wzor(M`$\{1, 2, 3, 4\} \cup \{3, 4, 5, 6\}$`) +
+            wzor(
+              `= {1, 2, 3, 4, <s style="color:#ff5c6c">3, 4,</s> 5, 6}`,
+              KOL.mut,
+            ) +
+            wzor(M`$= \{1, 2, 3, 4, 5, 6\}$`, KOL.wyn),
+          s: "Częsty błąd: przepisać oba zbiory jeden za drugim. Wtedy 3 i 4 są dwa razy. W zbiorze każdy element wpisujesz tylko raz.",
+        },
+        {
+          r: () =>
+            venn({
+              el: { A: ["2", "4"], AB: ["3"], B: ["1", "5", "7"] },
+              pok: ["A", "AB", "B"],
+            }) +
+            `<div class="pod">${M`$A \cup B = \{1, 2, 3, 4, 5, 7\}$`}</div>`,
+          s: M`Przykład z podręcznika: $A = \{2, 3, 4\}$, $B = \{1, 3, 5, 7\}$. Sposób: przepisz całe $A$, a potem dopisz z $B$ tylko to, czego jeszcze nie ma. 3 już jest, więc dopisujesz 1, 5 i 7.`,
+        },
+        {
+          r: () =>
+            `<div class="rzad">${ZNAK(M`$\cup$`, "suma, „lub”", "otwarty kubek: wpada wszystko z obu zbiorów", KOL.A)}${ZNAK(M`$\cap$`, "część wspólna, „i”", "kubek do góry dnem: zostaje tylko kawałek wspólny", KOL.B)}</div>`,
+          s: M`Jak nie pomylić znaków: $\cup$ wygląda jak otwarty kubek, do którego wsypujesz wszystko z obu zbiorów. $\cap$ to ten sam kubek odwrócony do góry dnem: nakrywa tylko to, co wspólne.`,
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`$A = \{5, 10, 15, 20, 25\}$, $B = \{9, 10, 11, 12, 13, 14, 15\}$. Wyznacz $A \cup B$.`,
+          typ: "zbior",
+          a: "5, 9, 10, 11, 12, 13, 14, 15, 20, 25",
+          why: "10 i 15 są w obu zbiorach, wpisujesz je raz.",
+        },
+        {
+          t: M`$A$ – dzielniki liczby 6, $B$ – dzielniki liczby 8. Wyznacz $A \cup B$.`,
+          typ: "zbior",
+          a: "1, 2, 3, 4, 6, 8",
+          why: M`$A = \{1, 2, 3, 6\}$, $B = \{1, 2, 4, 8\}$. 1 i 2 wpisujesz raz.`,
+        },
+        {
+          t: "Który znak czytasz „lub”?",
+          typ: "wybor",
+          opcje: [M`$\cup$`, M`$\cap$`],
+          a: M`$\cup$`,
+        },
+        {
+          t: M`Na podstawie diagramu wyznacz $A \cup B$.`,
+          rys: () => venn({ el: { A: ["k", "m"], AB: ["n"], B: ["p", "r"] } }),
+          typ: "zbior",
+          a: "k, m, n, p, r",
+        },
+      ],
+    },
+    {
+      tytul: M`Różnica $\setminus$ i dopełnienie $A'$`,
+      wstep: "Teraz działania, które coś wycinają.",
+      tablica: [
+        {
+          r: () =>
+            G2({ pok: ["A"] })() + `<div class="pod">L \\ J = {🏎️, 🏍️}</div>`,
+          s: M`<b>Różnica</b> $L \setminus J$ to elementy $L$, których nie ma w $J$. Czytasz „L bez J”. To pojazdy tylko Lucii: z koła L wycinasz kawałek wspólny.`,
+        },
+        {
+          r: () =>
+            G2({ pok: ["B"] })() + `<div class="pod">J \\ L = {🛻, 🚁}</div>`,
+          s: M`W drugą stronę wychodzi co innego: $J \setminus L$ to pojazdy tylko Jasona. W różnicy <b>kolejność ma znaczenie</b>. W $\cap$ i w $\cup$ nie ma.`,
+        },
+        {
+          r: () =>
+            venn({
+              el: { A: ["4", "6", "8"], AB: ["0", "2"], B: ["1", "3"] },
+              pok: ["A"],
+            }) +
+            `<div class="pod">${M`$A \setminus B = \{4, 6, 8\}$ (żółte), &nbsp; $B \setminus A = \{1, 3\}$`}</div>`,
+          s: M`Na liczbach: $A = \{0, 2, 4, 6, 8\}$, $B = \{0, 1, 2, 3\}$. Przechodzisz po elementach pierwszego zbioru i skreślasz te, które są w drugim. Z $A$ wypadają 0 i 2. Elementy $B$ niczego nie dopisują.`,
+        },
+        {
+          r: () =>
+            G2({ pok: ["B", "0"] })() +
+            `<div class="pod">L′ = {🛻, 🚁, 🚓, 🚌}</div>`,
+          s: M`<b>Dopełnienie</b> $L'$ to wszystko z przestrzeni $U$, czego nie ma w $L$. To różnica $U \setminus L$. Tu: wszystkie pojazdy z planszy, których Lucia nie ma.`,
+        },
+        {
+          r: () => G2({ pok: ["0"] })() + `<div class="pod">(L ∪ J)′ = {🚓, 🚌}</div>`,
+          s: M`Dopełnienie może dotyczyć wyniku z nawiasu. $(L \cup J)'$: najpierw nawias, czyli oba koła razem, potem bierzesz wszystko poza nimi. Zostają radiowóz i autobus.`,
+        },
+        {
+          r: () =>
+            tab(
+              ["działanie", "czytasz", "na rysunku"],
+              [
+                [M`$A \cap B$`, "A i B", venn({ mini: 96, pok: ["AB"] })],
+                [
+                  M`$A \cup B$`,
+                  "A lub B",
+                  venn({ mini: 96, pok: ["A", "AB", "B"] }),
+                ],
+                [M`$A \setminus B$`, "A bez B", venn({ mini: 96, pok: ["A"] })],
+                [
+                  M`$A'$`,
+                  "wszystko poza A",
+                  venn({ mini: 96, pok: ["B", "0"] }),
+                ],
+              ],
+            ),
+          s: "Cztery działania na jednym ekranie. Żółte to wynik.",
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`$A = \{1, 2, 3\}$, $B = \{2, 3, 4, 5\}$. Wyznacz $A \setminus B$.`,
+          typ: "zbior",
+          a: "1",
+        },
+        {
+          t: M`Te same zbiory. Wyznacz $B \setminus A$.`,
+          typ: "zbior",
+          a: "4, 5",
+        },
+        {
+          t: M`$A = \{1, 3, 5, 7\}$, $B = \{0, 1, 2, 3, 4, 5\}$. Wyznacz $A \setminus B$.`,
+          typ: "zbior",
+          a: "7",
+          why: "Z A skreślasz 1, 3 i 5, bo są w B. Zostaje 7. Liczby 0, 2 i 4 z B niczego nie dodają.",
+        },
+        {
+          t: M`$U = \{1, 2, 3, 4, 5, 6, 7, 8, 9, 10\}$, $A = \{2, 4, 6, 8, 10\}$. Wyznacz $A'$.`,
+          typ: "zbior",
+          a: "1, 3, 5, 7, 9",
+        },
+      ],
+    },
+    {
+      tytul: "Trzy koła i zadanie z treścią",
+      wstep:
+        "Na kartkówce często jest diagram z trzema zbiorami albo zadanie o ludziach, którzy robią dwie rzeczy.",
+      tablica: [
+        {
+          r: V3([]),
+          s: "Trzy koła dzielą prostokąt na 8 kawałków. Każda liczba leży w dokładnie jednym kawałku. 4 jest w samym środku, więc należy naraz do A, B i C. 9 leży poza kołami.",
+        },
+        {
+          r: V3(["AB", "ABC"], M`$A \cap B = \{2, 4\}$`),
+          s: M`$A \cap B$ to cały kawałek wspólny kół A i B, <b>razem ze środkiem</b>: $\{2, 4\}$. Środek też leży w A i w B, a łatwo go pominąć.`,
+        },
+        {
+          r: V3(["AB"], M`$(A \cap B) \setminus C = \{2\}$`),
+          s: M`$(A \cap B) \setminus C$: najpierw nawias, potem z wyniku wycinasz to, co leży w C. 4 jest w C, więc wypada. Zostaje $\{2\}$.`,
+        },
+        {
+          r: V3(["C"], M`$C \setminus (A \cup B) = \{6, 8\}$`),
+          s: M`$C \setminus (A \cup B)$: z koła C wycinasz wszystko, co leży w A albo w B. Zostaje sam kawałek „tylko C”: $\{6, 8\}$.`,
+        },
+        {
+          r: V3(["AC", "ABC"], M`$A \cap C = \{4, 7\}$`),
+          s: M`Teraz dłuższy zapis: $(A \cap C) \cup (B \cap C)$. Rozbij go na kawałki. Najpierw pierwszy nawias, $A \cap C$: wszystko, co leży naraz w A i w C, razem ze środkiem: $\{4, 7\}$.`,
+        },
+        {
+          r: V3(["BC", "ABC"], M`$B \cap C = \{4, 5\}$`),
+          s: M`Potem drugi nawias, $B \cap C$: $\{4, 5\}$.`,
+        },
+        {
+          r: V3(
+            ["AC", "BC", "ABC"],
+            M`$(A \cap C) \cup (B \cap C) = \{4, 5, 7\}$`,
+          ),
+          s: M`Na końcu suma $\cup$: łączysz oba wyniki, a 4 wpisujesz raz. $(A \cap C) \cup (B \cap C) = \{4, 5, 7\}$. Na rysunku to wszystko w C, co zachodzi na inne koło.`,
+        },
+        {
+          r: () =>
+            venn({
+              nazwy: { A: "M", B: "H" },
+              U: "30 graczy",
+              duze: true,
+              el: { A: ["?"], AB: ["?"], B: ["?"], 0: ["?"] },
+            }) +
+            `<div class="pod">M – ma motor (16 osób), H – ma helikopter (10 osób)</div>`,
+          s: "Zadanie z treścią. Na serwerze gry jest 30 graczy. 16 ma motor, 10 ma helikopter, a połowa właścicieli helikoptera ma też motor. Ilu graczy nie ma ani motoru, ani helikoptera? Rysujesz dwa koła i zaczynasz <b>od środka</b>.",
+        },
+        {
+          r: () =>
+            venn({
+              nazwy: { A: "M", B: "H" },
+              U: "30 graczy",
+              duze: true,
+              el: { A: ["?"], AB: ["5"], B: ["?"], 0: ["?"] },
+              pok: ["AB"],
+            }),
+          s: "Połowa z 10 właścicieli helikoptera ma też motor: 10 : 2 = 5. Ta piątka stoi w części wspólnej.",
+        },
+        {
+          r: () =>
+            venn({
+              nazwy: { A: "M", B: "H" },
+              U: "30 graczy",
+              duze: true,
+              el: { A: ["11"], AB: ["5"], B: ["5"], 0: ["?"] },
+              pok: ["A", "B"],
+            }),
+          s: "Tylko motor: 16 − 5 = 11. Tylko helikopter: 10 − 5 = 5. Odejmujesz środek, bo te 5 osób już jest wpisane.",
+        },
+        {
+          r: () =>
+            venn({
+              nazwy: { A: "M", B: "H" },
+              U: "30 graczy",
+              duze: true,
+              el: { A: ["11"], AB: ["5"], B: ["5"], 0: ["9"] },
+              pok: ["0"],
+            }),
+          s: "W kołach jest 11 + 5 + 5 = 21 graczy. Poza kołami: 30 − 21 = <b>9</b>. Pułapka: dodać 16 + 10 = 26. Wtedy środkowa piątka jest policzona dwa razy.",
+        },
+        {
+          r: () => venn({ nazwy: { A: "P", B: "K" }, U: "25 osób", duze: true, el: { A: ["?"], AB: ["?"], B: ["?"], 0: ["0"] } }) + `<div class="pod">P – ma psa (15 osób), K – ma kota (14 osób)</div>`,
+          s: "Zadanie w drugą stronę. W klasie jest 25 osób. 15 ma psa, 14 ma kota, a każdy ma co najmniej jedno zwierzę. Ile osób ma i psa, i kota? Poza kołami wpisujesz 0, bo każdy coś ma.",
+        },
+        {
+          r: () => venn({ nazwy: { A: "P", B: "K" }, U: "25 osób", duze: true, el: { A: ["11"], AB: ["4"], B: ["10"], 0: ["0"] }, pok: ["AB"] }),
+          s: "15 + 14 = 29, a osób jest tylko 25. Te 4 nadmiarowe to osoby policzone dwa razy, bo mają i psa, i kota: 29 − 25 = 4. Sprawdzenie: tylko pies 15 − 4 = 11, tylko kot 14 − 4 = 10, razem 11 + 4 + 10 = 25.",
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`Na podstawie diagramu wyznacz $B \cap C$.`,
+          rys: V3([]),
+          typ: "zbior",
+          a: "4, 5",
+          why: "Kawałek wspólny B i C razem ze środkiem.",
+        },
+        {
+          t: M`Z tego samego diagramu wyznacz $A \setminus (B \cup C)$.`,
+          typ: "zbior",
+          a: "1",
+        },
+        {
+          t: M`Z tego samego diagramu wyznacz $A \cup B \cup C$.`,
+          typ: "zbior",
+          a: "1, 2, 3, 4, 5, 6, 7, 8",
+          why: "Wszystko w kołach. Tylko 9 leży poza nimi.",
+        },
+        {
+          t: "W klasie jest 28 osób. 15 gra w Minecrafta, 12 w Fortnite, a 6 w obie gry. Ile osób nie gra w żadną z tych gier?",
+          rys: () =>
+            venn({
+              nazwy: { A: "M", B: "F" },
+              U: "28 osób",
+              duze: true,
+              el: { A: ["?"], AB: ["6"], B: ["?"], 0: ["?"] },
+            }),
+          typ: "liczba",
+          a: "7",
+          hint: "Tylko Minecraft: 15 − 6. Tylko Fortnite: 12 − 6.",
+          why: "9 + 6 + 6 = 21 osób gra w coś. 28 − 21 = 7.",
+        },
+      ],
+    },
+  ],
+  zadania: [
+    {
+      t: M`Na diagramie są zbiory $A$ i $B$. Wyznacz $A \cup B$.`,
+      rys: () => venn({ el: LIT }),
+      typ: "zbior",
+      a: "a, b, c, d, e, f, g",
+    },
+    {
+      t: M`Z tego samego diagramu wyznacz $A \setminus B$.`,
+      typ: "zbior",
+      a: "a, b, c",
+    },
+    {
+      t: M`Z tego samego diagramu wyznacz $(A \cup B)'$.`,
+      typ: "zbior",
+      a: "h",
+      why: "To wszystko w U poza oboma kołami.",
+    },
+    {
+      t: M`$A = \{k, m, o, p\}$, $B = \{m, n, p, r\}$. Wyznacz $B \setminus A$.`,
+      typ: "zbior",
+      a: "n, r",
+    },
+    {
+      t: M`$A$ – zbiór spółgłosek w słowie „matematyka”, $B$ – zbiór spółgłosek w słowie „geometria”. Wyznacz $A \cap B$. Pamiętaj: y to samogłoska.`,
+      typ: "zbior",
+      a: "m, t",
+      hint: "Samogłoski to a, e, i, o, u, y. Każdą literę wpisujesz raz, więc A = {m, t, k}.",
+      why: "A = {m, t, k}, B = {g, m, t, r}. Wspólne: m i t.",
+    },
+    {
+      t: "Który zbiór jest zażółcony na diagramie?",
+      rys: () => venn({ zb: "ABC", pok: ["AB"] }),
+      typ: "wybor",
+      opcje: [
+        M`$(A \cap B) \setminus C$`,
+        M`$C \setminus (A \cup B)$`,
+        M`$(A \cap C) \cup (B \cap C)$`,
+      ],
+      a: M`$(A \cap B) \setminus C$`,
+      why: "Zażółcony jest kawałek wspólny A i B, ale bez środka, który leży w C.",
+    },
+    {
+      t: M`$A = \{2, 3, 5, 7\}$, $B = \{5, 7, 9, 11, 13\}$. W którym zbiorze są <b>tylko</b> liczby nieparzyste?`,
+      typ: "wybor",
+      opcje: [M`$A \cup B$`, M`$A \setminus B$`, M`$B \setminus A$`, M`$A$`],
+      a: M`$B \setminus A$`,
+      why: M`$B \setminus A = \{9, 11, 13\}$. W pozostałych jest parzyste 2, np. $A \setminus B = \{2, 3\}$.`,
+    },
+    {
+      t: "Na serwerze jest 40 graczy. 22 ma auto sportowe, 15 ma jacht, a 7 ma jedno i drugie. Ilu graczy nie ma ani auta sportowego, ani jachtu?",
+      rys: () =>
+        venn({
+          nazwy: { A: "S", B: "J" },
+          U: "40 graczy",
+          duze: true,
+          el: { A: ["?"], AB: ["7"], B: ["?"], 0: ["?"] },
+        }),
+      typ: "liczba",
+      a: "10",
+      why: "Tylko auto: 22 − 7 = 15. Tylko jacht: 15 − 7 = 8. W kołach 15 + 7 + 8 = 30. Poza kołami 40 − 30 = 10.",
+    },
+    {
+      t: "W klasie jest 30 osób. 18 ma rower, 20 ma hulajnogę, a każdy ma co najmniej jedno z nich. Ile osób ma i rower, i hulajnogę?",
+      rys: () =>
+        venn({
+          nazwy: { A: "R", B: "H" },
+          U: "30 osób",
+          duze: true,
+          el: { A: ["?"], AB: ["?"], B: ["?"], 0: ["0"] },
+        }),
+      typ: "liczba",
+      a: "8",
+      hint: "18 + 20 = 38, a osób jest tylko 30. Kogo policzyłeś dwa razy?",
+      why: "38 − 30 = 8. Te 8 osób policzyłeś dwa razy, bo mają i rower, i hulajnogę.",
+    },
+    {
+      t: M`$A = \{\frac12, \frac14, \frac15\}$, $B = \{0{,}2;\ 0{,}25;\ 0{,}3\}$. Wyznacz $A \cap B$.`,
+      typ: "zbior",
+      a: "1/4, 1/5",
+      hint: "Zamień ułamki zwykłe na dziesiętne: 1/2 = 0,5, 1/4 = 0,25, 1/5 = 0,2. Gdy w odpowiedzi piszesz ułamki dziesiętne, rozdzielaj je średnikiem.",
+      why: M`$\frac14 = 0{,}25$ i $\frac15 = 0{,}2$: to te same liczby, tylko inaczej zapisane. Możesz wpisać $\{0{,}25;\ 0{,}2\}$ albo $\{1/4, 1/5\}$.`,
+    },
+    {
+      t: M`$U = \{1, 2, 3, 4, 5, 6, 7, 8\}$, $A = \{1, 2, 3\}$, $B = \{3, 4, 5\}$. Wyznacz $(A \cup B)'$.`,
+      typ: "zbior",
+      a: "6, 7, 8",
+      why: M`Najpierw nawias: $A \cup B = \{1, 2, 3, 4, 5\}$. Potem wszystko z $U$ poza nim.`,
+    },
+  ],
+  podrecznik: [
+    "str. 65: ćwiczenia 1 i 2",
+    "str. 66: ćwiczenia 3, 4, 5 i 6",
+    "str. 67: ćwiczenia 7 i 8",
+    "str. 68: zadania 1, 2, 3 i 4",
+    "str. 68: zadania 5 i 6 (Sprawdź się)",
+  ],
+});
+
+</script>
+    <script>
+/* Dzień 3 programu „Zbiory i przedziały”: oś liczbowa, przedziały ograniczone i nieograniczone, liczenie liczb całkowitych, długość, środek, odległość (podręcznik str. 69–73). */
+const POD = (h) => `<div class="pod">${h}</div>`;
+const OS4 = (zapis, war, a, b, la, lb, k) =>
+  karta(
+    `<b>${zapis}</b> &nbsp; ${war}` +
+      os({
+        od: 0,
+        do: 4,
+        etyk: [a, b].filter((x) => x.t).map((x) => ({ v: x.v, t: x.t })),
+        pas: [{ a: a.p, b: b.p, la, lb }],
+      }),
+    k,
+  );
+const AA = { v: 1, t: "a", p: 1 },
+  BB = { v: 3, t: "b", p: 3 };
+
+DNI.push({
+  nr: 3,
+  tytul: "Oś liczbowa i przedziały",
+  strony: "Podręcznik str. 69–73",
+  czas: "4 części po około 10–12 minut; zadania z podręcznika możesz zrobić osobno, później",
+  cel: M`Po dzisiaj umiesz: zamienić nierówność na przedział i z powrotem, narysować przedział z dobrymi kółkami, policzyć liczby całkowite w przedziale, jego długość i środek.`,
+  czesci: [
+    {
+      tytul: "Oś liczbowa: każda liczba ma swoje miejsce",
+      wstep: "Przypomnienie ze strony 69. Bez osi nie ma przedziałów.",
+      tablica: [
+        {
+          r: () =>
+            os({
+              od: -6,
+              do: 6,
+              pkt: [
+                { x: -4, t: "P(−4)" },
+                { x: 2, t: "Q(2)" },
+                { x: 4.5, t: "R(4½)" },
+              ],
+            }),
+          s: "Oś liczbowa to prosta, na której jest zero, strzałka (zwrot) i jednostka. Każda liczba ma na niej dokładnie jedno miejsce, jak na termometrze: zero w środku, w prawo na plus, w lewo na minus. Liczbę przypisaną punktowi nazywasz jego <b>współrzędną</b>: P(−4), Q(2), R(4½).",
+        },
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 16,
+              co: 2,
+              etyk: [0, 10],
+              pkt: [
+                { x: -4, t: "A" },
+                { x: 12, t: "B" },
+                { x: 16, t: "C" },
+              ],
+            }),
+          s: "Często podpisane są tylko dwie liczby, jak tu 0 i 10. Najpierw policz, ile wart jest jeden odstęp między kreskami. Od 0 do 10 jest 5 odstępów, więc jeden odstęp to 10 : 5 = 2.",
+        },
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 16,
+              co: 2,
+              etyk: [0, 10],
+              pkt: [
+                { x: -4, t: "A(−4)" },
+                { x: 12, t: "B(12)" },
+                { x: 16, t: "C(16)", wyzej: true },
+              ],
+            }),
+          s: "Teraz liczysz odstępy od zera. A leży 2 odstępy w lewo: 2 · 2 = 4, więc −4. B leży 6 odstępów w prawo: 12. C leży 8 odstępów w prawo: 16.",
+        },
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 3,
+              pkt: [
+                { x: -Math.sqrt(10), t: "−√10", k: KOL.A },
+                { x: -Math.sqrt(7), t: "−√7", k: KOL.B, wyzej: true },
+                { x: Math.SQRT2, t: "√2", k: KOL.A },
+                { x: Math.sqrt(3), t: "√3", k: KOL.B, wyzej: true },
+                { x: Math.sqrt(5), t: "√5", k: KOL.A },
+                { x: Math.sqrt(7), t: "√7", k: KOL.B, wyzej: true },
+              ],
+            }),
+          s: M`Pierwiastki szacujesz kwadratami. $\sqrt7$ leży między 2 a 3, bo $2^2 = 4$ i $3^2 = 9$, a 7 jest między 4 i 9. Bliżej 3, bo 7 jest bliżej 9. Dokładniej $\sqrt7 \approx 2{,}65$. Liczby z minusem leżą w lustrzanym miejscu po lewej stronie zera.`,
+        },
+      ],
+      sprawdz: [
+        {
+          t: "Jaką współrzędną ma punkt B?",
+          rys: () =>
+            os({
+              od: -1,
+              do: 2,
+              co: 0.25,
+              etyk: [0, 1],
+              pkt: [{ x: 1.75, t: "B" }],
+            }),
+          typ: "liczba",
+          a: "7/4",
+          hint: "Od 0 do 1 są 4 odstępy. Ile wart jest jeden?",
+          why: "Jeden odstęp to 1 : 4 = 0,25. B leży 7 odstępów od zera: 7 · 0,25 = 1,75 = 1¾ = 7/4. Możesz wpisać każdą z tych postaci.",
+        },
+        {
+          t: M`Między którymi liczbami całkowitymi leży $-\sqrt{10}$?`,
+          typ: "wybor",
+          opcje: ["−3 i −2", "−4 i −3", "−11 i −10"],
+          a: "−4 i −3",
+          why: M`$3^2 = 9$ i $4^2 = 16$, więc $\sqrt{10}$ jest między 3 a 4. Z minusem: między $-4$ a $-3$.`,
+        },
+      ],
+    },
+    {
+      tytul: "Przedział: wszystkie liczby między końcami",
+      wstep:
+        "Przedział to zbiór liczb opisany nierównością. Ten sam zbiór, co na dniu 1, tylko narysowany na osi.",
+      tablica: [
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 5,
+              pas: [
+                { a: -2, b: Infinity, la: "o", k: KOL.A, y: 2, t: "x > −2" },
+              ],
+            }),
+          s: M`Weź warunek $x > -2$. Pasują wszystkie liczby na prawo od $-2$. Kółko przy $-2$ jest <b>puste</b>, bo samo $-2$ nie jest większe od $-2$.`,
+        },
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 5,
+              pas: [
+                { a: -2, b: Infinity, la: "o", k: KOL.A, y: 2, t: "x > −2" },
+                { a: -Infinity, b: 3, lb: "o", k: KOL.B, y: 1, t: "x < 3" },
+              ],
+            }),
+          s: M`Drugi warunek: $x < 3$. Pasują liczby na lewo od 3.`,
+        },
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 5,
+              pas: [
+                { a: -2, b: Infinity, la: "o", k: KOL.A, y: 2, t: "x > −2" },
+                { a: -Infinity, b: 3, lb: "o", k: KOL.B, y: 1, t: "x < 3" },
+                { a: -2, b: 3, la: "o", lb: "o" },
+              ],
+            }) + POD(M`$-2 < x < 3$ &nbsp;&nbsp; $x \in (-2; 3)$`),
+          s: M`Oba warunki naraz spełniają liczby tam, gdzie paski na siebie zachodzą (żółty pasek na osi). To <b>część wspólna</b> z dnia 2, tylko na osi! Zapisujesz $-2 < x < 3$ albo krótko $x \in (-2; 3)$. To <b>przedział otwarty</b> od $-2$ do 3. Między końcami stawiasz średnik, żeby nie pomylił się z przecinkiem w liczbach takich jak $2{,}5$.`,
+        },
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 5,
+              pas: [{ a: -2, b: 3, la: "o", lb: "o" }],
+              pkt: [
+                { x: -1.9, t: "−1,9", k: KOL.A },
+                { x: 0.5, t: "½", k: KOL.A, wyzej: true },
+                { x: Math.SQRT2, t: "√2", k: KOL.A },
+                { x: 2.99, t: "2,99", k: KOL.A, wyzej: true },
+              ],
+            }),
+          s: M`W przedziale są <b>wszystkie</b> liczby między końcami, nie tylko całkowite: $-1{,}9$, $\frac12$, $\sqrt2$, $2{,}99$… Jest ich nieskończenie wiele. Kółka i nawiasy mówią tylko o tym, co dzieje się na końcach.`,
+        },
+        {
+          r: () =>
+            bramka({
+              pula: M`$\mathbb{R}$`,
+              war: M`$-2 < x < 3$`,
+              l: [
+                { v: "2,9", ok: true },
+                { v: "2,99", ok: true },
+                { v: "2,999", ok: true },
+                { v: "2,9999", ok: true },
+                { v: "3", o: "3 < 3?", ok: false },
+              ],
+            }),
+          s: M`Jaka jest największa liczba w $(-2; 3)$? <b>Nie ma takiej.</b> $2{,}9$ jest, $2{,}99$ też, $2{,}999$ też. Zawsze możesz podejść bliżej do 3, ale samej trójki w zbiorze nie ma. Jak ściana w grze: możesz do niej podejść dowolnie blisko, ale nie wejdziesz w nią.`,
+        },
+        {
+          r: () =>
+            os({ od: -4, do: 5, pas: [{ a: -2, b: 3, la: "c", lb: "c" }] }) +
+            POD(M`$-2 \le x \le 3$ &nbsp;&nbsp; $x \in [-2; 3]$`),
+          s: M`Gdy końce należą do zbioru ($-2 \le x \le 3$), kółka są <b>zamalowane</b>, a nawiasy <b>kwadratowe</b>: $[-2; 3]$. To <b>przedział domknięty</b>. Zapamiętaj: nawias kwadratowy jest jak hak, łapie liczbę z końca. Okrągły tylko jej dotyka.`,
+        },
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 5,
+              pas: [
+                { a: -2, b: 3, la: "c", lb: "o", k: KOL.A, y: 2 },
+                { a: -2, b: 3, la: "o", lb: "c", k: KOL.B, y: 1 },
+              ],
+            }) +
+            POD(
+              `<span style="color:${KOL.A}">${M`$[-2; 3)$`}</span> &nbsp;&nbsp; <span style="color:${KOL.B}">${M`$(-2; 3]$`}</span>`,
+            ),
+          s: M`Końce można mieszać. $[-2; 3)$: $-2$ należy, 3 nie. To przedział <b>lewostronnie domknięty</b>. $(-2; 3]$: $-2$ nie należy, 3 należy. To <b>prawostronnie domknięty</b>.`,
+        },
+        {
+          r: () =>
+            os({
+              od: 120,
+              do: 210,
+              co: 10,
+              pas: [{ a: 140, b: 195, la: "c", lb: "c" }],
+            }) + POD(M`wzrost $\in [140; 195]$`),
+          s: "Z życia: na rollercoaster wpuszczają osoby, które mają od 140 cm do 195 cm wzrostu. Ktoś, kto ma dokładnie 140 cm, wchodzi, więc kółko jest zamalowane. Wzrost to nie tylko pełne centymetry: 152,5 cm też pasuje.",
+        },
+        {
+          r: () =>
+            OS4(M`$(a; b)$`, M`$a < x < b$`, AA, BB, "o", "o", KOL.A) +
+            OS4(M`$[a; b]$`, M`$a \le x \le b$`, AA, BB, "c", "c", KOL.B) +
+            OS4(M`$[a; b)$`, M`$a \le x < b$`, AA, BB, "c", "o", KOL.C) +
+            OS4(M`$(a; b]$`, M`$a < x \le b$`, AA, BB, "o", "c", KOL.wyn),
+          s: "Cztery przedziały ograniczone na jednym ekranie. Różnią się tylko końcami: puste kółko i okrągły nawias przy końcu, który nie należy.",
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`Zapisz jako przedział: $-7 \le x \le 0$.`,
+          typ: "przedzial",
+          a: "[-7; 0]",
+        },
+        {
+          t: M`Zapisz jako przedział: $\frac12 < x < 9$.`,
+          typ: "przedzial",
+          a: "(1/2; 9)",
+          why: "Ułamek możesz wpisać jako 1/2 albo 0,5.",
+        },
+        {
+          t: "Zapisz przedział z rysunku.",
+          rys: () =>
+            os({ od: -3, do: 4, pas: [{ a: -1, b: 2, la: "c", lb: "o" }] }),
+          typ: "przedzial",
+          a: "[-1; 2)",
+          why: "Przy −1 kółko pełne, więc nawias kwadratowy. Przy 2 puste, więc okrągły.",
+        },
+        {
+          t: M`Czy liczba $2{,}5$ należy do przedziału $(-2; 3)$?`,
+          typ: "wybor",
+          opcje: TN,
+          a: "Tak",
+          why: "W przedziale są wszystkie liczby między końcami, także ułamki.",
+        },
+        {
+          t: M`Czy liczba 3 należy do przedziału $(-2; 3)$?`,
+          typ: "wybor",
+          opcje: TN,
+          a: "Nie",
+          why: "Przy 3 jest nawias okrągły: ten koniec nie należy.",
+        },
+      ],
+    },
+    {
+      tytul: M`Przedziały bez końca: $\infty$`,
+      wstep:
+        "Gdy jest tylko jeden warunek, przedział idzie w jedną stronę bez końca.",
+      tablica: [
+        {
+          r: () =>
+            os({ od: -3, do: 5, pas: [{ a: -1, b: Infinity, la: "o" }] }) +
+            POD(M`$x > -1$ &nbsp;&nbsp; $x \in (-1; \infty)$`),
+          s: M`$x > -1$ to wszystkie liczby od $-1$ w prawo, bez końca. Piszesz $(-1; \infty)$. Znak $\infty$ to <b>nieskończoność</b>. Podręcznik nazywa to przedziałem <b>lewostronnie otwartym</b>.`,
+        },
+        {
+          r: () =>
+            os({ od: -2, do: 6, pas: [{ a: -Infinity, b: 3, lb: "c" }] }) +
+            POD(M`$x \le 3$ &nbsp;&nbsp; $x \in (-\infty; 3]$`),
+          s: M`$x \le 3$: od minus nieskończoności do 3, razem z trójką. Piszesz $(-\infty; 3]$. To przedział <b>prawostronnie domknięty</b>.`,
+        },
+        {
+          r: () => wzor(M`$4 > x$`) + wzor("czytaj od x:", KOL.mut) + wzor(M`$x < 4$ &nbsp;&nbsp; $(-\infty; 4)$`, KOL.wyn),
+          s: M`Pułapka: nierówność zapisana od prawej, np. $4 > x$. Przeczytaj ją od $x$: „$x$ jest mniejsze od 4”, czyli $x < 4$. Dopiero teraz zapisz przedział: $(-\infty; 4)$. W przedziale mniejsza liczba zawsze stoi po lewej.`,
+        },
+        {
+          r: () =>
+            wzor(M`$(-\infty; 3]$ &nbsp;&nbsp; $[2; \infty)$`) +
+            karta("Przy ∞ nawias jest <b>zawsze okrągły</b>.", KOL.B),
+          s: M`Przy $\infty$ nawias jest <b>zawsze okrągły</b>. Nieskończoność to nie liczba, do której da się dojść. Jak horyzont w grze: jedziesz w jego stronę, a on ciągle jest dalej. Nie ma końca, więc nie ma czego łapać nawiasem kwadratowym.`,
+        },
+        {
+          r: () =>
+            os({ od: 10, do: 22, pas: [{ a: 16, b: Infinity, la: "c" }] }) +
+            POD(M`wiek $\ge 16$ &nbsp;&nbsp; $[16; \infty)$`),
+          s: "Z życia: film od 16 lat. Wejdzie każdy, kto ma 16 lat albo więcej. Szesnastolatek też, więc kółko jest zamalowane, a nawias kwadratowy: [16; ∞).",
+        },
+        {
+          r: () =>
+            os({ od: -4, do: 4, pas: [{ a: -Infinity, b: Infinity }] }) +
+            POD(M`$\mathbb{R} = (-\infty; \infty)$`),
+          s: "Cała oś to zbiór wszystkich liczb rzeczywistych. Też możesz go zapisać jako przedział.",
+        },
+        {
+          r: () =>
+            OS4(
+              M`$(a; \infty)$`,
+              M`$x > a$`,
+              AA,
+              { v: 3, t: "", p: Infinity },
+              "o",
+              "o",
+              KOL.A,
+            ) +
+            OS4(
+              M`$[a; \infty)$`,
+              M`$x \ge a$`,
+              AA,
+              { v: 3, t: "", p: Infinity },
+              "c",
+              "o",
+              KOL.B,
+            ) +
+            OS4(
+              M`$(-\infty; b)$`,
+              M`$x < b$`,
+              { v: 1, t: "", p: -Infinity },
+              BB,
+              "o",
+              "o",
+              KOL.C,
+            ) +
+            OS4(
+              M`$(-\infty; b]$`,
+              M`$x \le b$`,
+              { v: 1, t: "", p: -Infinity },
+              BB,
+              "o",
+              "c",
+              KOL.wyn,
+            ),
+          s: "Cztery przedziały nieograniczone. To tabela z ćwiczenia 3 ze strony 72, już wypełniona. Zanim przewiniesz dalej, powiedz na głos przy każdym: jakie kółko i jaki nawias.",
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`Zapisz jako przedział: $x \ge 2\frac14$.`,
+          typ: "przedzial",
+          a: "[9/4; ∞)",
+          why: M`$2\frac14$ możesz wpisać jako 2 1/4, 9/4 albo 2,25.`,
+        },
+        {
+          t: M`Zapisz jako przedział: $x > -3$.`,
+          typ: "przedzial",
+          a: "(-3; ∞)",
+        },
+        {
+          t: M`Zapisz jako przedział: $x \le -\frac13$.`,
+          typ: "przedzial",
+          a: "(-∞; -1/3]",
+        },
+        {
+          t: "Zapisz przedział z rysunku.",
+          rys: () =>
+            os({ od: -2, do: 7, pas: [{ a: -Infinity, b: 5, lb: "c" }] }),
+          typ: "przedzial",
+          a: "(-∞; 5]",
+        },
+        {
+          t: "Który zapis jest błędny?",
+          typ: "wybor",
+          opcje: [M`$[2; \infty)$`, M`$(2; \infty]$`, M`$(-\infty; 2]$`],
+          a: M`$(2; \infty]$`,
+          why: "Przy ∞ nawias jest zawsze okrągły.",
+        },
+        { t: M`Zapisz jako przedział: $5 \ge x$.`, typ: "przedzial", a: "(-∞; 5]", hint: M`Przeczytaj od $x$: $x \le 5$.`, why: "Liczby nie większe od 5, razem z piątką." },
+      ],
+    },
+    {
+      tytul: "Liczenie: liczby całkowite, długość, środek, odległość",
+      wstep: "Te pytania są w połowie zadań ze stron 72–73.",
+      tablica: [
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 3,
+              pas: [{ a: -3, b: 2, la: "c", lb: "c" }],
+              kropki: [-3, -2, -1, 0, 1, 2],
+            }) + POD("6 liczb całkowitych"),
+          s: M`Ile liczb całkowitych jest w $[-3; 2]$? Zaznacz je kropkami i policz: $-3, -2, -1, 0, 1, 2$. Sześć. Pułapka: od $-3$ do 2 jest 5 odstępów, ale 6 kropek. Jak płot: 5 przęseł i 6 słupków. Gdy oba końce są całkowite i należą, możesz też policzyć: $b - a + 1$, tu $2 - (-3) + 1 = 6$.`,
+        },
+        {
+          r: () =>
+            os({
+              od: -2,
+              do: 7,
+              pas: [{ a: -1, b: 6, la: "o", lb: "o" }],
+              kropki: [0, 1, 2, 3, 4, 5],
+            }) + POD("6 liczb całkowitych"),
+          s: M`W $(-1; 6)$ końce odpadają, bo nawiasy są okrągłe. Zostają $0, 1, 2, 3, 4, 5$: też sześć.`,
+        },
+        {
+          r: () =>
+            os({
+              od: -3,
+              do: 5,
+              pas: [{ a: -1.5, b: 4, la: "c", lb: "o" }],
+              kropki: [-1, 0, 1, 2, 3],
+            }) + POD("5 liczb całkowitych"),
+          s: M`W $[-1\frac12; 4)$ lewy koniec nie jest całkowity. Szukasz pierwszej liczby całkowitej w środku: na prawo od $-1\frac12$ jest $-1$. Prawy koniec 4 nie należy, więc ostatnia to 3. Razem: $-1, 0, 1, 2, 3$, czyli 5. Uwaga na minusach: na prawo od $-1\frac12$ jest $-1$, nie $-2$. Idziesz w stronę zera.`,
+        },
+        {
+          r: () =>
+            os({
+              od: -3,
+              do: 4,
+              pas: [{ a: -2, b: 3, la: "c", lb: "c" }],
+              luk: [{ a: -2, b: 3, t: "długość 5" }],
+            }),
+          s: M`<b>Długość</b> przedziału to prawy koniec minus lewy: $b - a$. Dla $[-2; 3]$: $3 - (-2) = 5$. Nawiasy nie zmieniają długości: $(-2; 3)$ też ma długość 5.`,
+        },
+        {
+          r: () =>
+            os({
+              od: -4,
+              do: 2,
+              pas: [{ a: -3, b: 1, la: "c", lb: "c" }],
+              pkt: [
+                { x: -3, t: "Lucia", k: KOL.A, wyzej: true },
+                { x: 1, t: "Jason", k: KOL.B, wyzej: true },
+                { x: -1, t: "środek −1", k: KOL.ok },
+              ],
+            }),
+          s: M`<b>Środek</b> leży w połowie drogi: $\frac{a + b}{2}$. Jak Lucia i Jason, którzy umawiają się w połowie drogi: każde ma tyle samo do przejścia. Dla $[-3; 1]$: $\frac{-3 + 1}{2} = -1$. Środek to liczba jednakowo odległa od obu końców.`,
+        },
+        {
+          r: () => tab(["słowo", "warunek", "zero należy?"], [["dodatnie", M`$x > 0$`, "nie"], ["nieujemne", M`$x \ge 0$`, "tak"], ["ujemne", M`$x < 0$`, "nie"], ["niedodatnie", M`$x \le 0$`, "tak"]]),
+          s: "Zanim przejdziesz do odległości: cztery słowa, które decydują o nawiasie przy zerze. Zero nie jest ani dodatnie, ani ujemne. Przedrostek „nie-” dokleja zero: nieujemne to dodatnie razem z zerem.",
+        },
+        {
+          r: () =>
+            os({
+              od: -2,
+              do: 4,
+              pas: [{ a: -1, b: 3, la: "o", lb: "o" }],
+              pkt: [{ x: 1, k: KOL.C }],
+              luk: [
+                { a: 1, b: -1, t: "2" },
+                { a: 1, b: 3, t: "2" },
+              ],
+            }) + POD(M`$(-1; 3)$`),
+          s: "Liczby odległe od 1 o mniej niż 2. Rysujesz od środka, jak zasięg wybuchu w grze: bomba w punkcie 1 rani wszystko bliżej niż 2. Idziesz 2 w lewo do −1 i 2 w prawo do 3. „Mniej niż” daje puste kółka: (−1; 3). Gdyby było „nie więcej niż”, końce by należały: [−1; 3].",
+        },
+        {
+          r: () =>
+            os({
+              od: -5,
+              do: 2,
+              pas: [{ a: -4, b: 0, la: "c", lb: "o" }],
+              luk: [{ a: 0, b: -4, t: "najwyżej 4" }],
+            }) + POD(M`$[-4; 0)$`),
+          s: M`Odległość od zera to „jak daleko od 0”. Zadanie: liczby <b>ujemne</b>, których odległość od zera jest nie większa niż 4. Idziesz od 0 w lewo najwyżej 4: do $-4$, i $-4$ należy. Samo 0 odpada, bo nie jest ujemne. Wynik: $[-4; 0)$.`,
+        },
+        {
+          r: () =>
+            os({
+              od: -2,
+              do: 4,
+              pas: [
+                { a: -1, b: 2, la: "o", lb: "c", k: KOL.A, y: 2 },
+                { a: -1, b: 3, la: "c", lb: "o", k: KOL.B, y: 1 },
+              ],
+            }) +
+            POD(
+              `<span style="color:${KOL.A}">${M`$A = (-1; 2]$`}</span> &nbsp;&nbsp; <span style="color:${KOL.B}">${M`$B = [-1; 3)$`}</span>`,
+            ),
+          s: M`Czy $A \subset B$? Narysuj oba przedziały nad jedną osią. Każda liczba z $A$ musi leżeć w $B$. Sprawdź końce: $-1$ nie należy do $A$, więc nie przeszkadza. 2 należy do $A$ i do $B$. Więc $A \subset B$. W drugą stronę nie: $2{,}5 \in B$, ale $2{,}5 \notin A$.`,
+        },
+        {
+          r: () =>
+            bramka({
+              pula: M`$\mathbb{Z}$, $x \ge 0$`,
+              war: M`$\sqrt{x} \in [1; 2]$`,
+              l: [
+                { v: "0", o: "√0 = 0", ok: false },
+                { v: "1", o: "√1 = 1", ok: true },
+                { v: "2", o: "≈ 1,41", ok: true },
+                { v: "3", o: "≈ 1,73", ok: true },
+                { v: "4", o: "√4 = 2", ok: true },
+                { v: "5", o: "≈ 2,24", ok: false },
+              ],
+              wyn: M`$x \in [1; 4]$: 4 liczby całkowite`,
+            }),
+          s: M`Typ zadania ze strony 73: warunek z pierwiastkiem. $\sqrt{x} \in [1; 2]$ znaczy, że pierwiastek z $x$ ma wyjść od 1 do 2. Sprawdzasz po kolei (pod pierwiastkiem nie ma liczb ujemnych): przy 5 wychodzi już $2{,}24$, za dużo. Skrót: podnieś końce do kwadratu, $1^2 = 1$ i $2^2 = 4$, więc $x \in [1; 4]$.`,
+        },
+      ],
+      sprawdz: [
+        {
+          t: M`Ile liczb całkowitych należy do przedziału $(-2\frac13; 5]$?`,
+          typ: "liczba",
+          a: "8",
+          why: M`Pierwsza całkowita na prawo od $-2\frac13$ to $-2$. 5 należy. $-2, -1, 0, 1, 2, 3, 4, 5$: osiem.`,
+        },
+        {
+          t: M`Ile liczb całkowitych należy do przedziału $(-\pi; 2\pi)$?`,
+          typ: "liczba",
+          a: "10",
+          hint: M`$\pi \approx 3{,}14$, więc $-\pi \approx -3{,}14$, a $2\pi \approx 6{,}28$.`,
+          why: M`Od $-3$ do $6$: $-3, -2, \dots, 6$, czyli 10 liczb.`,
+        },
+        {
+          t: M`Podaj środek przedziału $[-2; 3]$.`,
+          typ: "liczba",
+          a: "1/2",
+          why: M`$\frac{-2 + 3}{2} = \frac12$.`,
+        },
+        {
+          t: M`Podaj długość przedziału $(-4; 2{,}5)$.`,
+          typ: "liczba",
+          a: "6,5",
+          why: M`$2{,}5 - (-4) = 6{,}5$.`,
+        },
+        {
+          t: "Zapisz jako przedział zbiór liczb odległych od 3 o nie więcej niż 2.",
+          typ: "przedzial",
+          a: "[1; 5]",
+          hint: "Od 3 idziesz 2 w lewo i 2 w prawo. „Nie więcej niż” znaczy, że końce należą.",
+        },
+        {
+          t: "Zapisz jako przedział zbiór liczb dodatnich, których odległość od zera jest mniejsza od 4.",
+          typ: "przedzial",
+          a: "(0; 4)",
+          why: "Dodatnie, więc 0 odpada. Mniejsza od 4, więc 4 też odpada.",
+        },
+        {
+          t: M`$A = (-1; 2]$, $B = [-1; 3)$. Czy $B \subset A$?`,
+          typ: "wybor",
+          opcje: TN,
+          a: "Nie",
+          why: M`$-1 \in B$, a $-1 \notin A$. Wystarczy jeden taki element.`,
+        },
+        {
+          t: M`Ile liczb całkowitych $x$ spełnia warunek $\sqrt{x} \in [1; 2]$?`,
+          typ: "liczba",
+          a: "4",
+          hint: M`Gdy $\sqrt{x}$ jest od 1 do 2, to $x$ jest od $1^2$ do $2^2$.`,
+          why: M`$x \in [1; 4]$, więc $x = 1, 2, 3, 4$.`,
+        },
+      ],
+    },
+  ],
+  zadania: [
+    {
+      t: M`Zapisz jako przedział: $-\frac{13}{3} < x \le 5$.`,
+      typ: "przedzial",
+      a: "(-13/3; 5]",
+    },
+    {
+      t: "Zapisz przedział z rysunku.",
+      rys: () =>
+        os({
+          od: -1,
+          do: 3,
+          etyk: [0, { v: Math.SQRT2, t: "√2" }],
+          pas: [{ a: 0, b: Math.SQRT2, la: "o", lb: "o" }],
+        }),
+      typ: "przedzial",
+      a: "(0; √2)",
+    },
+    {
+      t: "Zapisz jako przedział zbiór liczb nieujemnych, których odległość od zera jest większa od 2½.",
+      typ: "przedzial",
+      a: "(5/2; ∞)",
+      hint: "Nieujemne to zero i liczby dodatnie, więc patrzysz tylko na prawo od zera.", why: "2½ = 5/2 = 2,5. Większa od 2½, więc 2½ nie należy: (5/2; ∞). Możesz też wpisać (2,5; ∞).",
+    },
+    {
+      t: "Zapisz jako przedział zbiór liczb odległych od −1 o mniej niż 3.",
+      typ: "przedzial",
+      a: "(-4; 2)",
+      why: "−1 − 3 = −4 i −1 + 3 = 2. „Mniej niż”, więc nawiasy okrągłe.",
+    },
+    {
+      t: "Ile liczb całkowitych podzielnych przez 3 należy do przedziału [−3; 5]?",
+      typ: "liczba",
+      a: "3",
+      hint: "Czy zero dzieli się przez 3? 0 : 3 = 0.", why: "−3, 0 i 3. Zero też dzieli się przez 3.",
+    },
+    {
+      t: M`Wypisz wszystkie liczby całkowite należące do przedziału $[-\frac{25}{4}; -2]$.`,
+      typ: "zbior",
+      a: "-6, -5, -4, -3, -2",
+      hint: M`$-\frac{25}{4} = -6\frac14$.`,
+    },
+    {
+      t: M`Podaj najdłuższy przedział domknięty o końcach całkowitych, który mieści się w $(-2\frac12; 5]$.`, hint: M`Znajdź najmniejszą i największą liczbę całkowitą w tym przedziale. Z nich zrób przedział z nawiasami kwadratowymi.`,
+      typ: "przedzial",
+      a: "[-2; 5]",
+      why: M`Lewy koniec: pierwsza całkowita na prawo od $-2\frac12$, czyli $-2$. Prawy: 5 należy, więc może zostać.`,
+    },
+    {
+      t: M`Która liczba jest jednakowo odległa od końców przedziału $[1\frac14; 2\frac34]$?`,
+      typ: "liczba",
+      a: "2",
+      why: M`$\frac{1{,}25 + 2{,}75}{2} = \frac{4}{2} = 2$.`,
+    },
+    {
+      t: M`Które z liczb $-\frac83$, $-2\frac34$, $3\frac25$, $\pi$ należą do przedziału $(-2\frac12; 3\frac14)$?`,
+      typ: "wybor",
+      opcje: [
+        M`tylko $\pi$`,
+        M`$-\frac83$ i $\pi$`,
+        M`$3\frac25$ i $\pi$`,
+        "żadna",
+      ],
+      a: M`tylko $\pi$`,
+      hint: M`Zamień na dziesiętne: $-\frac83 \approx -2{,}67$, $-2\frac34 = -2{,}75$, $3\frac25 = 3{,}4$, $\pi \approx 3{,}14$. Przedział to od $-2{,}5$ do $3{,}25$.`,
+      why: M`$-\frac83 \approx -2{,}67$ i $-2\frac34$ leżą na lewo od $-2{,}5$. $3\frac25 = 3{,}4$ leży na prawo od $3{,}25$. Zostaje $\pi \approx 3{,}14$.`,
+    },
+    {
+      t: M`Podaj środek przedziału $[\sqrt2; 4\sqrt2]$.`,
+      typ: "liczba",
+      a: "5√2/2",
+      hint: M`Dodaj końce jak zwykłe liczby: $\sqrt2 + 4\sqrt2 = 5\sqrt2$, potem podziel przez 2.`,
+      why: M`$\frac{\sqrt2 + 4\sqrt2}{2} = \frac{5\sqrt2}{2}$. Wpisz 5√2/2.`,
+    },
+    {
+      t: M`$A = (-\infty; 5)$, $B = (1; 5]$. Co jest prawdą?`,
+      typ: "wybor",
+      opcje: REL,
+      a: REL[2],
+      why: M`$0 \in A$, ale $0 \notin B$. $5 \in B$, ale $5 \notin A$, bo w $A$ przy 5 jest nawias okrągły. Narysuj oba nad jedną osią.`,
+    },
+    {
+      t: M`<b>Dla chętnych.</b> Dla jakich $p$ przedziały $[p; p + 1]$ i $[2p; 2p + 1]$ mają dokładnie jeden punkt wspólny? Wpisz wszystkie takie $p$.`,
+      typ: "zbior",
+      a: "-1, 1",
+      hint: "Oba przedziały mają długość 1. Jeden punkt wspólny jest wtedy, gdy stykają się końcami: p + 1 = 2p albo 2p + 1 = p.",
+      why: M`$p + 1 = 2p$ daje $p = 1$: $[1; 2]$ i $[2; 3]$. $2p + 1 = p$ daje $p = -1$: $[-1; 0]$ i $[-2; -1]$.`,
+    },
+  ],
+  podrecznik: [
+    "str. 69: zadania 1–6 (oś liczbowa)",
+    "str. 70: ćwiczenie 1",
+    "str. 71: ćwiczenie 2",
+    "str. 72: ćwiczenie 3 i zadania 1, 2, 3 i 4",
+    "str. 73: zadania 5, 7, 8, 9, 12, 13 i 14",
+    "str. 73: zadania 6, 10 i 11 (dla chętnych)",
+  ],
+});
+
+</script>
+    <script>
+/* Dodatki programu „Zbiory i przedziały”: mapa tematu (plan 3 dni i co z czego wynika), ściąga na jeden ekran i próbna kartkówka (strona jej nie sprawdza). */
+const KROK = (dz, k, html) =>
+  `<div class="krok" style="--k:${k}"><small style="color:var(--mut)">${dz}</small><br>${html}</div>`;
+const STRZ = (t) => `<div class="strz"><span>↓</span>${t}</div>`;
+
+const MAPA = `<div class="mapa">
+<section class="cz">
+  <h2>Plan na 3 dni</h2>
+  ${tab(
+    ["dzień", "temat", "strony"],
+    [
+      ["1", M`Zbiory: element, warunek, podzbiór`, "62–64"],
+      [
+        "2",
+        M`Działania: $\cap$, $\cup$, $\setminus$, $A'$, diagramy, zadania z treścią`,
+        "65–68",
+      ],
+      ["3", "Oś liczbowa i przedziały", "69–73"],
+      ["potem", "Próbna kartkówka (25 min) i ściąga", "–"],
+    ],
+  )}
+  <div class="box"><b>Jak pracować</b><ol style="margin:6px 0 0;padding-left:20px">
+    <li>Tablice przeklikujesz przyciskiem <b>Dalej</b>. Czytaj tekst pod rysunkiem.</li>
+    <li>Po każdej tablicy jest kilka pytań. Wpisz odpowiedź i naciśnij <b>Sprawdź</b>. Błąd nic nie kosztuje: przeczytaj wyjaśnienie i popraw.</li>
+    <li>Na rysunkach <b style="color:var(--yel)">żółte</b> jest zawsze to, o czym mówi tekst pod rysunkiem: wynik albo to, co właśnie liczysz.</li>
+    <li>Na koniec dnia: zadania dnia, potem kilka zadań z podręcznika do zeszytu.</li>
+    <li>Znaki takie jak ∞, ∅ i √ wpisujesz przyciskami pod polem odpowiedzi. Ułamek wpisz jako 1/2 albo 0,5, liczbę mieszaną jako 2 1/4 albo 2,25. Kolejność elementów zbioru nie ma znaczenia.</li>
+  </ol></div>
+  <div class="nav"><span></span><button type="button" data-idz="d1">Zacznij dzień 1</button></div>
+</section>
+<section class="cz">
+  <h2>Co z czego wynika</h2>
+  <p class="lead">Cały temat to jeden łańcuch. Każdy krok korzysta z poprzedniego. Nie musisz tego teraz rozumieć: wracaj tu po każdym dniu i sprawdzaj, ile już znasz.</p>
+  ${KROK("dzień 1", KOL.A, "<b>Zbiór</b> to zestaw elementów. Liczy się tylko, co jest w środku.")}
+  ${STRZ("pytasz o jeden element")}
+  ${KROK("dzień 1", KOL.A, M`<b>Należenie:</b> $x \in A$ albo $x \notin A$`)}
+  ${STRZ("zamiast listy podajesz warunek")}
+  ${KROK("dzień 1", KOL.A, M`<b>Zbiór z warunku:</b> $\{x \in \mathbb{Z} : x^2 < 10\}$`)}
+  ${STRZ("pytasz o cały zbiór: czy każdy element A jest w B?")}
+  ${KROK("dzień 1", KOL.A, M`<b>Podzbiór</b> $A \subset B$. W obie strony: zbiory równe.`)}
+  ${STRZ("z dwóch zbiorów robisz nowy")}
+  ${KROK("dzień 2", KOL.B, M`<b>Działania:</b> $\cap$ (i), $\cup$ (lub), $\setminus$ (bez), $A'$ (wszystko poza A)`)}
+  ${STRZ("zbiory liczb rysujesz na osi")}
+  ${KROK("dzień 3", KOL.C, "<b>Oś liczbowa:</b> każda liczba ma swój punkt")}
+  ${STRZ("warunek z nierównością daje kawałek osi")}
+  ${KROK("dzień 3", KOL.C, M`<b>Przedział:</b> $(a; b)$, $[a; b]$, $(a; \infty)$… To też zbiór!`)}
+  ${STRZ("dwa warunki naraz to część wspólna z dnia 2")}
+  ${KROK("dzień 3", KOL.C, M`$-2 < x < 3$ to $(-2; \infty) \cap (-\infty; 3) = (-2; 3)$`)}
+  ${STRZ("na przedziale liczysz")}
+  ${KROK("dzień 3", KOL.C, M`liczysz liczby całkowite w środku, długość $b - a$ i środek $\frac{a + b}{2}$; z odległości od punktu robisz przedział`)}
+</section>
+</div>`;
+
+const SCIAGA = () => {
+  const mini = (pok) => venn({ mini: 92, pok });
+  return `<section class="cz"><h2>Ściąga na jeden ekran</h2><p class="lead">Przejrzyj rano przed kartkówką.</p>
+  <h3>Znaki</h3>
+  ${tab(
+    ["znak", "czytasz", "przykład"],
+    [
+      [M`$\in$`, "należy do", M`$3 \in \{1, 2, 3\}$`],
+      [M`$\notin$`, "nie należy do", M`$-3 \notin \mathbb{N}$`],
+      [M`$\subset$`, "jest podzbiorem", M`$\{1, 2\} \subset \{1, 2, 3\}$`],
+      [M`$\emptyset$`, "zbiór pusty", M`$\emptyset \subset A$`],
+      [M`$:$`, "takie, że", M`$\{n \in \mathbb{N} : n^2 < 5\}$`],
+      [
+        M`$\mathbb{N}, \mathbb{Z}, \mathbb{Q}, \mathbb{R}$`,
+        "naturalne, całkowite, wymierne, rzeczywiste",
+        M`$\mathbb{N} \subset \mathbb{Z} \subset \mathbb{Q} \subset \mathbb{R}$`,
+      ],
+    ],
+  )}
+  <h3>Działania</h3>
+  ${tab(
+    ["zapis", "czytasz", "na rysunku"],
+    [
+      [M`$A \cap B$`, "A i B (część wspólna)", mini(["AB"])],
+      [M`$A \cup B$`, "A lub B (suma)", mini(["A", "AB", "B"])],
+      [M`$A \setminus B$`, "A bez B (różnica)", mini(["A"])],
+      [M`$A'$`, "wszystko poza A", mini(["B", "0"])],
+    ],
+  )}
+  <h3>Przedziały</h3>
+  ${OS4(M`$(a; b)$`, M`$a < x < b$`, AA, BB, "o", "o", KOL.A)}
+  ${OS4(M`$[a; b]$`, M`$a \le x \le b$`, AA, BB, "c", "c", KOL.B)}
+  ${OS4(M`$[a; b)$`, M`$a \le x < b$`, AA, BB, "c", "o", KOL.C)}
+  ${OS4(M`$(a; b]$`, M`$a < x \le b$`, AA, BB, "o", "c", KOL.wyn)}
+  ${OS4(M`$(a; \infty)$`, M`$x > a$`, AA, { v: 3, t: "", p: Infinity }, "o", "o", KOL.A)}
+  ${OS4(M`$[a; \infty)$`, M`$x \ge a$`, AA, { v: 3, t: "", p: Infinity }, "c", "o", KOL.B)}
+  ${OS4(M`$(-\infty; b)$`, M`$x < b$`, { v: 1, t: "", p: -Infinity }, BB, "o", "o", KOL.C)}
+  ${OS4(M`$(-\infty; b]$`, M`$x \le b$`, { v: 1, t: "", p: -Infinity }, BB, "o", "c", KOL.wyn)}
+  ${OS4(M`$\mathbb{R} = (-\infty; \infty)$`, "cała oś", { v: 1, t: "", p: -Infinity }, { v: 3, t: "", p: Infinity }, "o", "o", KOL.C)}
+  <h3>Liczenie na przedziale</h3>
+  <ul>
+    <li>Długość: ${M`$b - a$`}. Środek: ${M`$\frac{a + b}{2}$`}.</li>
+    <li>Liczby całkowite: zaznacz kropki i policz. Przy ${M`$[a; b]$`} z całkowitymi końcami jest ich ${M`$b - a + 1$`} (płot ma o jeden słupek więcej niż przęseł).</li>
+    <li>Odległe od ${M`$c$`} o mniej niż ${M`$r$`}: ${M`$(c - r; c + r)$`}. O nie więcej niż ${M`$r$`}: ${M`$[c - r; c + r]$`}.</li>
+  </ul>
+  <h3>Przybliżenia</h3>
+  <p>${M`$\pi \approx 3{,}14$ &nbsp; $\sqrt2 \approx 1{,}41$ &nbsp; $\sqrt3 \approx 1{,}73$ &nbsp; $\sqrt5 \approx 2{,}24$`}</p>
+  <h3>Pułapki</h3>
+  <ol>
+    <li>Najpierw sprawdź, skąd bierzesz liczby: ${M`$\mathbb{N}$`} (bez ujemnych) czy ${M`$\mathbb{Z}$`}.</li>
+    <li>${M`$\in$`} stawiasz przy elemencie, ${M`$\subset$`} przy zbiorze.</li>
+    <li>W sumie wspólne elementy wpisujesz raz.</li>
+    <li>${M`$A \setminus B$`} to nie to samo co ${M`$B \setminus A$`}.</li>
+    <li>W diagramie trzech kół nie gub środka.</li>
+    <li>W przedziale są wszystkie liczby, nie tylko całkowite.</li>
+    <li>Przy ${M`$\infty$`} nawias zawsze okrągły.</li>
+    <li>Klamry ${M`$\{1, 2, 3\}$`} to pojedyncze liczby. Nawiasy ${M`$(1; 3)$`} i ${M`$[1; 3]$`} to cały odcinek osi.</li>
+    <li>Zbiór pusty to samo ${M`$\emptyset$`}. Zbiór ${M`$\{0\}$`} nie jest pusty.</li>
+    <li>Dodatnie i ujemne: bez zera. Nieujemne i niedodatnie: z zerem.</li>
+    <li>Nierówność od prawej (${M`$4 > x$`}) czytaj od ${M`$x$`}: ${M`$x < 4$`}.</li>
+  </ol></section>`;
+};
+
+const KARTKOWKA = {
+  tytul: "Zbiory i przedziały",
+  czas: "około 35 minut, bez podpowiedzi i bez zaglądania do tablic",
+  wstep: "Rób ją po dniu 3 albo rano przed kartkówką. Prawdziwa kartkówka będzie krótsza: tu jest każdy typ zadania, który może się pojawić. Rozwiązuj na kartce, a tutaj wpisz same wyniki. Znaki wpiszesz przyciskami pod polem albo słowami (np. „nieskończoność”, „nie jest podzbiorem”). Na końcu wyślij odpowiedzi tacie. Strona ich nie sprawdza.",
+  zad: [
+    {
+      nr: 1,
+      t: M`$A = \{-4, -1, 0, 2, 5\}$. Napisz P (prawda) albo F (fałsz).`,
+      pkt: 2,
+      pola: [
+        { l: "a)", t: M`$\sqrt4 \in A$` },
+        { l: "b)", t: M`$\{0, 5\} \subset A$` },
+      ],
+    },
+    {
+      nr: 2,
+      t: "Zbiory zapisane warunkiem i słowami.",
+      pkt: 2,
+      pola: [
+        { l: "a)", t: M`Wypisz elementy zbioru $\{x \in \mathbb{Z} : x^2 \le 4\}$.` },
+        { l: "b)", t: "Zapisz warunkiem zbiór liczb naturalnych, których kwadraty są mniejsze od 20." },
+      ],
+    },
+    {
+      nr: 3,
+      t: M`$A$ – zbiór naturalnych dzielników liczby 10, $B$ – zbiór naturalnych dzielników liczby 20. Wypisz elementy obu zbiorów. Czy $A \subset B$? Czy $B \subset A$? Uzasadnij.`,
+      pkt: 3,
+      pola: [{ l: "A =" }, { l: "B =" }, { l: "odp." }],
+    },
+    {
+      nr: 4,
+      t: M`$U = \{1, 2, 3, 4, 5, 6, 7, 8, 9\}$, $A = \{1, 2, 3, 5, 8\}$, $B = \{2, 4, 6, 8\}$. Wyznacz:`,
+      pkt: 4,
+      pola: [
+        { l: "a)", t: M`$A \cup B$` },
+        { l: "b)", t: M`$A \cap B$` },
+        { l: "c)", t: M`$B \setminus A$` },
+        { l: "d)", t: M`$A'$` },
+      ],
+    },
+    {
+      nr: 5,
+      t: "Na podstawie diagramu wyznacz:",
+      rys: () => venn({ zb: "ABC", el: { A: ["a"], AB: ["b"], ABC: ["c"], AC: ["d"], B: ["e"], BC: ["f"], C: ["g", "h"], 0: ["i"] } }),
+      pkt: 2,
+      pola: [
+        { l: "a)", t: M`$A \cap C$` },
+        { l: "b)", t: M`$(A \cup B) \setminus C$` },
+      ],
+    },
+    {
+      nr: 6,
+      t: "W klasie jest 32 uczniów. 14 gra w siatkówkę, 12 w koszykówkę, a 4 w obie gry. Ilu uczniów nie gra w żadną z nich?",
+      pkt: 2,
+      pola: [{ l: "odp." }],
+    },
+    {
+      nr: 7,
+      t: "Zapisz jako przedział.",
+      pkt: 2,
+      pola: [
+        { l: "a)", t: M`$-3 < x \le 4$` },
+        { l: "b)", t: M`$x \ge -2\frac12$` },
+      ],
+    },
+    {
+      nr: 8,
+      t: "Zapisz przedział z rysunku i nierówność, jaką spełniają jego liczby, np. „[0; 5), 0 ≤ x < 5”.",
+      rys: () =>
+        `<div class="pod" style="text-align:left;font-weight:700">a)</div>` +
+        os({ od: -2, do: 7, pas: [{ a: -1, b: 6, la: "o", lb: "c" }] }) +
+        `<div class="pod" style="text-align:left;font-weight:700;margin-top:18px">b)</div>` +
+        os({ od: -2, do: 5, pas: [{ a: -Infinity, b: 2, lb: "o" }] }),
+      pkt: 2,
+      pola: [{ l: "a)" }, { l: "b)" }],
+    },
+    {
+      nr: 9,
+      t: "Liczenie na przedziale.",
+      pkt: 3,
+      pola: [
+        { l: "a)", t: M`Ile liczb całkowitych należy do przedziału $(-2\frac13; \pi]$?` },
+        { l: "b)", t: M`Podaj długość przedziału $[-3; 5]$.` },
+        { l: "c)", t: M`Podaj środek przedziału $[-3; 5]$.` },
+      ],
+    },
+    { nr: 10, t: "Zapisz jako przedział zbiór liczb odległych od 2 o nie więcej niż 3.", pkt: 1, pola: [{ l: "odp." }] },
+    {
+      nr: 11,
+      t: M`$A = (-1; 4]$, $B = [0; 4]$. Czy $A \subset B$? Czy $B \subset A$? Podaj liczbę, która to pokazuje.`,
+      pkt: 2,
+      pola: [{ l: "odp." }],
+    },
+  ],
+};
+
+</script>
+    <script>
+      /* Silnik strony „Zbiory i przedziały”: zakładki dni, tablice krok po kroku, pytania ze sprawdzaniem, próbna kartkówka wysyłana tacie, tryb ?wszystko do przeglądu. */
+      const WSZYSTKO = /[?&]wszystko/.test(location.search);
+      const PREF = "zbiory1:";
+      const pam = {
+        get(k) {
+          try {
+            return localStorage.getItem(PREF + k);
+          } catch (e) {
+            return null;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem(PREF + k, v);
+          } catch (e) {}
+        },
+      };
+      const rys = (r) => (typeof r === "function" ? r() : r || "");
+      function math(el) {
+        if (window.renderMathInElement)
+          renderMathInElement(el, {
+            delimiters: [{ left: "$", right: "$", display: false }],
+            throwOnError: false,
+          });
+      }
+
+      /* ---------- odczyt odpowiedzi ---------- */
+      function liczbaZ(s) {
+        s = String(s)
+          .trim()
+          .replace(/\s+/g, " ")
+          .replace(/[−–—]/g, "-")
+          .replace(/,/g, ".")
+          .replace(/·|×/g, "*");
+        if (!s) return NaN;
+        if (/^[+-]?(∞|inf)$/i.test(s))
+          return s.startsWith("-") ? -Infinity : Infinity;
+        const mm = s.match(/^([+-]?)(\d+) (\d+)\/(\d+)$/);
+        if (mm) return (mm[1] === "-" ? -1 : 1) * (+mm[2] + mm[3] / mm[4]);
+        let e = s
+          .replace(/\s/g, "")
+          .replace(/(\d|π|\))(?=√|π|\()/g, "$1*")
+          .replace(/√(\d+(?:\.\d+)?)/g, "Math.sqrt($1)")
+          .replace(/√\(/g, "Math.sqrt(")
+          .replace(/π/g, "Math.PI");
+        if (!/^[0-9+\-*/(). ]*$/.test(e.replace(/Math\.sqrt|Math\.PI/g, "")))
+          return NaN;
+        try {
+          const v = Function('"use strict";return (' + e + ")")();
+          return typeof v === "number" && isFinite(v) ? v : NaN;
+        } catch (er) {
+          return NaN;
+        }
+      }
+      function zbiorZ(s) {
+        s = String(s).trim().replace(/^\{/, "").replace(/\}$/, "").trim();
+        if (s === "" || s === "∅" || /^pusty$/i.test(s)) return [];
+        const czesci = s.includes(";") ? s.split(";") : s.split(",");
+        const out = new Set();
+        for (let c of czesci) {
+          c = c.trim();
+          if (!c) continue;
+          const v = liczbaZ(c);
+          out.add(
+            isNaN(v)
+              ? "t:" + c.toLowerCase().replace(/\s/g, "").replace(/[−–]/g, "-")
+              : "n:" + Math.round(v * 1e9) / 1e9,
+          );
+        }
+        return [...out].sort();
+      }
+      function przedzialZ(s) {
+        s = String(s)
+          .trim()
+          .replace(/[⟨〈]/g, "[")
+          .replace(/[⟩〉]/g, "]");
+        if (s.startsWith("<")) s = "[" + s.slice(1);
+        if (s.endsWith(">")) s = s.slice(0, -1) + "]";
+        const m = s.match(/^([\[(])(.*)([\])])$/);
+        if (!m) return null;
+        let p = m[2].includes(";") ? m[2].split(";") : m[2].split(",");
+        if (p.length !== 2) return null;
+        const a = liczbaZ(p[0]),
+          b = liczbaZ(p[1]);
+        if (isNaN(a) || isNaN(b)) return null;
+        return { a, b, la: m[1] === "[", lb: m[3] === "]" };
+      }
+      const rowne = (x, y) => x === y || Math.abs(x - y) < 1e-7;
+
+      /* ocena odpowiedzi: {ok, msg} */
+      function ocen(q, val) {
+        if (q.typ === "liczba") {
+          const v = liczbaZ(val),
+            a = liczbaZ(q.a);
+          if (isNaN(v))
+            return { ok: false, msg: "Wpisz liczbę, np. 7, -2, 1/2 albo 0,5." };
+          return { ok: rowne(v, a) };
+        }
+        if (q.typ === "rodzina") {
+          const czytaj = (s) => [...new Set((String(s).match(/\{[^}]*\}/g) || []).map((z) => zbiorZ(z).join("|")))].sort();
+          const u = czytaj(val), a = czytaj(q.a);
+          if (!u.length) return { ok: false, msg: "Każdy podzbiór zapisz w klamrach, np. {1, 2}, {1, 3}." };
+          if (u.length === a.length && u.every((x, i) => x === a[i])) return { ok: true };
+          const brak = a.filter((x) => !u.includes(x)).length, nad = u.filter((x) => !a.includes(x)).length;
+          return { ok: false, msg: brak && !nad ? `Brakuje podzbiorów: ${brak}.` : nad && !brak ? `Za dużo podzbiorów: ${nad}.` : "Część podzbiorów się nie zgadza." };
+        }
+        if (q.typ === "zbior") {
+          const u = zbiorZ(val),
+            a = zbiorZ(q.a);
+          if (u.length === a.length && u.every((x, i) => x === a[i]))
+            return { ok: true };
+          const brak = a.filter((x) => !u.includes(x)).length,
+            nad = u.filter((x) => !a.includes(x)).length;
+          let msg = "";
+          if (brak && !nad)
+            msg =
+              brak === 1
+                ? "Brakuje jednego elementu."
+                : `Brakuje ${brak} elementów.`;
+          else if (nad && !brak)
+            msg =
+              nad === 1
+                ? "Jeden element jest za dużo."
+                : `${nad} elementy są za dużo.`;
+          else if (nad && brak) msg = "Część elementów się nie zgadza.";
+          return { ok: false, msg };
+        }
+        if (q.typ === "przedzial") {
+          const u = przedzialZ(val),
+            a = przedzialZ(q.a);
+          if (!u)
+            return {
+              ok: false,
+              msg: "Zapisz przedział z nawiasami i średnikiem, np. (−2; 3] albo [1; ∞).",
+            };
+          if ((!isFinite(u.a) && u.la) || (!isFinite(u.b) && u.lb))
+            return { ok: false, msg: "Przy ∞ nawias jest zawsze okrągły." };
+          if (rowne(u.a, a.a) && rowne(u.b, a.b)) {
+            if (u.la === a.la && u.lb === a.lb) return { ok: true };
+            return {
+              ok: false,
+              msg: "Końce dobre. Sprawdź nawiasy: czy każdy koniec należy do zbioru?",
+            };
+          }
+          if (u.a > u.b)
+            return { ok: false, msg: "Mniejsza liczba idzie zawsze na lewo." };
+          return { ok: false, msg: "Któryś koniec się nie zgadza." };
+        }
+        return { ok: String(val).trim() === String(q.a).trim() };
+      }
+
+      /* ---------- tablica krok po kroku ---------- */
+      function tablica(kroki, id) {
+        const w = document.createElement("div");
+        w.className = "board-wrap";
+        w.dataset.b = id;
+        if (WSZYSTKO) {
+          w.innerHTML = kroki
+            .map(
+              (k, i) =>
+                `<div class="krokdruk"><div class="ilek">Krok ${i + 1} z ${kroki.length}</div><div class="board"><div class="scr">${rys(k.r)}</div></div><div class="say">${k.s}</div></div>`,
+            )
+            .join("");
+          return w;
+        }
+        w.innerHTML = `<div class="board"><div class="scr"></div></div><div class="say"></div><div class="nav"><button class="wst" type="button">Wstecz</button><span class="ile"></span><button class="dal" type="button">Dalej</button></div>`;
+        let i = 0;
+        const scr = w.querySelector(".scr"),
+          say = w.querySelector(".say");
+        const pokaz = () => {
+          scr.innerHTML = rys(kroki[i].r);
+          say.innerHTML = kroki[i].s;
+          scr.classList.remove("nowa");
+          void scr.offsetWidth;
+          scr.classList.add("nowa");
+          w.querySelector(".ile").textContent =
+            `Krok ${i + 1} z ${kroki.length}`;
+          w.querySelector(".wst").disabled = i === 0;
+          w.querySelector(".dal").disabled = i === kroki.length - 1;
+          math(scr);
+          math(say);
+        };
+        w.querySelector(".dal").onclick = () => {
+          if (i < kroki.length - 1) {
+            i++;
+            pokaz();
+          }
+        };
+        w.querySelector(".wst").onclick = () => {
+          if (i > 0) {
+            i--;
+            pokaz();
+          }
+        };
+        w._pokaz = pokaz;
+        return w;
+      }
+
+      /* ---------- pytania ---------- */
+      const KLAW = {
+        zbior: ["{", "}", ",", ";", "/", "−", "√", "∅"],
+        rodzina: ["{", "}", ","],
+        kart: ["{", "}", "(", ")", "[", "]", ";", ",", "/", "−", "√", "π", "∞", "∅", "∈", "∉", "⊂", "⊄", "ℕ", "ℤ", "ℝ", ":", "≤", "≥", "<", ">", "²"],
+        przedzial: ["(", ")", "[", "]", ";", "∞", "−", "/", ",", "√", "π"],
+        liczba: ["−", "/", ",", "√", "π"],
+      };
+      function opisOdp(q) {
+        return q.typ === "zbior" ? (q.a === "∅" ? "∅" : `{${q.a}}`) : q.a;
+      }
+      function pytanie(q, id, nr, liczPostep) {
+        const d = document.createElement("div");
+        d.className = "q";
+        d.dataset.id = id;
+        const zrob = pam.get("q:" + id) === "1";
+        let h = `<div class="t"><b>${nr}.</b> ${q.t}</div>`;
+        if (q.rys) h += `<div class="rysq">${rys(q.rys)}</div>`;
+        if (q.hint)
+          h += `<button class="hbtn" type="button">Podpowiedź</button><div class="hint">${q.hint}</div>`;
+        if (q.typ === "wybor")
+          h += `<div class="op">${q.opcje.map((o, i) => `<button type="button" data-i="${i}">${o}</button>`).join("")}</div>`;
+        else
+          h += `<div class="in"><input type="text" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="${q.typ === "zbior" ? "np. {1, 2, 3}" : q.typ === "przedzial" ? "np. (−2; 3]" : q.typ === "rodzina" ? "np. {1, 2}, {1, 3}" : "np. 7, 1,5 albo 3/2"}"><button class="sprawdz" type="button">Sprawdź</button></div><div class="kb">${(KLAW[q.typ] || []).map((k) => `<button type="button">${k}</button>`).join("")}</div>`;
+        h += `<div class="fb"></div><div class="odp">Odpowiedź: ${q.typ === "wybor" ? q.a : opisOdp(q)}</div>`;
+        d.innerHTML = h;
+        const fb = d.querySelector(".fb");
+        const why = q.why ? `<span class="why">${q.why}</span>` : "";
+        const wynik = (r) => {
+          fb.className = "fb " + (r.ok ? "ok" : "bad");
+          fb.innerHTML = r.ok
+            ? `Dobrze!${why}`
+            : `Jeszcze nie. ${r.msg || ""}${why}`;
+          math(fb);
+          if (r.ok) {
+            pam.set("q:" + id, "1");
+            liczPostep();
+          }
+        };
+        if (q.hint)
+          d.querySelector(".hbtn").onclick = () =>
+            d.querySelector(".hint").classList.toggle("on");
+        if (q.typ === "wybor") {
+          d.querySelectorAll(".op button").forEach((b) => {
+            b.onclick = () => {
+              const ok = q.opcje[+b.dataset.i] === q.a;
+              d.querySelectorAll(".op button").forEach((x) =>
+                x.classList.remove("ok", "bad"),
+              );
+              b.classList.add(ok ? "ok" : "bad");
+              wynik({ ok });
+            };
+          });
+        } else {
+          const inp = d.querySelector("input");
+          const go = () => wynik(ocen(q, inp.value));
+          d.querySelector(".sprawdz").onclick = go;
+          inp.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") go();
+          });
+          d.querySelectorAll(".kb button").forEach((b) => {
+            b.addEventListener("pointerdown", (e) => e.preventDefault());
+            b.onclick = () => {
+              const s = inp.selectionStart ?? inp.value.length,
+                e2 = inp.selectionEnd ?? inp.value.length;
+              inp.setRangeText(b.textContent, s, e2, "end");
+              inp.focus();
+            };
+          });
+          if (zrob) {
+            inp.value = opisOdp(q);
+          }
+        }
+        if (zrob) {
+          fb.className = "fb ok";
+          fb.innerHTML = "Zrobione wcześniej.";
+        }
+        if (WSZYSTKO) {
+          if (q.hint) d.querySelector(".hint").classList.add("on");
+          if (!/bezodp/.test(location.search)) {
+            const o = d.querySelector(".odp");
+            o.style.display = "block";
+            if (q.why) o.insertAdjacentHTML("beforeend", `<br><span style="color:var(--tx)">Wyjaśnienie po odpowiedzi: ${q.why}</span>`);
+          }
+        }
+        return d;
+      }
+
+      /* ---------- dzień ---------- */
+      function budujDzien(dz) {
+        const sec = document.getElementById("d" + dz.nr);
+        const wszystkieId = [];
+        sec.innerHTML = `<div class="dzien-head"><span class="nr">Dzień ${dz.nr}</span><h2>${dz.tytul}</h2><div class="meta">${dz.strony} · ${dz.czas}</div><p>${dz.cel}</p><div class="postep" id="post${dz.nr}"></div></div>`;
+        const liczPostep = () => {
+          const n = wszystkieId.filter(
+            (id) => pam.get("q:" + id) === "1",
+          ).length;
+          document.getElementById("post" + dz.nr).textContent =
+            `Pytania zrobione: ${n} z ${wszystkieId.length}`;
+          const t = document.querySelector(
+            `#tabs button[data-t="d${dz.nr}"] .ptk`,
+          );
+          if (t) t.textContent = n === wszystkieId.length ? " ✓" : "";
+        };
+        dz.czesci.forEach((c, ci) => {
+          const s = document.createElement("section");
+          s.className = "cz";
+          s.innerHTML = `<span class="nr">Część ${dz.nr}.${ci + 1}</span><h2>${c.tytul}</h2><p>${c.wstep}</p>`;
+          s.appendChild(tablica(c.tablica, `${dz.nr}-${ci + 1}`));
+          const h = document.createElement("h3");
+          h.textContent = "Sprawdź się";
+          s.appendChild(h);
+          c.sprawdz.forEach((q, qi) => {
+            const id = `${dz.nr}-${ci + 1}-${qi + 1}`;
+            wszystkieId.push(id);
+            s.appendChild(pytanie(q, id, qi + 1, liczPostep));
+          });
+          sec.appendChild(s);
+        });
+        const z = document.createElement("section");
+        z.className = "cz";
+        z.innerHTML = `<span class="nr">Zadania dnia</span><h2>${dz.zadaniaTytul || "Zadania na koniec dnia"}</h2><p class="lead">${dz.zadaniaWstep || "Wszystko z dzisiaj, wymieszane. Liczby są inne niż na tablicach."}</p>`;
+        dz.zadania.forEach((q, qi) => {
+          const id = `${dz.nr}-z-${qi + 1}`;
+          wszystkieId.push(id);
+          z.appendChild(pytanie(q, id, qi + 1, liczPostep));
+        });
+        sec.appendChild(z);
+        const k = document.createElement("section");
+        k.className = "ksiazka";
+        k.innerHTML = `<h3 style="color:var(--org);margin-top:0">Do zeszytu z podręcznika</h3><p class="lead" style="margin:0 0 6px">Te zadania są w stylu kartkówki. Rób je na papierze, odpowiedzi sprawdzisz na końcu podręcznika.</p><ul>${dz.podrecznik.map((p) => `<li>${p}</li>`).join("")}</ul>`;
+        sec.appendChild(k);
+        liczPostep();
+        math(sec);
+      }
+
+      /* ---------- próbna kartkówka ---------- */
+      function budujKartkowke() {
+        const K = KARTKOWKA,
+          sec = document.getElementById("kart");
+        sec.innerHTML = `<div class="dzien-head"><span class="nr">Próbna kartkówka</span><h2>${K.tytul}</h2><div class="meta">${K.czas}</div><p>${K.wstep}</p></div>`;
+        const s = document.createElement("section");
+        s.className = "cz";
+        K.zad.forEach((z) => {
+          const d = document.createElement("div");
+          d.className = "kz";
+          d.innerHTML = `<div class="t"><b>${z.nr}.</b> ${z.t} <span class="lead">(${z.pkt} pkt)</span></div>${z.rys ? `<div class="rysq">${rys(z.rys)}</div>` : ""}${z.pola
+            .map(
+              (p, i) =>
+                `<div class="pole"><span class="pl2">${p.l}</span><div style="flex:1;min-width:0">${p.t ? `<div>${p.t}</div>` : ""}<textarea data-k="${z.nr}-${i}" rows="1"></textarea><div class="kb">${KLAW.kart.map((k) => `<button type="button">${k}</button>`).join("")}</div></div></div>`,
+            )
+            .join("")}`;
+          s.appendChild(d);
+        });
+        s.insertAdjacentHTML(
+          "beforeend",
+          `<button class="wyslij" type="button">Wyślij odpowiedzi tacie</button><textarea id="kart-tekst" readonly></textarea>`,
+        );
+        sec.appendChild(s);
+        s.querySelectorAll("textarea[data-k]").forEach((t) => {
+          t.parentElement.querySelectorAll(".kb button").forEach((b) => {
+            b.addEventListener("pointerdown", (e) => e.preventDefault());
+            b.onclick = () => {
+              const p0 = t.selectionStart ?? t.value.length, p1 = t.selectionEnd ?? t.value.length;
+              t.setRangeText(b.textContent, p0, p1, "end");
+              t.focus();
+              pam.set("k:" + t.dataset.k, t.value);
+            };
+          });
+          t.value = pam.get("k:" + t.dataset.k) || "";
+          t.addEventListener("input", () =>
+            pam.set("k:" + t.dataset.k, t.value),
+          );
+        });
+        s.querySelector(".wyslij").onclick = async () => {
+          let txt = `${K.tytul} (próbna kartkówka)\n`;
+          K.zad.forEach((z) =>
+            z.pola.forEach((p, i) => {
+              const v = s
+                .querySelector(`textarea[data-k="${z.nr}-${i}"]`)
+                .value.trim();
+              txt += `${z.nr}. ${p.l} ${v || "(puste)"}\n`;
+            }),
+          );
+          const pole = document.getElementById("kart-tekst");
+          pole.value = txt;
+          pole.style.display = "block";
+          try {
+            if (navigator.share) {
+              await navigator.share({ text: txt });
+              return;
+            }
+          } catch (e) {}
+          try {
+            await navigator.clipboard.writeText(txt);
+            alertInline(s, "Skopiowane. Wklej tacie w wiadomości.");
+          } catch (e) {
+            alertInline(s, "Zaznacz tekst poniżej i skopiuj go tacie.");
+          }
+        };
+        math(sec);
+      }
+      function alertInline(el, t) {
+        let p = el.querySelector(".info");
+        if (!p) {
+          p = document.createElement("p");
+          p.className = "info lead";
+          el.appendChild(p);
+        }
+        p.textContent = t;
+      }
+
+      /* ---------- zakładki ---------- */
+      const ZAKL = [
+        ["mapa", "Mapa"],
+        ["d1", "Dzień 1"],
+        ["d2", "Dzień 2"],
+        ["d3", "Dzień 3"],
+        ["kart", "Kartkówka"],
+        ["sciaga", "Ściąga"],
+      ];
+      function start() {
+        const tresc = document.getElementById("tresc"),
+          tabs = document.getElementById("tabs");
+        ZAKL.forEach(([id, nazwa]) => {
+          tresc.insertAdjacentHTML(
+            "beforeend",
+            `<div class="tabsec" id="${id}"></div>`,
+          );
+          tabs.insertAdjacentHTML(
+            "beforeend",
+            `<button type="button" data-t="${id}">${nazwa}<span class="ptk"></span></button>`,
+          );
+        });
+        document.getElementById("mapa").innerHTML = MAPA;
+        document.getElementById("sciaga").innerHTML = SCIAGA();
+        DNI.forEach(budujDzien);
+        budujKartkowke();
+        math(document.getElementById("mapa"));
+        math(document.getElementById("sciaga"));
+        const pokaz = (id) => {
+          document
+            .querySelectorAll(".tabsec")
+            .forEach((s) => s.classList.toggle("on", s.id === id));
+          tabs
+            .querySelectorAll("button")
+            .forEach((b) => b.classList.toggle("on", b.dataset.t === id));
+          document.querySelectorAll(`#${id} .board-wrap`).forEach((w) => {
+            if (w._pokaz && !w._ok) {
+              w._pokaz();
+              w._ok = 1;
+            }
+          });
+          pam.set("zakl", id);
+        };
+        tabs.querySelectorAll("button").forEach(
+          (b) =>
+            (b.onclick = () => {
+              pokaz(b.dataset.t);
+              window.scrollTo(0, 0);
+            }),
+        );
+        document.querySelectorAll("[data-idz]").forEach(
+          (b) =>
+            (b.onclick = () => {
+              pokaz(b.dataset.idz);
+              window.scrollTo(0, 0);
+            }),
+        );
+        if (WSZYSTKO) {
+          document.body.classList.add("wszystko");
+          tabs.style.display = "none";
+          document
+            .querySelectorAll(".tabsec")
+            .forEach((s) => s.classList.add("on"));
+          math(document.body);
+        } else pokaz(pam.get("zakl") || "mapa");
+      }
+      window.addEventListener("DOMContentLoaded", () => {
+        const czekaj = () =>
+          window.renderMathInElement ? start() : setTimeout(czekaj, 50);
+        czekaj();
+      });
+    </script>
+  </body>
+</html>
