@@ -422,6 +422,26 @@
         padding-top: 12px;
         margin-top: 12px;
       }
+      .znaki {
+        font-size: 0.88rem;
+        color: var(--mut);
+        border-left: 3px solid var(--cyan);
+        padding: 4px 10px;
+        margin: 8px 0 4px;
+        background: color-mix(in srgb, var(--cyan) 6%, transparent);
+        border-radius: 0 8px 8px 0;
+      }
+      .znaki b {
+        color: var(--cyan);
+      }
+      .czyt {
+        font-size: 0.95rem;
+        border-left: 3px solid var(--yel);
+        padding: 4px 10px;
+        margin: 0 0 6px;
+        background: color-mix(in srgb, var(--yel) 8%, transparent);
+        border-radius: 0 8px 8px 0;
+      }
       .q .t {
         margin-bottom: 8px;
       }
@@ -1002,7 +1022,7 @@ DNI.push({
   tytul: "Zbiory: liczy się, co jest w środku",
   strony: "Podręcznik str. 62–64",
   czas: "4 części po około 10 minut; zadania z podręcznika możesz zrobić osobno, później",
-  cel: M`Po dzisiaj umiesz: czytać znaki $\in$, $\notin$, $\subset$, $\emptyset$, wypisać elementy zbioru opisanego warunkiem i sprawdzić, czy jeden zbiór jest podzbiorem drugiego.`,
+  cel: "Po dzisiaj umiesz: powiedzieć, co jest w zbiorze, przeczytać zapis zbioru (każdy znak wyjaśniamy tam, gdzie się pojawia), wypisać liczby ze zbioru opisanego przepisem i sprawdzić, czy jeden zbiór mieści się w drugim.",
   czesci: [
     {
       tytul: "Zbiór to garaż",
@@ -1568,7 +1588,7 @@ DNI.push({
   tytul: "Działania na zbiorach",
   strony: "Podręcznik str. 65–68",
   czas: "4 części po około 10 minut; zadania z podręcznika możesz zrobić osobno, później",
-  cel: M`Po dzisiaj umiesz: wyznaczyć $A \cap B$, $A \cup B$, $A \setminus B$ i $A'$ z listy albo z diagramu, czytać diagram z trzema kołami i rozwiązać zadanie z treścią rysunkiem.`,
+  cel: "Po dzisiaj umiesz: znaleźć część wspólną dwóch zbiorów, ich sumę, różnicę i dopełnienie, z listy albo z rysunku kół, przeczytać rysunek z trzema kołami i rozwiązać zadanie z treścią rysunkiem.",
   czesci: [
     {
       tytul: M`Część wspólna $\cap$: to, co jest w obu`,
@@ -2872,6 +2892,224 @@ const KARTKOWKA = {
 
 </script>
     <script>
+/* Objaśnienia znaków w miejscu użycia: ramka „Znaki” pod każdym krokiem tablicy i pytaniem (wykrywa znaki w tekście) oraz zdania „Czytasz:” tłumaczące pytania słowami. */
+
+/* reguły: [test(tekst, wzory), objaśnienie]; wzory = fragmenty między znakami $ */
+const ZNAKI = [
+  [
+    (t) => /\\\{/.test(t) || /\{\s*[^\s}]/.test(t.replace(/\\[a-zA-Z]+(\{[^}]*\})+/g, "").replace(/\^\{[^}]*\}/g, "")),
+    "{ } – klamry: w środku są elementy zbioru (albo przepis na nie)",
+  ],
+  [(t) => /\\notin|∉/.test(t), "∉ – nie należy do zbioru (nie ma go w środku)"],
+  [
+    (t) => /\\in(?![a-zA-Z])|∈/.test(t.replace(/\\notin/g, "")),
+    "∈ – należy do zbioru (jest w środku)",
+  ],
+  [
+    (t) => /\\not\\subset|⊄/.test(t),
+    "⊄ – nie jest podzbiorem: nie mieści się cały w drugim zbiorze",
+  ],
+  [
+    (t) => /\\subset|⊂/.test(t.replace(/\\not\\subset/g, "")),
+    "⊂ – jest podzbiorem: cały mieści się w drugim zbiorze",
+  ],
+  [(t) => /\\emptyset|∅/.test(t), "∅ – zbiór pusty: nie ma w nim nic"],
+  [
+    (t, w) => w.some((m) => /\\\{[^]*:[^]*\\\}/.test(m)),
+    ": – w klamrach czytasz „takich, że”; po nim stoi warunek",
+  ],
+  [(t) => /\\mathbb\{N\}|ℕ/.test(t), "ℕ – liczby naturalne: 0, 1, 2, 3, …"],
+  [
+    (t) => /\\mathbb\{Z\}|ℤ/.test(t),
+    "ℤ – liczby całkowite: …, −2, −1, 0, 1, 2, …",
+  ],
+  [
+    (t) => /\\mathbb\{Q\}|ℚ/.test(t),
+    "ℚ – liczby wymierne: te, które da się zapisać ułamkiem",
+  ],
+  [
+    (t) => /\\mathbb\{R\}|ℝ/.test(t),
+    "ℝ – liczby rzeczywiste: wszystkie liczby z osi",
+  ],
+  [
+    (t) => /\^2|²/.test(t),
+    "n² – kwadrat: liczba razy ona sama, np. 3² = 3 · 3 = 9",
+  ],
+  [
+    (t) => /\\sqrt|√/.test(t),
+    "√ – pierwiastek: √9 to liczba, która razy ona sama daje 9, czyli 3",
+  ],
+  [
+    (t) => /\\cap|∩/.test(t),
+    "∩ – część wspólna: to, co jest w obu zbiorach naraz",
+  ],
+  [
+    (t) => /\\cup|∪/.test(t),
+    "∪ – suma: wszystko z obu zbiorów, każdy element raz",
+  ],
+  [
+    (t) => /\\setminus/.test(t) || /[A-ZLJ] \\ [A-Z(]/.test(t),
+    "\\ – różnica: elementy pierwszego zbioru bez tych z drugiego",
+  ],
+  [
+    (t, w) => /′/.test(t) || w.some((m) => /[A-Z)]'/.test(m)),
+    "A′ – dopełnienie: wszystko z U, czego nie ma w A",
+  ],
+  [
+    (t, w) => w.some((m) => /(^|[^\\a-zA-Z])U([^a-zA-Z]|$)/.test(m)),
+    "U – przestrzeń: wszystko, o czym mowa w zadaniu (cały prostokąt)",
+  ],
+  [
+    (t, w) => w.some((m) => /</.test(m)) || /(^|\s)<\s/.test(t),
+    "&lt; – mniejsze od",
+  ],
+  [(t, w) => w.some((m) => />/.test(m)), "&gt; – większe od"],
+  [(t) => /\\le(?![a-zA-Z])|≤/.test(t), "≤ – mniejsze albo równe"],
+  [(t) => /\\ge(?![a-zA-Z])|≥/.test(t), "≥ – większe albo równe"],
+  [
+    (t) => /\\infty|∞/.test(t),
+    "∞ – nieskończoność: bez końca; przy niej nawias zawsze okrągły",
+  ],
+  [
+    (t, w) => w.some((m) => /[\[(][^;$]*;[^$]*[\])]/.test(m)),
+    "(a; b) – przedział: wszystkie liczby od a do b; nawias okrągły – koniec nie należy, kwadratowy – należy",
+  ],
+  [(t) => /\\pi|π/.test(t), "π – liczba pi, około 3,14"],
+  [
+    (t) => /\\frac/.test(t),
+    "ułamek z kreską, np. ½ to 1 podzielone na 2, czyli 0,5",
+  ],
+  [(t) => /\\cdot|·/.test(t), "· – razy (mnożenie)"],
+  [(t) => /\\approx|≈/.test(t), "≈ – w przybliżeniu, około"],
+];
+
+/* ramka z objaśnieniem znaków, które występują w podanych tekstach (HTML, z zapisem matematycznym między $) */
+function znakiHTML(...teksty) {
+  const t = teksty
+    .filter(Boolean)
+    .join(" ")
+    .replace(/<svg[^]*?<\/svg>/g, " ")
+    .replace(/<\/?[a-zA-Z][^>]*>/g, " ");
+  const w = t.match(/\$[^$]+\$/g) || [];
+  const lista = ZNAKI.filter(([test]) => test(t, w)).map(
+    ([, o]) => `<div>${o}</div>`,
+  );
+  return lista.length
+    ? `<div class="znaki"><b>Znaki tutaj:</b>${lista.join("")}</div>`
+    : "";
+}
+
+const CZ_REL =
+  "Sprawdzasz, czy cały pierwszy zbiór (A) mieści się w drugim (B), czy cały drugi mieści się w pierwszym, czy żadne.";
+const CZ_RYS =
+  "Odczytaj z rysunku, od której do której liczby idzie pasek. Pełne kółko – ten koniec należy (nawias kwadratowy), puste – nie należy (nawias okrągły). Strzałka – bez końca.";
+
+/* pytanie słowami; klucz = numer pytania na stronie (dzień-część-nr albo dzień-z-nr) */
+const CZYT = {
+  "1-1-1":
+    "Czy pierwiastek z 9 należy do zbioru A z rysunku? Najpierw policz √9: jaka liczba razy ona sama daje 9? Potem sprawdź, czy ta liczba jest w owalu A.",
+  "1-1-2": "Czy liczba 1 jest w środku zbioru A z rysunku?",
+  "1-1-3":
+    "Czy zbiór z liczbami 7, 1, 5 to ten sam zbiór co zbiór z liczbami 1, 5, 7?",
+  "1-3-1": CZ_REL,
+  "1-3-2":
+    CZ_REL +
+    " Najpierw wypisz dzielniki: liczby, przez które 6 (i 15) dzieli się bez reszty.",
+  "1-3-3":
+    "Pierwszy zapis mówi: „liczba 3 jest podzbiorem zbioru 1, 2, 3”. Drugi: „zbiór, w którym jest sama trójka, jest podzbiorem zbioru 1, 2, 3”. Który ma sens?",
+  "1-3-4": "Czy zbiór pusty mieści się w całości w zbiorze z liczbami 5 i 7?",
+  "1-3-5":
+    "Dlaczego liczby całkowite nie mieszczą się w całości w liczbach naturalnych?",
+  "1-4-1":
+    "Wypisz wszystkie pary liter, które da się wybrać z liter a, b, c. Każdą parę zapisz w klamrach, np. {a, b}.",
+  "1-4-2": "Ile różnych par da się wybrać z liczb 1, 2, 3, 4, 5?",
+  "1-4-3": "Na ile sposobów wybierzesz 4 litery z pięciu liter a, b, c, d, e?",
+  "1-z-5":
+    "A to zbiór wypisanych liczb. B to wszystkie liczby całkowite, których kwadrat jest mniejszy od 15 albo równy 15. Czy w obu są dokładnie te same liczby?",
+  "1-z-6": CZ_REL + " Najpierw wypisz dzielniki 18 i dzielniki 30.",
+  "1-z-8":
+    "Wybierasz 3 liczby z 0, 1, 2, 3, 4 i mnożysz je. Ile takich trójek daje wynik 0?",
+  "2-1-1": "Wypisz liczby, które są naraz w A i w B.",
+  "2-1-2": "Wypisz liczby, które są naraz w A i w B.",
+  "2-1-4":
+    "Wypisz liczby, które są naraz w A i w B. Gdy nie ma żadnej, wpisz znak zbioru pustego ∅.",
+  "2-2-1":
+    "Wypisz wszystkie liczby, które są w A albo w B (albo w obu). Każdą raz.",
+  "2-2-2":
+    "Wypisz wszystkie liczby, które są dzielnikami 6 albo dzielnikami 8. Każdą raz.",
+  "2-2-4": "Wypisz wszystkie litery, które leżą w kole A albo w kole B.",
+  "2-3-1": "Wypisz liczby z A, których nie ma w B.",
+  "2-3-2": "Wypisz liczby z B, których nie ma w A.",
+  "2-3-3": "Wypisz liczby z A, których nie ma w B.",
+  "2-3-4": "Wypisz liczby z U, których nie ma w A.",
+  "2-4-1":
+    "Wypisz liczby, które leżą naraz w kole B i w kole C, razem ze środkiem.",
+  "2-4-2": "Wypisz liczby z koła A, które nie leżą ani w kole B, ani w kole C.",
+  "2-4-3": "Wypisz wszystkie liczby, które leżą w którymkolwiek z kół.",
+  "2-z-1": "Wypisz wszystkie litery z koła A i z koła B, każdą raz.",
+  "2-z-2": "Wypisz litery z koła A, których nie ma w kole B.",
+  "2-z-3":
+    "Najpierw połącz oba koła w jeden zbiór. Potem wypisz litery, które leżą poza oboma kołami, ale w prostokącie U.",
+  "2-z-4": "Wypisz litery z B, których nie ma w A.",
+  "2-z-5": "Wypisz spółgłoski, które są w obu słowach.",
+  "2-z-6":
+    "Przeczytaj każdy zapis słowami. Pierwszy: „część wspólna A i B, bez tego, co leży w C”. Drugi: „C bez wszystkiego, co leży w A albo w B”. Trzeci: „część C wspólna z A razem z częścią C wspólną z B”. Który pasuje do żółtego kawałka?",
+  "2-z-7":
+    "Policz każdy zbiór z odpowiedzi: A ∪ B to wszystko z A i z B, A \\ B to A bez elementów B, B \\ A to B bez elementów A. W którym są same liczby nieparzyste?",
+  "2-z-10":
+    "Wypisz liczby, które są naraz w A i w B. Ta sama liczba może być zapisana raz ułamkiem, raz dziesiętnie.",
+  "2-z-11":
+    "Najpierw połącz A i B w jeden zbiór. Potem wypisz liczby z U, których w nim nie ma.",
+  "3-1-2":
+    "Między którymi dwiema liczbami całkowitymi leży minus pierwiastek z 10? √10 to liczba, która razy ona sama daje 10.",
+  "3-2-1":
+    "Zapisz w nawiasach wszystkie liczby x od −7 do 0, razem z −7 i z 0 (tak mówi znak ≤).",
+  "3-2-2":
+    "Zapisz w nawiasach wszystkie liczby większe od ½ i mniejsze od 9, bez samych końców.",
+  "3-2-3": CZ_RYS,
+  "3-2-4": "Czy liczba 2,5 leży w przedziale od −2 do 3?",
+  "3-2-5":
+    "Czy liczba 3 należy do przedziału od −2 do 3, w którym przy 3 stoi nawias okrągły?",
+  "3-3-1":
+    "Zapisz wszystkie liczby większe od 2¼ albo równe 2¼, w prawo bez końca.",
+  "3-3-2":
+    "Zapisz wszystkie liczby większe od −3, w prawo bez końca, bez samego −3.",
+  "3-3-3":
+    "Zapisz wszystkie liczby mniejsze od −⅓ albo równe −⅓, w lewo bez końca.",
+  "3-3-4": CZ_RYS,
+  "3-3-5":
+    "Przy każdym zapisie popatrz na nawias, który stoi obok ∞ (nieskończoności).",
+  "3-3-6":
+    "„5 jest większe od x albo równe x”, czyli x jest mniejsze od 5 albo równe 5.",
+  "3-4-1":
+    "Policz liczby całkowite (bez ułamków), które leżą między −2⅓ a 5. Przy −2⅓ nawias okrągły: ten koniec nie należy. Przy 5 kwadratowy: należy.",
+  "3-4-2":
+    "Policz liczby całkowite między −π a 2π, bez końców. π to około 3,14, więc 2π to około 6,28.",
+  "3-4-3": "Która liczba leży dokładnie w połowie drogi między −2 a 3?",
+  "3-4-4": "Jak długi jest kawałek osi od −4 do 2,5?",
+  "3-4-7":
+    "Czy cały przedział B (od −1 do 3) mieści się w przedziale A (od −1 do 2)? Uważaj na końce i nawiasy.",
+  "3-4-8":
+    "Dla ilu liczb całkowitych x pierwiastek z x wychodzi od 1 do 2, razem z 1 i 2?",
+  "3-z-1":
+    "Zapisz wszystkie liczby większe od −13/3 (bez niego) i mniejsze od 5 albo równe 5.",
+  "3-z-2": CZ_RYS,
+  "3-z-6": "Wypisz liczby całkowite od −25/4 (to −6¼) do −2, razem z końcami.",
+  "3-z-7":
+    "Szukasz przedziału z nawiasami kwadratowymi, którego oba końce są liczbami całkowitymi i który cały mieści się w przedziale od −2½ (bez niego) do 5 (z piątką).",
+  "3-z-8": "Która liczba leży w połowie drogi między 1¼ a 2¾?",
+  "3-z-9": "Sprawdź każdą liczbę: czy leży między −2½ a 3¼, bez końców?",
+  "3-z-10":
+    "Która liczba leży w połowie drogi między √2 a 4√2? (√2 to około 1,41)",
+  "3-z-11":
+    CZ_REL +
+    " A to wszystkie liczby mniejsze od 5. B to liczby większe od 1 i nie większe od 5.",
+  "3-z-12":
+    "Przedział od p do p + 1 i przedział od 2p do 2p + 1 mają się stykać dokładnie w jednym punkcie. Dla jakich liczb p tak jest?",
+};
+
+</script>
+    <script>
       /* Silnik strony „Zbiory i przedziały”: zakładki dni, tablice krok po kroku, pytania ze sprawdzaniem, próbna kartkówka wysyłana tacie, tryb ?wszystko do przeglądu. */
       const WSZYSTKO = /[?&]wszystko/.test(location.search);
       const PREF = "zbiory1:";
@@ -3032,7 +3270,7 @@ const KARTKOWKA = {
           w.innerHTML = kroki
             .map(
               (k, i) =>
-                `<div class="krokdruk"><div class="ilek">Krok ${i + 1} z ${kroki.length}</div><div class="board"><div class="scr">${rys(k.r)}</div></div><div class="say">${k.s}</div></div>`,
+                `<div class="krokdruk"><div class="ilek">Krok ${i + 1} z ${kroki.length}</div><div class="board"><div class="scr">${rys(k.r)}</div></div><div class="say">${k.s}${znakiHTML(k.s, rys(k.r))}</div></div>`,
             )
             .join("");
           return w;
@@ -3042,8 +3280,9 @@ const KARTKOWKA = {
         const scr = w.querySelector(".scr"),
           say = w.querySelector(".say");
         const pokaz = () => {
-          scr.innerHTML = rys(kroki[i].r);
-          say.innerHTML = kroki[i].s;
+          const rh = rys(kroki[i].r);
+          scr.innerHTML = rh;
+          say.innerHTML = kroki[i].s + znakiHTML(kroki[i].s, rh);
           scr.classList.remove("nowa");
           void scr.offsetWidth;
           scr.classList.add("nowa");
@@ -3087,6 +3326,9 @@ const KARTKOWKA = {
         d.dataset.id = id;
         const zrob = pam.get("q:" + id) === "1";
         let h = `<div class="t"><b>${nr}.</b> ${q.t}</div>`;
+        const cz = q.cz || CZYT[id];
+        if (cz) h += `<div class="czyt"><b>Czytasz:</b> ${cz}</div>`;
+        h += znakiHTML(q.t, (q.opcje || []).join(" "), cz);
         if (q.rys) h += `<div class="rysq">${rys(q.rys)}</div>`;
         if (q.hint)
           h += `<button class="hbtn" type="button">Podpowiedź</button><div class="hint">${q.hint}</div>`;
