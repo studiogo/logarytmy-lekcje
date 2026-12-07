@@ -1,0 +1,2677 @@
+<!doctype html>
+<!-- Powtórka na kartkówkę „Zbiory, przedziały, nierówności” (NOWA MATeMAtyka 1, str. 62–80): 5 części z rysunkami, ściąga i test bez sprawdzania na stronie. Składa ją buduj.py. -->
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kartkówka: zbiory, przedziały, nierówności</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    ></script>
+    <style>
+      :root {
+        --bg: #0f0f1e;
+        --card: #1a1a33;
+        --card2: #222244;
+        --tx: #f2f2fa;
+        --mut: #a6a6c8;
+        --line: #34345c;
+        --pink: #ff4fa3;
+        --cyan: #2ee6f0;
+        --vio: #b48cff;
+        --yel: #ffd84d;
+        --ok: #3ee08f;
+        --bad: #ff5c6c;
+        --org: #ff9b45;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--tx);
+        font:
+          17px/1.55 -apple-system,
+          system-ui,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+      }
+      main {
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 0 14px 60px;
+      }
+      .hero {
+        background: linear-gradient(
+          160deg,
+          #ff4fa3 0%,
+          #ff9b45 45%,
+          #7c4dff 100%
+        );
+        color: #14051a;
+        padding: 22px 18px 18px;
+        border-radius: 0 0 22px 22px;
+        margin: 0 -14px 12px;
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: 1.6rem;
+        line-height: 1.1;
+        font-weight: 900;
+        font-style: italic;
+        text-transform: uppercase;
+      }
+      .hero p {
+        margin: 6px 0 0;
+        font-weight: 600;
+      }
+      nav.tabs {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        padding: 8px 0;
+      }
+      nav.tabs button {
+        font: 700 1rem/1.2 inherit;
+        min-height: 44px;
+        border-radius: 10px;
+        border: 2px solid var(--line);
+        background: var(--card);
+        color: var(--tx);
+      }
+      nav.tabs button.on {
+        border-color: var(--pink);
+        background: color-mix(in srgb, var(--pink) 22%, var(--card));
+      }
+      .tab {
+        display: none;
+      }
+      .tab.on {
+        display: block;
+      }
+      .spis {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 6px 0 4px;
+      }
+      .spis a {
+        color: var(--tx);
+        text-decoration: none;
+        background: var(--card2);
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 9px 12px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+      }
+      section.cz {
+        background: var(--card);
+        border-radius: 16px;
+        padding: 14px 14px 10px;
+        margin: 16px 0;
+        scroll-margin-top: 64px;
+      }
+      section.cz > h2 {
+        margin: 0 0 4px;
+        font-size: 1.35rem;
+      }
+      section.cz > h2 .nr {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        border-radius: 99px;
+        background: var(--pink);
+        color: #160a14;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+        margin-right: 8px;
+        vertical-align: 3px;
+      }
+      .lead {
+        color: var(--mut);
+        font-size: 0.95rem;
+        margin: 0 0 8px;
+      }
+      h3 {
+        font-size: 1.08rem;
+        margin: 20px 0 6px;
+        color: var(--cyan);
+      }
+      .box {
+        border-left: 4px solid var(--k, var(--cyan));
+        background: color-mix(in srgb, var(--k, var(--cyan)) 9%, transparent);
+        border-radius: 0 10px 10px 0;
+        padding: 8px 12px;
+        margin: 10px 0;
+      }
+      .box .bt {
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--k, var(--cyan));
+        display: block;
+        margin-bottom: 2px;
+      }
+      .zasada {
+        --k: var(--cyan);
+      }
+      .pulapka {
+        --k: var(--bad);
+      }
+      .przyklad {
+        --k: var(--yel);
+      }
+      .nowe {
+        --k: var(--org);
+      }
+      .czyt {
+        color: var(--mut);
+        font-size: 0.95rem;
+      }
+      .czyt b {
+        color: var(--tx);
+        font-weight: 600;
+      }
+      .kroki {
+        list-style: none;
+        padding: 0;
+        margin: 8px 0;
+      }
+      .kroki li {
+        display: flex;
+        gap: 10px;
+        align-items: baseline;
+        padding: 7px 0;
+        border-bottom: 1px dashed var(--line);
+      }
+      .kroki li:last-child {
+        border-bottom: 0;
+      }
+      .kroki .w {
+        flex: 0 0 auto;
+        font-size: 1.1rem;
+        white-space: nowrap;
+      }
+      .kroki .c {
+        color: var(--mut);
+        font-size: 0.9rem;
+      }
+      .kroki li.wyn .w {
+        color: var(--yel);
+        font-weight: 700;
+      }
+      .znaki {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        padding: 8px 10px;
+        margin: 8px 0;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: var(--card2);
+      }
+      .znaki .zt {
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--cyan);
+        font-weight: 800;
+      }
+      .zn {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        line-height: 1.35;
+      }
+      .zs {
+        flex: 0 0 52px;
+        text-align: center;
+        font-weight: 800;
+        font-size: 1.05rem;
+        background: color-mix(in srgb, var(--cyan) 16%, transparent);
+        border-radius: 6px;
+        padding: 2px 0;
+        white-space: nowrap;
+      }
+      .zo {
+        font-size: 0.93rem;
+      }
+      svg.rys {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      .rysb {
+        background: #14142a;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 6px;
+        margin: 8px 0;
+      }
+      .pod {
+        text-align: center;
+        font-size: 0.95rem;
+        margin: 4px 0 2px;
+      }
+      .tb {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+        margin: 8px 0;
+      }
+      .tb th,
+      .tb td {
+        border: 1px solid var(--line);
+        padding: 6px 4px;
+        text-align: center;
+        vertical-align: middle;
+      }
+      .tb th {
+        font-size: 0.78rem;
+        color: var(--mut);
+        font-weight: 600;
+      }
+      details.spr {
+        border: 1px solid var(--line);
+        background: var(--card2);
+        border-radius: 12px;
+        margin: 8px 0;
+      }
+      details.spr summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 11px 12px;
+        min-height: 44px;
+        font-weight: 600;
+      }
+      details.spr summary::-webkit-details-marker {
+        display: none;
+      }
+      details.spr summary::after {
+        content: "Pokaż odpowiedź ▾";
+        display: block;
+        font-size: 0.8rem;
+        color: var(--cyan);
+        margin-top: 4px;
+        font-weight: 700;
+      }
+      details.spr[open] summary::after {
+        content: "Schowaj ▴";
+      }
+      details.spr .odp {
+        padding: 0 12px 12px;
+        color: var(--tx);
+      }
+      details.spr .odp b {
+        color: var(--ok);
+      }
+      .katex {
+        font-size: 1.06em;
+      }
+      /* ściąga */
+      .sc {
+        background: var(--card);
+        border-radius: 14px;
+        padding: 10px 12px;
+        margin: 10px 0;
+        border-left: 5px solid var(--k, var(--cyan));
+      }
+      .sc h3 {
+        margin: 0 0 4px;
+        color: var(--k, var(--cyan));
+      }
+      .sc ul {
+        margin: 4px 0;
+        padding-left: 20px;
+      }
+      /* test */
+      .q {
+        border: 1px solid var(--line);
+        background: var(--card2);
+        border-radius: 14px;
+        padding: 14px 12px;
+        margin-top: 14px;
+      }
+      .q .t {
+        font-size: 1.03rem;
+        font-weight: 600;
+        line-height: 1.45;
+        margin-bottom: 6px;
+      }
+      .q .t .qn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 30px;
+        height: 30px;
+        border-radius: 99px;
+        background: var(--pink);
+        color: #160a14;
+        font-size: 0.9rem;
+        margin-right: 6px;
+      }
+      .q .pkt {
+        color: var(--mut);
+        font-weight: 400;
+        font-size: 0.85rem;
+      }
+      .pole {
+        display: flex;
+        gap: 8px;
+        align-items: flex-start;
+        margin: 8px 0;
+      }
+      .pole .pl2 {
+        min-width: 26px;
+        font-weight: 700;
+        padding-top: 10px;
+      }
+      .pole .pt {
+        font-size: 0.95rem;
+        margin-bottom: 4px;
+      }
+      .pole textarea {
+        width: 100%;
+        min-height: 46px;
+        resize: vertical;
+        font: 1.05rem/1.4 inherit;
+        padding: 9px 10px;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        background: #0b0b18;
+        color: var(--tx);
+      }
+      .pole textarea:focus {
+        outline: none;
+        border-color: var(--cyan);
+      }
+      .kb {
+        display: none;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .kb.on {
+        display: flex;
+      }
+      .kb button {
+        font: 600 1.1rem/1 inherit;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 6px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--tx);
+      }
+      .wyslij {
+        font: 800 1.05rem inherit;
+        min-height: 48px;
+        padding: 12px 18px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--pink);
+        color: #160a14;
+        width: 100%;
+        margin-top: 18px;
+      }
+      #test-tekst {
+        width: 100%;
+        min-height: 180px;
+        margin-top: 10px;
+        display: none;
+        background: #0b0b18;
+        color: var(--tx);
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 8px;
+        font:
+          14px/1.4 ui-monospace,
+          monospace;
+      }
+      .info {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 10px 12px;
+        margin: 10px 0;
+      }
+      .komunikat {
+        color: var(--ok);
+        font-weight: 700;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header class="hero">
+        <h1>Kartkówka: zbiory, przedziały, nierówności</h1>
+        <p>
+          Cały dział na jednej stronie: powtórka z przykładami, ściąga i test.
+          Podręcznik str. 62–80.
+        </p>
+      </header>
+      <nav class="tabs" id="tabs">
+        <button type="button" data-t="pow" class="on">Powtórka</button>
+        <button type="button" data-t="sci">Ściąga</button>
+        <button type="button" data-t="test">Test</button>
+      </nav>
+
+      <!-- ================= POWTÓRKA ================= -->
+      <div id="pow" class="tab on">
+        <div class="info">
+          <b>Jak z tego korzystać</b>
+          <ol style="margin: 6px 0 0; padding-left: 20px">
+            <li>Obejrzyj wideo poniżej (8 minut): cały dział w skrócie.</li>
+            <li>
+              Przeczytaj powtórkę po kolei, 5 części (około 40 minut). W każdej
+              części zakryj odpowiedzi i spróbuj sam. Tu jest więcej niż w
+              wideo: różnica przedziałów, dopełnienie, nierówności z nawiasem i
+              z ułamkami.
+            </li>
+            <li>
+              Zrób test (zakładka „Test”, około 45 minut). Licz na kartce, wpisz
+              wyniki, wyślij tacie.
+            </li>
+            <li>Rano przed kartkówką przeczytaj zakładkę „Ściąga”.</li>
+          </ol>
+        </div>
+        <video
+          class="wideo"
+          controls
+          playsinline
+          preload="none"
+          src="kartkowka-wideo.mp4"
+          style="
+            width: 100%;
+            border-radius: 12px;
+            background: #000;
+            margin: 6px 0 4px;
+          "
+        ></video>
+        <p class="czyt" style="margin-top: 0">
+          Wideo: zbiory, przedziały i nierówności w 8 minut (około 37 MB, lepiej
+          przez Wi-Fi).
+        </p>
+        <h3 style="color: var(--tx)">Co będzie na kartkówce</h3>
+        <ol style="padding-left: 20px; margin: 4px 0">
+          <li>
+            <b>Zbiory</b>: co należy do zbioru, a co nie, i kiedy jeden zbiór
+            siedzi cały w drugim.
+          </li>
+          <li>
+            <b>Działania na zbiorach</b>: część wspólna, suma, różnica,
+            dopełnienie.
+          </li>
+          <li>
+            <b>Przedziały</b>: jak zapisać „wszystkie liczby od… do…” nawiasami
+            i narysować to na osi.
+          </li>
+          <li>
+            <b>Działania na przedziałach</b>: to samo co na zbiorach, tylko na
+            osi. <i>Nowe, str. 74.</i>
+          </li>
+          <li>
+            <b>Nierówności</b>: rozwiązujesz je prawie jak równania, a wynik
+            zapisujesz jako przedział. <i>Nowe, str. 77.</i>
+          </li>
+        </ol>
+        <p class="czyt">
+          Tematy idą po kolei i każdy korzysta z poprzedniego: wynik nierówności
+          to przedział, a dwa przedziały łączysz działaniami na zbiorach.
+        </p>
+        <div class="spis">
+          <a href="#s1">1. Zbiory</a><a href="#s2">2. Działania na zbiorach</a
+          ><a href="#s3">3. Przedziały</a
+          ><a href="#s4">4. Działania na przedziałach</a
+          ><a href="#s5">5. Nierówności</a><a href="#s6">Najczęstsze błędy</a>
+        </div>
+
+        <!-- 1. ZBIORY -->
+        <section class="cz" id="s1">
+          <h2><span class="nr">1</span>Zbiory</h2>
+          <p class="lead">
+            Podręcznik str. 62–64. Co należy do zbioru i co to jest podzbiór.
+          </p>
+          <div class="znaki">
+            <span class="zt">Znaki w tej części</span>
+            <div class="zn">
+              <span class="zs">{ }</span
+              ><span class="zo"
+                >nawiasy klamrowe: zbiór, w środku jego elementy</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\in$</span
+              ><span class="zo">„należy do”, „jest elementem”</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\notin$</span
+              ><span class="zo">„nie należy do”</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\mathbb{N}$</span
+              ><span class="zo"
+                >liczby naturalne: 0, 1, 2, 3, … (w Twoim podręczniku 0 jest
+                naturalne)</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\mathbb{Z}$</span
+              ><span class="zo">liczby całkowite: …, −2, −1, 0, 1, 2, …</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\mathbb{R}$</span
+              ><span class="zo"
+                >liczby rzeczywiste: wszystkie liczby na osi liczbowej (prosta z
+                zaznaczonymi liczbami, jak linijka), też ułamki i $\sqrt{2}$
+                (pierwiastek z 2, około 1,41)</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\lt$ $\le$</span
+              ><span class="zo"
+                >mniejsze niż; mniejsze lub równe (kreska pod spodem: tę liczbę
+                też bierzesz)</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">:</span
+              ><span class="zo">w zapisie zbioru czytasz „takie, że”</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\subset$</span
+              ><span class="zo"
+                >„jest podzbiorem”: cały pierwszy zbiór siedzi w drugim</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\not\subset$</span
+              ><span class="zo">„nie jest podzbiorem”</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\varnothing$</span
+              ><span class="zo">zbiór pusty: worek, w którym nie ma nic</span>
+            </div>
+          </div>
+          <div class="box zasada">
+            <span class="bt">Zasada</span>Zbiór to worek. W środku są elementy.
+            Kolejność i powtórki nie mają znaczenia: {1, 2} i {2, 1} to ten sam
+            zbiór. Zbiór nazywasz wielką literą (A, B), a elementy w środku to
+            liczby albo małe litery.
+          </div>
+          <div class="box przyklad">
+            <span class="bt">Przykład</span>$A = \{2, 4, 6\}$
+            <ul class="kroki">
+              <li>
+                <span class="w">$4 \in A$</span
+                ><span class="c"
+                  >Czytasz: „4 należy do A”. Prawda, 4 jest w worku.</span
+                >
+              </li>
+              <li>
+                <span class="w">$5 \notin A$</span
+                ><span class="c"
+                  >Czytasz: „5 nie należy do A”. Prawda, 5 nie ma w worku.</span
+                >
+              </li>
+            </ul>
+          </div>
+          <h3>Zbiór opisany warunkiem</h3>
+          <p>
+            Zapis $\{n \in \mathbb{N} : n \lt 4\}$ rozkładasz znak po znaku:
+          </p>
+          <table class="tb">
+            <tr>
+              <th>Kawałek</th>
+              <th>Znaczy</th>
+            </tr>
+            <tr>
+              <td>{</td>
+              <td>zaczyna się zbiór</td>
+            </tr>
+            <tr>
+              <td>$n \in \mathbb{N}$</td>
+              <td>bierzemy liczby naturalne i nazywamy je n</td>
+            </tr>
+            <tr>
+              <td>:</td>
+              <td>„takie, że”</td>
+            </tr>
+            <tr>
+              <td>$n \lt 4$</td>
+              <td>warunek: mniejsze od 4</td>
+            </tr>
+            <tr>
+              <td>}</td>
+              <td>koniec zbioru</td>
+            </tr>
+          </table>
+          <p>
+            Całość czytasz: <b>„zbiór liczb naturalnych mniejszych od 4”</b>.
+            Polecenie „wypisz elementy” znaczy: podaj każdą liczbę, która
+            przechodzi przez warunek. Wynik: $\{0, 1, 2, 3\}$.
+          </p>
+          <p>
+            W warunku może stać działanie, np. $\{n \in \mathbb{N} : 3n \lt
+            10\}$. Zapis $3n$ znaczy $3 \cdot n$ (kropka to mnożenie).
+            Sprawdzasz liczby naturalne po kolei: $3 \cdot 0 = 0$, $3 \cdot 1 =
+            3$, $3 \cdot 2 = 6$, $3 \cdot 3 = 9$ są mniejsze od 10, a $3 \cdot 4
+            = 12$ już nie. Wynik: $\{0, 1, 2, 3\}$.
+          </p>
+          <h3>Podzbiór</h3>
+          <div class="box zasada">
+            <span class="bt">Zasada</span>$A \subset B$ znaczy: każdy element A
+            jest też w B.
+          </div>
+          <ul class="kroki">
+            <li>
+              <span class="w">$\{1, 2\} \subset \{1, 2, 3\}$</span
+              ><span class="c">i 1, i 2 są w drugim zbiorze</span>
+            </li>
+            <li>
+              <span class="w">$\{1, 4\} \not\subset \{1, 2, 3\}$</span
+              ><span class="c">4 wystaje, nie ma go w drugim zbiorze</span>
+            </li>
+          </ul>
+          <div
+            class="rysb"
+            data-zagn='[{"t":"B","ex":"= {1, 2, 3}","k":"#KB","dl":24},{"t":"A","ex":"= {1, 2}: cały w środku B","k":"#KA","dl":24}]'
+          ></div>
+          <div class="pod">
+            $A \subset B$: worek A mieści się cały w worku B
+          </div>
+          <div
+            class="rysb"
+            data-venn='{"el":{"A":["4"],"AB":["1"],"B":["2","3"]},"pok":["A"],"U":"A = {1, 4}, B = {1, 2, 3}"}'
+          ></div>
+          <div class="pod">
+            $A \not\subset B$: żółty kawałek A wystaje poza B
+          </div>
+          <p>Trzy zasady z podręcznika:</p>
+          <ul class="kroki">
+            <li>
+              <span class="w">$\{1, 2\} \subset \{1, 2\}$</span
+              ><span class="c"
+                >każdy zbiór jest podzbiorem samego siebie: nic nie
+                wystaje</span
+              >
+            </li>
+            <li>
+              <span class="w">$\varnothing \subset \{1, 2\}$</span
+              ><span class="c"
+                >zbiór pusty jest podzbiorem każdego zbioru: w pustym worku nie
+                ma nic, co mogłoby wystawać</span
+              >
+            </li>
+            <li>
+              <span class="w">$A = B$</span
+              ><span class="c"
+                >gdy $A \subset B$ i $B \subset A$: każdy element A jest w B i
+                każdy element B jest w A, więc to te same elementy</span
+              >
+            </li>
+          </ul>
+          <div class="box pulapka">
+            <span class="bt">Pułapka</span>Dla $A = \{2, 4, 6\}$: znak $\in$
+            łączy liczbę ze zbiorem, $2 \in A$. Znak $\subset$ łączy zbiór ze
+            zbiorem, $\{2\} \subset A$. Zapis „$2 \subset A$” jest błędny.
+          </div>
+          <h3>Zbiór skończony i nieskończony</h3>
+          <p>
+            <b>Skończony</b> ma tyle elementów, że da się je policzyć do końca:
+            $\{2, 4, 6\}$ ma 3 elementy, $\varnothing$ ma 0. <b>Nieskończony</b>
+            nie ma końca: $\mathbb{N}$, $\mathbb{Z}$ albo przedział $(1; 2)$.
+          </p>
+          <h3>Wypisywanie wszystkich podzbiorów</h3>
+          <p>
+            Podzbiory $\{a, b\}$ wypisujesz od najmniejszych: najpierw pusty, potem
+            po jednym elemencie, na końcu cały zbiór.
+          </p>
+          <ul class="kroki">
+            <li><span class="w">0 elementów</span><span class="c">$\varnothing$</span></li>
+            <li><span class="w">1 element</span><span class="c">$\{a\}$, $\{b\}$ (każdy w klamrach)</span></li>
+            <li><span class="w">2 elementy</span><span class="c">$\{a, b\}$, czyli cały zbiór</span></li>
+            <li class="wyn"><span class="w">razem 4</span><span class="c">nie zapomnij o $\varnothing$ i o całym zbiorze</span></li>
+          </ul>
+          <details class="spr">
+            <summary>Wypisz wszystkie podzbiory zbioru $\{1, 2, 3\}$.</summary>
+            <div class="odp">
+              <b>8 podzbiorów:</b> $\varnothing$; $\{1\}$, $\{2\}$, $\{3\}$;
+              $\{1, 2\}$, $\{1, 3\}$, $\{2, 3\}$; $\{1, 2, 3\}$.
+            </div>
+          </details>
+          <details class="spr">
+            <summary>W drugą stronę: zapisz znakami zbiór liczb całkowitych większych od −5.</summary>
+            <div class="odp">
+              <b>$\{x \in \mathbb{Z} : x \gt -5\}$</b>. Czytasz: liczby całkowite x,
+              takie że x jest większe od −5.
+            </div>
+          </details>
+          <details class="spr">
+            <summary>
+              Wypisz elementy zbioru $\{x \in \mathbb{Z} : -2 \le x \lt 1\}$.
+              Czytasz: liczby całkowite od −2 (z −2) do 1 (bez 1).
+            </summary>
+            <div class="odp">
+              <b>$\{-2, -1, 0\}$</b>. Liczba 1 odpada, bo warunek mówi „mniejsze
+              od 1”, a 1 nie jest mniejsze od 1.
+            </div>
+          </details>
+          <details class="spr">
+            <summary>
+              Prawda czy fałsz: $\{0, 5\} \subset \{0, 1, 2, 3, 4, 5\}$?
+            </summary>
+            <div class="odp">
+              <b>Prawda.</b> 0 jest w drugim zbiorze i 5 też.
+            </div>
+          </details>
+        </section>
+
+        <!-- 2. DZIAŁANIA NA ZBIORACH -->
+        <section class="cz" id="s2">
+          <h2><span class="nr">2</span>Działania na zbiorach</h2>
+          <p class="lead">
+            Podręcznik str. 65–68. Jak z dwóch zbiorów zrobić trzeci.
+          </p>
+          <div class="znaki">
+            <span class="zt">Znaki w tej części</span>
+            <div class="zn">
+              <span class="zs">$\cap$</span
+              ><span class="zo"
+                >część wspólna (w podręczniku też: iloczyn). Słowo „i”: w obu
+                naraz</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\cup$</span
+              ><span class="zo">suma. Słowo „lub”: w chociaż jednym</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\setminus$</span
+              ><span class="zo"
+                >różnica. Słowo „bez”: $A \setminus B$ czytasz „A bez B”</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$A'$</span
+              ><span class="zo">dopełnienie A: wszystko, czego nie ma w A</span>
+            </div>
+          </div>
+          <p>
+            Przykład na całą część: $A = \{1, 2, 3, 4\}$, $B = \{3, 4, 5, 6\}$.
+            Żółte pole na diagramie to wynik.
+          </p>
+          <div
+            class="rysb"
+            data-venn='{"el":{"A":["1","2"],"AB":["3","4"],"B":["5","6"]},"pok":["AB"],"U":"część wspólna"}'
+          ></div>
+          <div class="pod">$A \cap B = \{3, 4\}$: to, co jest w obu naraz</div>
+          <div
+            class="rysb"
+            data-venn='{"el":{"A":["1","2"],"AB":["3","4"],"B":["5","6"]},"pok":["A","AB","B"],"U":"suma"}'
+          ></div>
+          <div class="pod">
+            $A \cup B = \{1, 2, 3, 4, 5, 6\}$: wszystko z obu, każdy element raz
+          </div>
+          <div
+            class="rysb"
+            data-venn='{"el":{"A":["1","2"],"AB":["3","4"],"B":["5","6"]},"pok":["A"],"U":"różnica A bez B"}'
+          ></div>
+          <div class="pod">
+            $A \setminus B = \{1, 2\}$: bierzesz A i wyrzucasz to, co jest w B
+          </div>
+          <div class="box pulapka">
+            <span class="bt">Pułapka</span>W różnicy kolejność ma znaczenie. $B
+            \setminus A = \{5, 6\}$, a to coś innego niż $A \setminus B$.
+            Pierwszy zbiór to ten, z którego zabierasz.
+          </div>
+          <p>
+            <b>Dopełnienie.</b> $A'$ to wszystko, czego nie ma w A, w obrębie
+            całej przestrzeni. Przestrzeń to wszystko, o czym mówi zadanie: cała
+            klasa, wszystkie liczby od 1 do 8 albo cała oś liczbowa. Zadanie
+            zawsze ją podaje i często oznacza literą $U$. Gdy przestrzeń to liczby
+            całkowite od 1 do 8, czyli $U = \{1, 2, 3, 4, 5, 6, 7, 8\}$, to
+            $A' = \{5, 6, 7, 8\}$.
+          </p>
+          <div
+            class="rysb"
+            data-venn='{"el":{"A":["1","2"],"AB":["3","4"],"B":["5","6"],"0":["7","8"]},"pok":["B","0"],"U":"U = {1, 2, 3, 4, 5, 6, 7, 8}"}'
+          ></div>
+          <div class="pod">$A'$: żółte jest wszystko poza kołem A</div>
+          <p class="czyt">
+            Gdy zbiory nie mają nic wspólnego ($A \cap B = \varnothing$),
+            nazywamy je rozłącznymi.
+          </p>
+          <h3>Zadanie z treścią: dwa koła</h3>
+          <div
+            class="rysb"
+            data-venn='{"el":{"A":["18 − ?"],"AB":["?"],"B":["20 − ?"]},"pok":["AB"],"nazwy":{"A":"R","B":"H"},"U":"30 osób w klasie"}'
+          ></div>
+          <div class="pod">
+            R: rower, H: hulajnoga. Żółte „?” to osoby, które mają jedno i
+            drugie
+          </div>
+          <p>
+            W klasie jest 30 osób. 18 ma rower, 20 ma hulajnogę, każdy ma co
+            najmniej jedno. Ile osób ma jedno i drugie?
+          </p>
+          <ul class="kroki">
+            <li>
+              <span class="w">18 + 20 = 38</span
+              ><span class="c">a osób jest tylko 30</span>
+            </li>
+            <li>
+              <span class="w">38 − 30 = 8</span
+              ><span class="c"
+                >osoby z rowerem i hulajnogą policzyłeś dwa razy; nadwyżka to
+                właśnie one</span
+              >
+            </li>
+            <li class="wyn">
+              <span class="w">8 osób</span
+              ><span class="c">ma jedno i drugie</span>
+            </li>
+            <li>
+              <span class="w">18 − 8 = 10</span
+              ><span class="c">tylko rower</span>
+            </li>
+            <li>
+              <span class="w">20 − 8 = 12</span
+              ><span class="c"
+                >tylko hulajnoga. Sprawdzenie: 10 + 8 + 12 = 30</span
+              >
+            </li>
+          </ul>
+          <h3>Zadanie z treścią: ktoś jest poza kołami</h3>
+          <div
+            class="rysb"
+            data-venn='{"el":{"A":["15 − 5"],"AB":["5"],"B":["12 − 5"],"0":["?"]},"pok":["0"],"nazwy":{"A":"P","B":"K"},"U":"32 osoby w klasie"}'
+          ></div>
+          <div class="pod">
+            P: piłka nożna, K: koszykówka. Żółte „?” to osoby poza oboma kołami
+          </div>
+          <p>
+            W klasie są 32 osoby. 15 gra w piłkę nożną, 12 w koszykówkę, a 5 w
+            jedno i drugie. Ile osób nie gra w żadną z tych gier?
+          </p>
+          <ul class="kroki">
+            <li>
+              <span class="w">15 − 5 = 10</span
+              ><span class="c"
+                >tylko piłka: od wszystkich piłkarzy odejmujesz tych ze
+                środka</span
+              >
+            </li>
+            <li>
+              <span class="w">12 − 5 = 7</span
+              ><span class="c">tylko koszykówka</span>
+            </li>
+            <li>
+              <span class="w">10 + 5 + 7 = 22</span
+              ><span class="c"
+                >tyle osób jest w kołach; środek liczysz raz</span
+              >
+            </li>
+            <li class="wyn">
+              <span class="w">32 − 22 = 10</span
+              ><span class="c">tyle osób jest poza kołami</span>
+            </li>
+          </ul>
+          <div class="box zasada">
+            <span class="bt">Zasada do obu zadań</span>Najpierw wpisz środek
+            (jedno i drugie), potem „tylko A” i „tylko B”, na końcu to, co
+            zostaje poza kołami.
+          </div>
+          <h3>Trzy zbiory</h3>
+          <p>
+            Przy trzech kołach liczysz jak w zwykłym działaniu: najpierw nawias.
+            W $(A \cup B) \setminus C$ najpierw bierzesz wszystko z A i B, potem
+            wyrzucasz to, co leży w kole C.
+          </p>
+          <div
+            class="rysb"
+            data-venn='{"zb":"ABC","el":{"A":["1"],"AB":["2"],"B":["3"],"AC":["4"],"ABC":["5"],"BC":["6"],"C":["7"]},"pok":["A","AB","B"],"U":"(A ∪ B) bez C"}'
+          ></div>
+          <div class="pod">
+            $A = \{1, 2, 4, 5\}$, $B = \{2, 3, 5, 6\}$, $C = \{4, 5, 6, 7\}$.
+            Wynik: $(A \cup B) \setminus C = \{1, 2, 3\}$
+          </div>
+          <div class="box pulapka">
+            <span class="bt">Pułapka</span>Przy sumie nie wpisujesz powtórek. 3
+            i 4 są w obu zbiorach, a w $A \cup B$ piszesz je raz.
+          </div>
+          <details class="spr">
+            <summary>
+              $A = \{a, b, c, d\}$, $B = \{c, d, e\}$. Podaj $A \cap B$ i $B
+              \setminus A$.
+            </summary>
+            <div class="odp">
+              <b>$A \cap B = \{c, d\}$</b> (są w obu).
+              <b>$B \setminus A = \{e\}$</b> (z B wyrzucasz c i d, bo są w A).
+            </div>
+          </details>
+        </section>
+
+        <!-- 3. PRZEDZIAŁY -->
+        <section class="cz" id="s3">
+          <h2><span class="nr">3</span>Przedziały</h2>
+          <p class="lead">
+            Podręcznik str. 69–73. Wszystkie liczby od… do… zapisane nawiasami.
+          </p>
+          <div class="znaki">
+            <span class="zt">Znaki w tej części</span>
+            <div class="zn">
+              <span class="zs">$\lt$ $\gt$</span
+              ><span class="zo"
+                >mniejsze niż, większe niż. Ostry znak: koniec się nie
+                liczy</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\le$ $\ge$</span
+              ><span class="zo"
+                >mniejsze lub równe, większe lub równe. Kreska pod spodem:
+                koniec się liczy</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">( )</span
+              ><span class="zo"
+                >nawias okrągły: ten koniec NIE należy. Na osi kółko puste</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">[ ]</span
+              ><span class="zo"
+                >nawias kwadratowy: ten koniec należy. Na osi kółko
+                zamalowane</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">;</span
+              ><span class="zo">średnik oddziela dwa końce przedziału</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\infty$</span
+              ><span class="zo"
+                >nieskończoność: oś nie ma końca. $-\infty$ to koniec po lewej
+                stronie. Czasem pisze się $+\infty$: to to samo</span
+              >
+            </div>
+          </div>
+          <div class="box zasada">
+            <span class="bt">Zasada</span>Przedział to <b>wszystkie</b> liczby
+            między dwoma końcami, nie tylko całkowite. W $(-2; 3)$ są −1,9, ½,
+            $\sqrt{2}$ (około 1,41), 2,99 i nieskończenie wiele innych.
+          </div>
+          <p>
+            Ten sam przedział na trzy sposoby: nierówność, zapis z nawiasami,
+            rysunek.
+          </p>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":4,"pas":[{"a":-2,"b":3,"la":"o","lb":"o","k":"#Kwyn","y":1,"t":"−2 < x < 3"}]}'
+          ></div>
+          <div class="pod">$(-2; 3)$: oba końce puste, oba nawiasy okrągłe</div>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":4,"pas":[{"a":-2,"b":3,"la":"c","lb":"o","k":"#Kwyn","y":1,"t":"−2 ≤ x < 3"}]}'
+          ></div>
+          <div class="pod">
+            $[-2; 3)$: −2 należy (kwadratowy), 3 nie należy (okrągły)
+          </div>
+          <div
+            class="rysb"
+            data-os='{"od":-1,"do":5,"pas":[{"a":1,"b":"inf","la":"c","k":"#Kwyn","y":1,"t":"x ≥ 1"}]}'
+          ></div>
+          <div class="pod">$[1; \infty)$: od 1 w prawo bez końca</div>
+          <table class="tb">
+            <tr>
+              <th>Nierówność</th>
+              <th>Przedział</th>
+              <th>Końce na osi</th>
+            </tr>
+            <tr>
+              <td>$-2 \lt x \lt 3$</td>
+              <td>$(-2; 3)$</td>
+              <td>puste, puste</td>
+            </tr>
+            <tr>
+              <td>$-2 \le x \le 3$</td>
+              <td>$[-2; 3]$</td>
+              <td>pełne, pełne</td>
+            </tr>
+            <tr>
+              <td>$-2 \le x \lt 3$</td>
+              <td>$[-2; 3)$</td>
+              <td>pełne, puste</td>
+            </tr>
+            <tr>
+              <td>$-2 \lt x \le 3$</td>
+              <td>$(-2; 3]$</td>
+              <td>puste, pełne</td>
+            </tr>
+            <tr>
+              <td>$x \gt 1$</td>
+              <td>$(1; \infty)$</td>
+              <td>puste, strzałka w prawo</td>
+            </tr>
+            <tr>
+              <td>$x \ge 1$</td>
+              <td>$[1; \infty)$</td>
+              <td>pełne, strzałka w prawo</td>
+            </tr>
+            <tr>
+              <td>$x \lt 1$</td>
+              <td>$(-\infty; 1)$</td>
+              <td>strzałka w lewo, puste</td>
+            </tr>
+            <tr>
+              <td>$x \le 1$</td>
+              <td>$(-\infty; 1]$</td>
+              <td>strzałka w lewo, pełne</td>
+            </tr>
+            <tr>
+              <td>każda liczba</td>
+              <td>$\mathbb{R} = (-\infty; \infty)$</td>
+              <td>cała oś</td>
+            </tr>
+          </table>
+          <div class="box zasada">
+            <span class="bt">Jak zapamiętać</span>Nawias kwadratowy jest jak
+            hak: łapie liczbę z końca. Okrągły tylko jej dotyka. Niektórzy
+            nauczyciele piszą zamiast kwadratowego nawias ostry ⟨ ⟩: znaczy
+            dokładnie to samo.
+          </div>
+          <h3>Nazwy przedziałów</h3>
+          <table class="tb">
+            <tr><th>Przedział</th><th>Nazwa</th></tr>
+            <tr><td>$(-2; 3)$</td><td>otwarty (oba końce odpadają)</td></tr>
+            <tr><td>$[-2; 3]$</td><td>domknięty (oba końce należą)</td></tr>
+            <tr><td>$[-2; 3)$</td><td>lewostronnie domknięty</td></tr>
+            <tr><td>$(-2; 3]$</td><td>prawostronnie domknięty</td></tr>
+          </table>
+          <p class="czyt">
+            Te cztery są <b>ograniczone</b>: oba końce to liczby. Przedział z
+            $\infty$ albo $-\infty$, np. $[1; \infty)$, jest
+            <b>nieograniczony</b>.
+          </p>
+          <div class="box pulapka">
+            <span class="bt">Pułapka</span>Przy $\infty$ i $-\infty$ nawias jest
+            <b>zawsze okrągły</b>. Nieskończoność to nie liczba, do której da
+            się dojść, więc nie ma czego złapać.
+          </div>
+          <h3>Liczby całkowite w przedziale</h3>
+          <p>
+            Ile liczb całkowitych jest w $(-2; 3]$? Końca −2 nie bierzesz
+            (okrągły), końca 3 bierzesz (kwadratowy).
+          </p>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":4,"pas":[{"a":-2,"b":3,"la":"o","lb":"c","k":"#KA","y":1}],"kropki":[-1,0,1,2,3]}'
+          ></div>
+          <div class="pod">Zostają −1, 0, 1, 2, 3, czyli <b>5 liczb</b></div>
+          <details class="spr">
+            <summary>
+              Zapisz jako przedział: $x \le -4$. Czytasz: x mniejsze lub równe
+              −4.
+            </summary>
+            <div class="odp">
+              <b>$(-\infty; -4]$</b>. Od lewej strony bez końca do −4, a −4
+              należy (kreska pod znakiem), więc nawias kwadratowy.
+            </div>
+          </details>
+          <details class="spr">
+            <summary>Ile liczb całkowitych należy do $[-1; 4)$?</summary>
+            <div class="odp">
+              <b>5</b>: −1, 0, 1, 2, 3. Liczba 4 odpada, bo przy niej nawias
+              okrągły.
+            </div>
+          </details>
+        </section>
+
+        <!-- 4. DZIAŁANIA NA PRZEDZIAŁACH -->
+        <section class="cz" id="s4">
+          <h2><span class="nr">4</span>Działania na przedziałach</h2>
+          <p class="lead">
+            Podręcznik str. 74–75. Nowe. Część wspólna, suma i różnica, tylko na
+            osi.
+          </p>
+          <div class="znaki">
+            <span class="zt">Znaki w tej części</span>
+            <div class="zn">
+              <span class="zs">$\cap$</span
+              ><span class="zo"
+                >część wspólna: liczby, które są w obu przedziałach naraz</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\cup$</span
+              ><span class="zo"
+                >suma: liczby, które są w chociaż jednym przedziale</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\setminus$</span
+              ><span class="zo"
+                >różnica: $A \setminus B$ to liczby z A, których nie ma w
+                B</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\varnothing$</span
+              ><span class="zo">zbiór pusty: żadna liczba nie pasuje</span>
+            </div>
+          </div>
+          <div class="box zasada">
+            <span class="bt">Metoda w 3 krokach</span>
+            <ol style="margin: 2px 0; padding-left: 20px">
+              <li>
+                Narysuj oba przedziały nad jedną osią: pasek A nad paskiem B.
+              </li>
+              <li>
+                Idź po osi od lewej do prawej i nad każdym miejscem pytaj:<br />część
+                wspólna: czy są tu <b>oba</b> paski?<br />suma: czy jest tu
+                <b>chociaż jeden</b> pasek?<br />różnica A bez B: czy jest tu
+                pasek A, a <b>nie ma</b> paska B?
+              </li>
+              <li>
+                Każdy koniec sprawdź osobno pytaniem: „czy ta liczba należy do
+                A? a do B?”. Odpowiedź mówi, czy kółko ma być puste, czy
+                zamalowane.
+              </li>
+            </ol>
+          </div>
+          <div class="box przyklad">
+            <span class="bt">Przykład</span>$A = [-2; 3)$, $B = (1; 5]$
+            <p class="czyt" style="margin: 4px 0 0">
+              Czytasz:
+              <b
+                >A to liczby od −2 (z −2) do 3 (bez 3). B to liczby od 1 (bez 1)
+                do 5 (z 5).</b
+              >
+            </p>
+          </div>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":6,"pas":[{"a":-2,"b":3,"la":"c","lb":"o","k":"#KA","y":2,"t":"A"},{"a":1,"b":5,"la":"o","lb":"c","k":"#KB","y":1,"t":"B","tx":4.3}]}'
+          ></div>
+          <h3>Część wspólna $A \cap B$</h3>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":6,"pas":[{"a":-2,"b":3,"la":"c","lb":"o","k":"#KA","y":3,"t":"A"},{"a":1,"b":5,"la":"o","lb":"c","k":"#KB","y":2,"t":"B","tx":4.3},{"a":1,"b":3,"la":"o","lb":"o","k":"#Kwyn","y":1,"t":"A ∩ B"}]}'
+          ></div>
+          <ul class="kroki">
+            <li>
+              <span class="w">od 1 do 3</span
+              ><span class="c">tylko tu są oba paski naraz</span>
+            </li>
+            <li>
+              <span class="w">koniec 1</span
+              ><span class="c"
+                >1 należy do A, ale nie do B. Część wspólna wymaga obu, więc
+                kółko puste</span
+              >
+            </li>
+            <li>
+              <span class="w">koniec 3</span
+              ><span class="c">3 nie należy do A, więc kółko puste</span>
+            </li>
+            <li class="wyn"><span class="w">$A \cap B = (1; 3)$</span></li>
+          </ul>
+          <h3>Suma $A \cup B$</h3>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":6,"pas":[{"a":-2,"b":3,"la":"c","lb":"o","k":"#KA","y":3,"t":"A"},{"a":1,"b":5,"la":"o","lb":"c","k":"#KB","y":2,"t":"B","tx":4.3},{"a":-2,"b":5,"la":"c","lb":"c","k":"#Kwyn","y":1,"t":"A ∪ B","tx":-0.6}]}'
+          ></div>
+          <ul class="kroki">
+            <li>
+              <span class="w">od −2 do 5</span
+              ><span class="c">paski razem zakrywają oś bez dziury</span>
+            </li>
+            <li>
+              <span class="w">przy 3</span
+              ><span class="c"
+                >3 nie należy do A, ale należy do B, więc dziury nie ma</span
+              >
+            </li>
+            <li>
+              <span class="w">końce −2 i 5</span
+              ><span class="c"
+                >−2 należy do A, 5 należy do B: oba zamalowane</span
+              >
+            </li>
+            <li class="wyn"><span class="w">$A \cup B = [-2; 5]$</span></li>
+          </ul>
+          <h3>Różnica $A \setminus B$ i $B \setminus A$</h3>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":6,"pas":[{"a":-2,"b":3,"la":"c","lb":"o","k":"#KA","y":3,"t":"A"},{"a":1,"b":5,"la":"o","lb":"c","k":"#KB","y":2,"t":"B","tx":4.3},{"a":-2,"b":1,"la":"c","lb":"c","k":"#Kwyn","y":1,"t":"A \\ B"}]}'
+          ></div>
+          <ul class="kroki">
+            <li>
+              <span class="w">od −2 do 1</span
+              ><span class="c">tu jest pasek A, a nie ma paska B</span>
+            </li>
+            <li>
+              <span class="w">koniec 1</span
+              ><span class="c"
+                >1 należy do A i NIE należy do B, więc zostaje: kółko
+                zamalowane</span
+              >
+            </li>
+            <li class="wyn">
+              <span class="w">$A \setminus B = [-2; 1]$</span>
+            </li>
+          </ul>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":6,"pas":[{"a":-2,"b":3,"la":"c","lb":"o","k":"#KA","y":3,"t":"A"},{"a":1,"b":5,"la":"o","lb":"c","k":"#KB","y":2,"t":"B","tx":4.3},{"a":3,"b":5,"la":"c","lb":"c","k":"#Kwyn","y":1,"t":"B \\ A"}]}'
+          ></div>
+          <ul class="kroki">
+            <li>
+              <span class="w">od 3 do 5</span
+              ><span class="c">tu jest pasek B, a nie ma paska A</span>
+            </li>
+            <li>
+              <span class="w">koniec 3</span
+              ><span class="c"
+                >3 należy do B i nie należy do A, więc zostaje: kółko
+                zamalowane</span
+              >
+            </li>
+            <li class="wyn"><span class="w">$B \setminus A = [3; 5]$</span></li>
+          </ul>
+          <div class="box nowe">
+            <span class="bt">Zauważ</span>Przy różnicy $A \setminus B$ nawias
+            odwraca się tylko w miejscu, gdzie B odcina kawałek A. B miało przy 1
+            nawias okrągły, więc 1 nie zostało zabrane i w $A \setminus B$ ma
+            kwadratowy. Drugi koniec, −2, to koniec samego A: zostaje bez zmian.
+          </div>
+          <h3>Gdy przedziały się nie stykają</h3>
+          <p>
+            $A = (-\infty; 0)$, $B = [2; \infty)$. Nie ma miejsca z dwoma
+            paskami, więc $A \cap B = \varnothing$. Sumy nie zapiszesz jednym
+            przedziałem, więc piszesz dwa kawałki ze znakiem sumy: $A \cup B =
+            (-\infty; 0) \cup [2; \infty)$.
+          </p>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":5,"pas":[{"a":"-inf","b":0,"lb":"o","k":"#KA","y":1,"t":"A"},{"a":2,"b":"inf","la":"c","k":"#KB","y":1,"t":"B","tx":4.3}]}'
+          ></div>
+          <h3>Gdy przedziały stykają się w jednym punkcie</h3>
+          <p>
+            $(-\infty; 3] \cap [3; \infty) = \{3\}$. Oba paski mają wspólną tylko
+            liczbę 3, więc wynik to zbiór z jedną liczbą, w klamrach, a nie
+            przedział. Z kolei $(-\infty; 3) \cup (3; \infty)$ to cała oś bez
+            liczby 3: zapisujesz $\mathbb{R} \setminus \{3\}$.
+          </p>
+          <h3>Gdy B siedzi w środku A</h3>
+          <p>
+            $[-2; 5] \setminus (1; 3)$: B wycina dziurę ze środka A, więc zostają
+            dwa kawałki. 1 i 3 nie należą do B, więc zostają w wyniku:
+            $[-2; 1] \cup [3; 5]$.
+          </p>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":6,"pas":[{"a":-2,"b":5,"la":"c","lb":"c","k":"#KA","y":3,"t":"A","tx":-0.5},{"a":1,"b":3,"la":"o","lb":"o","k":"#KB","y":2,"t":"B"},{"a":-2,"b":1,"la":"c","lb":"c","k":"#Kwyn","y":1},{"a":3,"b":5,"la":"c","lb":"c","k":"#Kwyn","y":1}]}'
+          ></div>
+          <h3>Dopełnienie przedziału</h3>
+          <p>
+            $A = [1; 4)$. Dopełnienie $A'$ to cała oś poza A: $A' = (-\infty; 1)
+            \cup [4; \infty)$.
+          </p>
+          <div
+            class="rysb"
+            data-os='{"od":-1,"do":6,"pas":[{"a":1,"b":4,"la":"c","lb":"o","k":"#KA","y":2,"t":"A"},{"a":"-inf","b":1,"lb":"o","k":"#Kwyn","y":1,"t":"A′"},{"a":4,"b":"inf","la":"c","k":"#Kwyn","y":1,"t":"A′"}]}'
+          ></div>
+          <p class="czyt">
+            Przy 1: 1 należy do A, więc do $A'$ nie należy (okrągły). Przy 4: 4
+            nie należy do A, więc należy do $A'$ (kwadratowy).
+          </p>
+          <h3>Przedział i zbiór liczb</h3>
+          <p>
+            Zbioru $\mathbb{Z}$ nie narysujesz paskiem: to pojedyncze kropki na
+            osi. Dlatego $\mathbb{Z} \cap [-1{,}5; 2]$ robisz tak: rysujesz
+            pasek przedziału i zaznaczasz kropkami liczby całkowite, które leżą
+            na pasku.
+          </p>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":3,"pas":[{"a":-1.5,"b":2,"la":"c","lb":"c","k":"#KA","y":1,"t":"[−1,5; 2]","tx":0.5}],"kropki":[-1,0,1,2]}'
+          ></div>
+          <div class="pod">
+            −2 leży na lewo od −1,5, więc poza paskiem. Wynik: $\{-1, 0, 1, 2\}$
+          </div>
+          <p>
+            Tak samo $\mathbb{N} \cap (-3; 2) = \{0, 1\}$: naturalne zaczynają
+            się od 0, a 2 odpada, bo przy 2 jest nawias okrągły.
+          </p>
+          <div class="box pulapka">
+            <span class="bt">Pułapka</span>Końców nie zgaduj z rysunku. Przy
+            każdym końcu zadaj pytanie: „czy ta liczba należy do A? do B?”.
+          </div>
+          <details class="spr">
+            <summary>
+              $A = (-1; 4]$, $B = [2; 7)$. Podaj $A \cap B$, $A \cup B$ i $A
+              \setminus B$.
+            </summary>
+            <div class="odp">
+              <b>$A \cap B = [2; 4]$</b>: 2 należy do obu, 4 należy do obu.
+              <b>$A \cup B = (-1; 7)$</b>: −1 nie należy do żadnego, 7 nie
+              należy do B. <b>$A \setminus B = (-1; 2)$</b>: 2 należy do B, więc
+              z A wypada.
+            </div>
+          </details>
+          <details class="spr">
+            <summary>
+              $A = (-\infty; 3]$, $B = (3; \infty)$. Podaj $A \cap B$ i $A \cup
+              B$.
+            </summary>
+            <div class="odp">
+              <b>$A \cap B = \varnothing$</b>: 3 jest tylko w A, dalej paski się
+              nie nakładają. <b>$A \cup B = \mathbb{R}$</b>: 3 należy do A, a
+              wszystko na prawo od 3 do B, więc oś jest zakryta cała. Możesz też
+              napisać $(-\infty; \infty)$, to to samo.
+            </div>
+          </details>
+          <details class="spr">
+            <summary>
+              Wypisz elementy zbioru $\mathbb{N} \cap (-2; 3]$. Czytasz: liczby
+              naturalne, które leżą w przedziale od −2 (bez −2) do 3 (z 3).
+            </summary>
+            <div class="odp">
+              <b>$\{0, 1, 2, 3\}$</b>. Naturalne zaczynają się od 0, a 3 należy
+              do przedziału (nawias kwadratowy).
+            </div>
+          </details>
+        </section>
+
+        <!-- 5. NIERÓWNOŚCI -->
+        <section class="cz" id="s5">
+          <h2><span class="nr">5</span>Nierówności</h2>
+          <p class="lead">
+            Podręcznik str. 76–80. Nowe. Rozwiązujesz jak równanie, wynik
+            zapisujesz jako przedział.
+          </p>
+          <div class="znaki">
+            <span class="zt">Znaki w tej części</span>
+            <div class="zn">
+              <span class="zs">x</span
+              ><span class="zo">niewiadoma: liczba, której szukasz</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\lt$ $\gt$</span
+              ><span class="zo">mniejsze, większe</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\le$ $\ge$</span
+              ><span class="zo">mniejsze lub równe, większe lub równe</span>
+            </div>
+            <div class="zn">
+              <span class="zs">|</span
+              ><span class="zo"
+                >kreska po nierówności: tu piszesz, co robisz z obiema
+                stronami</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$x \in$</span
+              ><span class="zo"
+                >„x należy do”: po nim podajesz przedział z wynikiem</span
+              >
+            </div>
+            <div class="zn">
+              <span class="zs">$\varnothing$</span
+              ><span class="zo">brak rozwiązań</span>
+            </div>
+            <div class="zn">
+              <span class="zs">$\mathbb{R}$</span
+              ><span class="zo">rozwiązaniem jest każda liczba</span>
+            </div>
+          </div>
+          <div class="box zasada">
+            <span class="bt">Co to jest</span>Nierówność to zapis (warunek) z niewiadomą
+            x i znakiem $\lt$, $\gt$, $\le$ albo $\ge$, np. $2x - 1 \gt 5$.
+            Rozwiązanie to każda liczba, która wstawiona za x daje prawdę.
+            Rozwiązań jest zwykle nieskończenie wiele, dlatego wynik zapisujesz
+            jako przedział.
+          </div>
+          <h3>Sprawdzanie, czy liczba jest rozwiązaniem</h3>
+          <p>Wstawiasz liczbę za x i liczysz.</p>
+          <ul class="kroki">
+            <li>
+              <span class="w">x = 4</span
+              ><span class="c"
+                >$2 \cdot 4 - 1 = 7$, a $7 \gt 5$ to prawda. 4 jest
+                rozwiązaniem</span
+              >
+            </li>
+            <li>
+              <span class="w">x = 3</span
+              ><span class="c"
+                >$2 \cdot 3 - 1 = 5$, a $5 \gt 5$ to fałsz: 5 nie jest większe
+                od 5. 3 nie jest rozwiązaniem</span
+              >
+            </li>
+            <li>
+              <span class="w">x = 3, ale znak $\ge$</span
+              ><span class="c"
+                >w $2x - 1 \ge 5$ wychodzi $5 \ge 5$, a to prawda: przy $\ge$ i
+                $\le$ równość wystarcza. Tu 3 jest rozwiązaniem</span
+              >
+            </li>
+          </ul>
+          <p class="czyt">
+            Zapis $2x$ znaczy $2 \cdot x$. Gdy przed x nie ma liczby, stoi tam
+            niewidoczna jedynka: $x = 1x$, a $-x = -1x$.
+          </p>
+          <h3>Rozwiązywanie: jak równanie</h3>
+          <p>Po obu stronach robisz to samo. Za kreską piszesz, co robisz.</p>
+          <ul class="kroki">
+            <li>
+              <span class="w">$2x - 1 \gt 5$</span
+              ><span class="c">| $+1$: dodajesz 1 do obu stron</span>
+            </li>
+            <li>
+              <span class="w">$2x \gt 6$</span
+              ><span class="c">| $:2$: dzielisz obie strony przez 2</span>
+            </li>
+            <li>
+              <span class="w">$x \gt 3$</span
+              ><span class="c">zapisujesz jako przedział</span>
+            </li>
+            <li class="wyn"><span class="w">$x \in (3; \infty)$</span></li>
+          </ul>
+          <div
+            class="rysb"
+            data-os='{"od":0,"do":7,"pas":[{"a":3,"b":"inf","la":"o","k":"#Kwyn","y":1,"t":"x > 3"}]}'
+          ></div>
+          <div class="box zasada">
+            <span class="bt">Nierówności równoważne</span>Dwie nierówności są
+            równoważne, gdy mają ten sam zbiór rozwiązań. $2x - 1 \gt 5$, $2x \gt
+            6$ i $x \gt 3$ są równoważne: każda ma wynik $(3; \infty)$. Każdy
+            dobry krok rozwiązywania daje nierówność równoważną poprzedniej.
+          </div>
+          <h3>Jedna nowa zasada: liczba ujemna odwraca znak</h3>
+          <div class="box nowe">
+            <span class="bt">Zasada</span>Gdy <b>mnożysz albo dzielisz</b> obie
+            strony przez liczbę <b>ujemną</b>, odwracasz znak: $\lt$ zmienia się
+            w $\gt$, $\le$ w $\ge$ (i odwrotnie).
+          </div>
+          <p>
+            <b>Dlaczego.</b> $2 \lt 5$ to prawda. Pomnóż obie liczby przez −1:
+            wychodzi −2 i −5. Spójrz na oś: −2 leży na prawo od −5, więc $-2 \gt
+            -5$. Mnożenie przez liczbę ujemną odbija liczby na osi jak w
+            lustrze, więc kolejność się odwraca.
+          </p>
+          <div
+            class="rysb"
+            data-os='{"od":-6,"do":6,"etyk":[-5,-2,0,2,5],"pkt":[{"x":2,"k":"#KA"},{"x":5,"k":"#KA"},{"x":-2,"k":"#KB"},{"x":-5,"k":"#KB"}],"luk":[{"a":2,"b":-2,"t":"razy (−1)"}]}'
+          ></div>
+          <div class="pod">
+            2 jest na lewo od 5. Po odbiciu −2 jest na prawo od −5
+          </div>
+          <div class="box przyklad">
+            <span class="bt">Przykład</span>
+            <ul class="kroki">
+              <li>
+                <span class="w">$-3x + 4 \le 10$</span
+                ><span class="c">| $-4$: odejmujesz 4 od obu stron</span>
+              </li>
+              <li>
+                <span class="w">$-3x \le 6$</span
+                ><span class="c"
+                  >| $:(-3)$: dzielisz przez −3. To liczba ujemna, więc odwracasz
+                  znak</span
+                >
+              </li>
+              <li>
+                <span class="w">$x \ge -2$</span
+                ><span class="c">znak $\le$ zmienił się w $\ge$</span>
+              </li>
+              <li class="wyn"><span class="w">$x \in [-2; \infty)$</span></li>
+            </ul>
+          </div>
+          <p class="czyt">
+            <b>Sprawdzenie.</b> Weź liczbę z wyniku, np. 0: $-3 \cdot 0 + 4 =
+            4$, a $4 \le 10$ to prawda. Weź liczbę spoza wyniku, np. −3: $-3
+            \cdot (-3) + 4 = 13$, a $13 \le 10$ to fałsz. Wynik się zgadza.
+          </p>
+          <div class="box pulapka">
+            <span class="bt">Pułapka</span>Dodawanie i odejmowanie (nawet liczby
+            ujemnej) <b>nie</b> odwraca znaku. Odwraca tylko mnożenie i
+            dzielenie przez liczbę ujemną. Dzielenie przez liczbę dodatnią, np.
+            przez 2, też nie odwraca. Uwaga na minus po prawej stronie: w
+            $2x \lt -6$ dzielisz przez 2, liczbę dodatnią, więc znak zostaje:
+            $x \lt -3$.
+          </div>
+          <h3>Gdy zostaje samo −x</h3>
+          <ul class="kroki">
+            <li>
+              <span class="w">$5 - x \gt 2$</span
+              ><span class="c">| odejmujesz 5 od obu stron</span>
+            </li>
+            <li>
+              <span class="w">$-x \gt -3$</span
+              ><span class="c"
+                >| przed x stoi niewidoczne −1. Dzielisz przez −1, więc
+                odwracasz znak</span
+              >
+            </li>
+            <li>
+              <span class="w">$x \lt 3$</span
+              ><span class="c"
+                >każda liczba zmienia znak, $\gt$ zmienia się w $\lt$</span
+              >
+            </li>
+            <li class="wyn"><span class="w">$x \in (-\infty; 3)$</span></li>
+          </ul>
+          <details class="spr">
+            <summary>
+              Rozwiąż: $-2x \lt 8$. Czytasz: minus dwa x jest mniejsze od 8.
+            </summary>
+            <div class="odp">
+              <b>$x \in (-4; \infty)$</b>. Dzielisz przez −2, liczbę ujemną,
+              więc odwracasz znak: $x \gt -4$.
+            </div>
+          </details>
+          <h3>Nierówność z nawiasem</h3>
+          <ul class="kroki">
+            <li>
+              <span class="w">$3(x - 2) \lt x + 4$</span
+              ><span class="c"
+                >| wymnażasz nawias: 3 mnożysz przez każdą rzecz w środku, $3
+                \cdot x - 3 \cdot 2$</span
+              >
+            </li>
+            <li>
+              <span class="w">$3x - 6 \lt x + 4$</span
+              ><span class="c"
+                >| odejmujesz x od obu stron i dodajesz 6 do obu stron, żeby x
+                było po lewej, a liczby po prawej</span
+              >
+            </li>
+            <li>
+              <span class="w">$3x - x \lt 4 + 6$</span
+              ><span class="c">| liczysz: $3x - 1x = 2x$ i $4 + 6 = 10$</span>
+            </li>
+            <li>
+              <span class="w">$2x \lt 10$</span
+              ><span class="c">| dzielisz przez 2</span>
+            </li>
+            <li class="wyn">
+              <span class="w">$x \lt 5$, czyli $x \in (-\infty; 5)$</span>
+            </li>
+          </ul>
+          <div class="box pulapka">
+            <span class="bt">Pułapka</span>Minus przed nawiasem zmienia znak
+            każdej rzeczy w środku: $-2(x - 3) = -2x + 6$ (minus razy minus daje
+            plus). A gdy x wyląduje po prawej, np. $15 \lt 3x$, czytaj od x:
+            $x \gt 5$, czyli $(5; \infty)$. Dziób znaku dalej wskazuje mniejszą
+            stronę.
+          </div>
+          <h3>Nierówność z ułamkami</h3>
+          <ul class="kroki">
+            <li>
+              <span class="w">$\frac{x}{2} - \frac{x}{3} \le 1$</span
+              ><span class="c"
+                >| mnożysz obie strony przez 6: to najmniejsza liczba, która
+                dzieli się i przez 2, i przez 3. 6 jest dodatnie, znak
+                zostaje</span
+              >
+            </li>
+            <li>
+              <span class="w">$3x - 2x \le 6$</span
+              ><span class="c"
+                >każdy kawałek razy 6: $6 \cdot \frac{x}{2} = 3x$ (bo $6 : 2 =
+                3$), $6 \cdot \frac{x}{3} = 2x$ (bo $6 : 3 = 2$) i po prawej $6
+                \cdot 1 = 6$</span
+              >
+            </li>
+            <li class="wyn">
+              <span class="w">$x \le 6$, czyli $x \in (-\infty; 6]$</span>
+            </li>
+          </ul>
+          <div class="box pulapka">
+            <span class="bt">Pułapka</span>Mnożysz <b>każdy</b> kawałek po obu
+            stronach, także liczby bez ułamka. W $\frac{x}{2} + 1 \gt
+            \frac{x}{3}$ po pomnożeniu przez 6 wychodzi $3x + 6 \gt 2x$, a nie
+            $3x + 1 \gt 2x$. Dalej: $x \gt -6$.
+          </div>
+          <h3>Gdy x znika</h3>
+          <ul class="kroki">
+            <li>
+              <span class="w">$2x + 3 \gt 2x + 5$</span
+              ><span class="c"
+                >odejmujesz 2x, zostaje $3 \gt 5$. Fałsz dla każdego x.
+                <b>Nierówność sprzeczna</b>: brak rozwiązań, zbiór rozwiązań to
+                $\varnothing$</span
+              >
+            </li>
+            <li>
+              <span class="w">$2x + 3 \lt 2x + 5$</span
+              ><span class="c"
+                >zostaje $3 \lt 5$. Prawda dla każdego x.
+                <b>Nierówność tożsamościowa</b>: rozwiązaniem jest każda liczba,
+                czyli $\mathbb{R}$</span
+              >
+            </li>
+          </ul>
+          <div class="box zasada">
+            <span class="bt">Jak zapamiętać</span>Sprzeczna = zawsze fałsz →
+            $\varnothing$. Tożsamościowa = zawsze prawda → $\mathbb{R}$. Po
+            zniknięciu x zostać mogą też minusy, np. $-1 \gt 2$ (fałsz) albo $-2
+            \le 1$ (prawda). Sprawdzasz tak samo. Uważaj na zero: $0 \le 0$ to
+            prawda ($\mathbb{R}$), a $0 \lt 0$ to fałsz ($\varnothing$).
+          </div>
+          <div class="rysb" data-os='{"od":-3,"do":4,"pas":[]}'></div>
+          <div class="pod">
+            $\varnothing$: na osi nic nie zaznaczasz, żadna liczba nie pasuje
+          </div>
+          <div
+            class="rysb"
+            data-os='{"od":-3,"do":4,"pas":[{"a":"-inf","b":"inf","k":"#Kwyn","y":1,"t":"ℝ: każda liczba"}]}'
+          ></div>
+          <div class="pod">
+            $\mathbb{R}$: zaznaczasz całą oś, w obie strony bez końca
+          </div>
+          <h3>Ile liczb spełnia nierówność</h3>
+          <p>
+            Ile liczb naturalnych spełnia $3x - 2 \lt 10$? Rozwiązujesz: $3x \lt
+            12$, czyli $x \lt 4$. Liczby naturalne mniejsze od 4 to 0, 1, 2, 3.
+            <b>Są 4.</b> Gdy wyjdzie ułamek, np. $x \lt 4{,}5$, to 4 się mieści
+            ($4 \lt 4{,}5$), a 5 już nie.
+          </p>
+          <p>
+            Najmniejsza liczba całkowita, która spełnia $2x + 7 \gt 0$:
+            odejmujesz 7, wychodzi $2x \gt -7$. Dzielisz przez 2: $-7 : 2 =
+            -3{,}5$, czyli $x \gt -3{,}5$. Najmniejsza całkowita większa od −3,5
+            to
+            <b>−3</b>.
+          </p>
+          <div
+            class="rysb"
+            data-os='{"od":-5,"do":1,"pas":[{"a":-3.5,"b":"inf","la":"o","k":"#Kwyn","y":1,"t":"x > −3,5"}],"kropki":[-3,-2,-1,0,1]}'
+          ></div>
+          <div class="pod">
+            Kropki to liczby całkowite z rozwiązania; w prawo jest ich bez końca.
+            Pierwsza od lewej, −3, to najmniejsza
+          </div>
+          <h3>Dwie nierówności naraz</h3>
+          <p>
+            Liczba ma spełniać $2x \gt -2$ <b>i</b> $x - 3 \le 1$. Rozwiązujesz
+            każdą osobno: $x \gt -1$ oraz $x \le 4$. Słowo „i” to część wspólna,
+            więc wynik to $(-1; 4]$. Zapis $-1 \lt x \le 4$ (nierówność podwójna)
+            to właśnie dwie nierówności naraz.
+          </p>
+          <div
+            class="rysb"
+            data-os='{"od":-2,"do":6,"pas":[{"a":-1,"b":"inf","la":"o","k":"#KA","y":3,"t":"x > −1"},{"a":"-inf","b":4,"lb":"c","k":"#KB","y":2,"t":"x ≤ 4"},{"a":-1,"b":4,"la":"o","lb":"c","k":"#Kwyn","y":1,"t":"obie naraz"}]}'
+          ></div>
+          <h3>Zadanie z treścią</h3>
+          <p>Najpierw zamień słowa na znak:</p>
+          <table class="tb">
+            <tr>
+              <th>Słowa w zadaniu</th>
+              <th>Znak</th>
+            </tr>
+            <tr>
+              <td>więcej niż, przekracza</td>
+              <td>$\gt$</td>
+            </tr>
+            <tr>
+              <td>mniej niż</td>
+              <td>$\lt$</td>
+            </tr>
+            <tr>
+              <td>co najmniej, nie mniej niż</td>
+              <td>$\ge$</td>
+            </tr>
+            <tr>
+              <td>co najwyżej, nie więcej niż, nie przekroczy</td>
+              <td>$\le$</td>
+            </tr>
+          </table>
+          <div
+            class="rysb"
+            data-pasek='{"cal":2000,"calT":"budżet 2000: wydatek nie może go przekroczyć","stale":{"w":800,"t":"auto 800"},"cena":50,"cenaT":"paczki po 50: ile się zmieści?"}'
+          ></div>
+          <div class="box przyklad">
+            <span class="bt">Przykład</span>W grze masz 2000 dolarów. Kupujesz
+            auto za 800 dolarów i paczki amunicji po 50 dolarów. Ile najwięcej
+            paczek możesz kupić?
+            <ul class="kroki">
+              <li>
+                <span class="w">x</span
+                ><span class="c"
+                  >liczba paczek. Wydatek to $800 + 50x$ i nie może przekroczyć
+                  2000, więc znak $\le$</span
+                >
+              </li>
+              <li>
+                <span class="w">$800 + 50x \le 2000$</span
+                ><span class="c">| odejmujesz 800</span>
+              </li>
+              <li>
+                <span class="w">$50x \le 1200$</span
+                ><span class="c">| dzielisz przez 50</span>
+              </li>
+              <li><span class="w">$x \le 24$</span></li>
+              <li class="wyn">
+                <span class="w">24 paczki</span><span class="c">najwięcej</span>
+              </li>
+            </ul>
+            <p class="czyt" style="margin: 6px 0 2px">
+              W zadaniu z treścią x to liczba sztuk, więc kończysz zdaniem:
+              „najwięcej 24 paczki”. Przedziału nie musisz pisać. Gdyby wyszło np.
+              $x \le 24{,}8$, odpowiedź to i tak 24: na 25. paczkę nie starczy
+              pieniędzy. Przy liczbie sztuk zaokrąglasz w dół.
+            </p>
+          </div>
+          <details class="spr">
+            <summary>
+              Rozwiąż: $7 - 2x \ge 1$. Wynik zapisz jako przedział.
+            </summary>
+            <div class="odp">
+              <b>$x \in (-\infty; 3]$</b>. Odejmujesz 7: $-2x \ge -6$. Dzielisz
+              przez −2, więc odwracasz znak: $x \le 3$.
+            </div>
+          </details>
+          <details class="spr">
+            <summary>Rozwiąż: $4(x + 1) \le 4x - 2$.</summary>
+            <div class="odp">
+              <b>Brak rozwiązań, $\varnothing$.</b> $4x + 4 \le 4x - 2$, po
+              odjęciu 4x zostaje $4 \le -2$, a to fałsz.
+            </div>
+          </details>
+          <details class="spr">
+            <summary>
+              Czy −1 jest rozwiązaniem nierówności $5x + 3 \ge -2$?
+            </summary>
+            <div class="odp">
+              <b>Tak.</b> $5 \cdot (-1) + 3 = -2$, a $-2 \ge -2$ to prawda, bo
+              przy $\ge$ równość wystarcza.
+            </div>
+          </details>
+        </section>
+
+        <!-- BŁĘDY -->
+        <section class="cz" id="s6">
+          <h2><span class="nr">!</span>Najczęstsze błędy</h2>
+          <ol style="padding-left: 22px; margin: 6px 0">
+            <li>
+              Nawias kwadratowy przy $\infty$. Przy $\infty$ zawsze okrągły.
+            </li>
+            <li>Dzielenie przez liczbę ujemną bez odwrócenia znaku.</li>
+            <li>
+              Odwrócenie znaku przy dodawaniu albo odejmowaniu. Tego nie robisz.
+            </li>
+            <li>
+              Pomylenie $\cap$ z $\cup$. $\cap$ to „i”: oba naraz. $\cup$ to
+              „lub”: chociaż jeden.
+            </li>
+            <li>
+              $A \setminus B$ pomylone z $B \setminus A$. Pierwszy zbiór to ten,
+              z którego zabierasz.
+            </li>
+            <li>
+              Koniec przedziału zgadnięty z rysunku. Pytaj: „czy ta liczba
+              należy do A? do B?”.
+            </li>
+            <li>Zapomniane 0 przy liczbach naturalnych.</li>
+            <li>
+              Nierówność sprzeczna zapisana jako „0”. Brak rozwiązań to
+              $\varnothing$, a każda liczba to $\mathbb{R}$.
+            </li>
+            <li>
+              Odwrócenie znaku, bo po prawej stoi liczba ujemna. W $2x \lt -6$
+              dzielisz przez dodatnie 2, więc $x \lt -3$.
+            </li>
+            <li>
+              Zapomniana liczba bez ułamka przy mnożeniu obu stron. Mnożysz
+              każdy kawałek.
+            </li>
+          </ol>
+          <p class="czyt">Gotowy? Przejdź do zakładki „Test” na górze.</p>
+        </section>
+      </div>
+
+      <!-- ================= ŚCIĄGA ================= -->
+      <div id="sci" class="tab">
+        <p class="czyt">
+          Cały dział w skrócie. Przeczytaj rano przed kartkówką.
+        </p>
+        <div class="sc" style="--k: var(--cyan)">
+          <h3>Zbiory</h3>
+          <ul>
+            <li>
+              $\in$ „należy do” (liczba i zbiór), $\subset$ „jest podzbiorem”
+              (zbiór i zbiór).
+            </li>
+            <li>
+              $\{n \in \mathbb{N} : n \lt 4\}$ = liczby naturalne mniejsze od 4 =
+              $\{0, 1, 2, 3\}$.
+            </li>
+            <li>
+              $\mathbb{N}$ zaczyna się od 0. $\varnothing$ jest podzbiorem
+              każdego zbioru.
+            </li>
+          </ul>
+        </div>
+        <div class="sc" style="--k: var(--pink)">
+          <h3>Działania</h3>
+          <ul>
+            <li>
+              $\cap$ = „i”, oba naraz. $\cup$ = „lub”, chociaż jeden, bez
+              powtórek.
+            </li>
+            <li>
+              $A \setminus B$ = A bez tego, co jest w B. Kolejność ma znaczenie.
+            </li>
+            <li>$A'$ = wszystko poza A (w całej przestrzeni $U$).</li>
+          </ul>
+        </div>
+        <div class="sc" style="--k: var(--yel)">
+          <h3>Przedziały</h3>
+          <ul>
+            <li>
+              $\lt$ $\gt$ → okrągły nawias, puste kółko. $\le$ $\ge$ →
+              kwadratowy, zamalowane.
+            </li>
+            <li>Przy $\infty$ zawsze okrągły.</li>
+            <li>Nazwy: $(a; b)$ otwarty, $[a; b]$ domknięty, $[a; b)$ lewostronnie domknięty, $(a; b]$ prawostronnie domknięty. Z $\infty$: nieograniczony.</li>
+            <li>$x \ge 1$ → $[1; \infty)$. $x \lt 1$ → $(-\infty; 1)$.</li>
+          </ul>
+        </div>
+        <div class="sc" style="--k: var(--org)">
+          <h3>Działania na przedziałach</h3>
+          <ul>
+            <li>
+              Dwa paski nad jedną osią. $\cap$: tam, gdzie oba. $\cup$: gdzie
+              chociaż jeden. $A \setminus B$: gdzie A bez B.
+            </li>
+            <li>Każdy koniec: „czy należy do A? do B?”.</li>
+            <li>
+              Gdy nie da się jednym przedziałem: $(-\infty; 0) \cup [2;
+              \infty)$.
+            </li>
+          </ul>
+        </div>
+        <div class="sc" style="--k: var(--ok)">
+          <h3>Nierówności</h3>
+          <ul>
+            <li>Rozwiązujesz jak równanie, wynik jako przedział.</li>
+            <li>
+              Mnożysz albo dzielisz przez liczbę ujemną → odwracasz znak.
+              Dodawanie i odejmowanie niczego nie odwraca.
+            </li>
+            <li>
+              x znika i zostaje fałsz → $\varnothing$. Zostaje prawda →
+              $\mathbb{R}$.
+            </li>
+            <li>
+              „co najwyżej” $\le$, „co najmniej” $\ge$, „więcej niż” $\gt$,
+              „mniej niż” $\lt$.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ================= TEST ================= -->
+      <div id="test" class="tab">
+        <div class="info">
+          <b>Test: 18 zadań, 45 punktów, około 50 minut.</b> Prawdziwa kartkówka
+          będzie krótsza: tu jest każdy typ zadania, który może się pojawić.
+          Licz na kartce, a tutaj wpisz wyniki. W zadaniach za 2 punkty i
+          więcej dopisz też jedną, dwie linijki obliczeń (albo wyślij tacie
+          zdjęcie kartki): za dobry krok dostajesz punkt nawet przy pomyłce na
+          końcu. Gdy klikniesz w pole, pod nim
+          pojawią się przyciski ze znakami (nawiasy, ∞, ∅, ℝ, ∪, ∩, ≤, ≥). Znak
+          możesz też napisać słowem, np. „nieskończoność”, „zbiór pusty”,
+          „suma”. Możesz zrobić test w dwóch podejściach: zadania 1–10, potem
+          11–18. Strona zapamięta wpisy. Nie sprawdza odpowiedzi: na końcu
+          wyślij je tacie.
+        </div>
+        <div id="test-zad"></div>
+        <button class="wyslij" type="button" id="wyslij">
+          Wyślij odpowiedzi tacie
+        </button>
+        <div id="test-kom" class="komunikat"></div>
+        <textarea id="test-tekst" readonly></textarea>
+      </div>
+    </main>
+
+    <script>
+/* Rysunki do programu „Zbiory i przedziały”: diagramy Venna, oś liczbowa, zbiory w zbiorach, worek z elementami, bramka warunku, pary i tabele. Każda funkcja zwraca HTML albo SVG jako tekst; dane lekcji wołają je leniwie (przez funkcję), żeby każdy rysunek dostał własne identyfikatory. */
+
+const KOL = {
+  A: "#2ee6f0",
+  B: "#ff4fa3",
+  C: "#b48cff",
+  wyn: "#ffd84d",
+  ok: "#3ee08f",
+  zle: "#ff5c6c",
+  tx: "#f2f2fa",
+  mut: "#a6a6c8",
+  linia: "#4a4a7a",
+  tlo: "#14142a",
+};
+let _uid = 0;
+
+/* geometria diagramów: dwa koła, dwa koła rozłączne, trzy koła */
+const GEO = {
+  2: {
+    w: 340,
+    h: 210,
+    u: { x: 8, y: 8, w: 324, h: 194 },
+    c: [
+      { n: "A", x: 128, y: 110, r: 74 },
+      { n: "B", x: 212, y: 110, r: 74 },
+    ],
+    lab: { A: [48, 34], B: [292, 34] },
+  },
+  r: {
+    w: 340,
+    h: 190,
+    u: { x: 8, y: 8, w: 324, h: 174 },
+    c: [
+      { n: "A", x: 92, y: 98, r: 64 },
+      { n: "B", x: 248, y: 98, r: 64 },
+    ],
+    lab: { A: [30, 28], B: [310, 28] },
+  },
+  3: {
+    w: 340,
+    h: 262,
+    u: { x: 8, y: 8, w: 324, h: 246 },
+    c: [
+      { n: "A", x: 132, y: 98, r: 68 },
+      { n: "B", x: 208, y: 98, r: 68 },
+      { n: "C", x: 170, y: 164, r: 68 },
+    ],
+    lab: { A: [44, 34], B: [296, 34], C: [262, 238] },
+  },
+};
+
+/* rozmieszcza napisy w kawałkach diagramu: siatka punktów, każdy punkt dostaje klucz kawałka (np. "AB", "0" = poza kołami),
+   potem wybór punktów jak najdalej od siebie i od krawędzi */
+function rozmiesc(g, el, skip) {
+  const pts = {};
+  for (let y = g.u.y + 12; y <= g.u.y + g.u.h - 12; y += 5)
+    for (let x = g.u.x + 14; x <= g.u.x + g.u.w - 14; x += 5) {
+      let k = "";
+      let m = 99;
+      const mr = Math.min(x - g.u.x, g.u.x + g.u.w - x, y - g.u.y, g.u.y + g.u.h - y);
+      for (const c of g.c) {
+        const d = Math.hypot(x - c.x, y - c.y);
+        if (d < c.r) k += c.n;
+        m = Math.min(m, Math.abs(d - c.r));
+      }
+      if (!k) k = "0";
+      if (m < 15 || mr < 17) continue;
+      if (skip.some(([sx, sy]) => Math.hypot(x - sx, y - sy) < 24)) continue;
+      (pts[k] = pts[k] || []).push({ x, y, m });
+    }
+  const out = [];
+  for (const [k, items] of Object.entries(el)) {
+    const cand = pts[k] || [];
+    const wyb = [];
+    for (const t of items) {
+      let best = null,
+        bs = -1;
+      for (const p of cand) {
+        const dmin = wyb.length
+          ? Math.min(
+              ...wyb.map((q) => Math.hypot((p.x - q.x) / 1.4, p.y - q.y)),
+            )
+          : 1e9;
+        const s = Math.min(dmin, p.m * 2.2);
+        if (s > bs) {
+          bs = s;
+          best = p;
+        }
+      }
+      if (best) {
+        wyb.push(best);
+        out.push({ x: best.x, y: best.y, t });
+      }
+    }
+  }
+  return out;
+}
+
+const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+/* diagram Venna. o.zb: "AB" albo "ABC"; o.rozl: koła rozłączne; o.el: {A:[...], AB:[...], B:[...], "0":[...]};
+   o.pok: kawałki do zażółcenia; o.nazwy: {A:"L"} napisy przy kołach; o.U: napis przestrzeni; o.duze: duże liczby; o.mini: ikonka */
+function venn(o = {}) {
+  const typ = o.rozl ? "r" : (o.zb || "AB").length === 3 ? 3 : 2;
+  const g = GEO[typ];
+  const id = ++_uid;
+  const pok = o.pok || [];
+  const el = o.el || {};
+  const nazwy = o.nazwy || {};
+  let defs = "",
+    fill = "";
+  for (const c of g.c)
+    defs += `<clipPath id="k${id}${c.n}"><circle cx="${c.x}" cy="${c.y}" r="${c.r}"/></clipPath>`;
+  for (const key of pok) {
+    const czarne = g.c
+      .filter((c) => !key.includes(c.n))
+      .map((c) => `<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="#000"/>`)
+      .join("");
+    defs += `<mask id="m${id}${key}" maskUnits="userSpaceOnUse" x="0" y="0" width="${g.w}" height="${g.h}"><rect x="0" y="0" width="${g.w}" height="${g.h}" fill="#fff"/>${czarne}</mask>`;
+    let r = `<rect x="${g.u.x}" y="${g.u.y}" width="${g.u.w}" height="${g.u.h}" rx="10" fill="${KOL.wyn}" fill-opacity="0.55" mask="url(#m${id}${key})"/>`;
+    for (const c of g.c)
+      if (key.includes(c.n)) r = `<g clip-path="url(#k${id}${c.n})">${r}</g>`;
+    fill += r;
+  }
+  const kola = g.c
+    .map(
+      (c) =>
+        `<circle cx="${c.x}" cy="${c.y}" r="${c.r}" fill="${KOL[c.n]}" fill-opacity="0.07" stroke="${KOL[c.n]}" stroke-width="${o.mini ? 5 : 3}"/>`,
+    )
+    .join("");
+  let napisy = "";
+  for (const c of g.c) {
+    const [lx, ly] = g.lab[c.n];
+    napisy += `<text x="${lx}" y="${ly}" fill="${KOL[c.n]}" font-size="${o.mini ? 46 : 19}" font-weight="800" text-anchor="middle" dominant-baseline="middle">${esc(nazwy[c.n] || c.n)}</text>`;
+  }
+  if (!o.mini) {
+    const uTxt = o.U || "U";
+    napisy += `<text x="${g.w / 2}" y="${g.u.y + 17}" fill="${KOL.mut}" font-size="14" font-weight="700" text-anchor="middle">${esc(uTxt)}</text>`;
+    const skip = [...Object.values(g.lab)];
+    for (let dx = -uTxt.length * 4.3; dx <= uTxt.length * 4.3; dx += 10) skip.push([g.w / 2 + dx, g.u.y + 14]);
+    for (const it of rozmiesc(g, el, skip)) {
+      const fs = o.fs || (o.duze ? 24 : 16);
+      napisy += `<text x="${it.x}" y="${it.y}" fill="${KOL.tx}" font-size="${fs}" font-weight="700" text-anchor="middle" dominant-baseline="middle">${esc(it.t)}</text>`;
+    }
+  }
+  const styl = o.mini ? ` style="width:${o.mini}px"` : "";
+  return `<svg class="rys${o.mini ? " mini" : ""}" viewBox="0 0 ${g.w} ${g.h}"${styl} role="img"><defs>${defs}</defs><rect x="${g.u.x}" y="${g.u.y}" width="${g.u.w}" height="${g.u.h}" rx="10" fill="${KOL.tlo}" stroke="${KOL.linia}" stroke-width="2"/>${fill}${kola}${napisy}</svg>`;
+}
+
+/* liczba do napisu: polski minus i przecinek */
+function fmt(v) {
+  if (v === Infinity) return "∞";
+  if (v === -Infinity) return "−∞";
+  const s = Number.isInteger(v)
+    ? String(v)
+    : String(Math.round(v * 100) / 100).replace(".", ",");
+  return s.replace("-", "−");
+}
+
+/* oś liczbowa. o.od, o.do: zakres; o.co: odstęp kresek; o.etyk: "all" albo lista wartości / {v,t};
+   o.pas: [{a, b, la, lb ("o" puste, "c" pełne), k: kolor, y: poziom nad osią, t: napis, tx: miejsce napisu na osi (opcja)}]; o.pkt: [{x, t, k, typ}];
+   o.kropki: liczby całkowite zaznaczone kropkami; o.luk: [{a, b, t}] strzałki nad osią */
+function os(o) {
+  const W = 340,
+    L = 18,
+    R = W - 24;
+  const poz = Math.max(0, ...(o.pas || []).map((p) => p.y || 0), o.luk ? 2 : 0);
+  const gora =
+    (o.pkt && o.pkt.some((p) => p.t) ? 22 : 8) +
+    (o.kropki ? 18 : 0) +
+    (o.pkt && o.pkt.some((p) => p.wyzej) ? 16 : 0);
+  const H = gora + 30 + poz * 28 + 22;
+  const yA = H - 24;
+  const lo = o.od,
+    hi = o.do,
+    co = o.co || 1;
+  const X = (v) =>
+    v === -Infinity
+      ? L - 6
+      : v === Infinity
+        ? R + 8
+        : L + ((v - lo) / (hi - lo)) * (R - L);
+  let s = "";
+  s += `<line x1="${L - 10}" y1="${yA}" x2="${R + 12}" y2="${yA}" stroke="${KOL.mut}" stroke-width="2"/>`;
+  s += `<polygon points="${R + 18},${yA} ${R + 8},${yA - 5} ${R + 8},${yA + 5}" fill="${KOL.mut}"/>`;
+  const etyk = o.etyk || "all";
+  for (let v = lo; v <= hi + 1e-9; v += co) {
+    const vv = Math.round(v * 1000) / 1000;
+    s += `<line x1="${X(vv)}" y1="${yA - 5}" x2="${X(vv)}" y2="${yA + 5}" stroke="${KOL.mut}" stroke-width="1.5"/>`;
+    if (etyk === "all")
+      s += `<text x="${X(vv)}" y="${yA + 19}" fill="${KOL.mut}" font-size="12.5" text-anchor="middle">${fmt(vv)}</text>`;
+  }
+  if (etyk !== "all")
+    for (const e of etyk) {
+      const v = typeof e === "object" ? e.v : e,
+        t = typeof e === "object" ? e.t : fmt(e);
+      s += `<line x1="${X(v)}" y1="${yA - 6}" x2="${X(v)}" y2="${yA + 6}" stroke="${KOL.tx}" stroke-width="2"/>`;
+      s += `<text x="${X(v)}" y="${yA + 19}" fill="${KOL.tx}" font-size="13" font-weight="700" text-anchor="middle">${esc(t)}</text>`;
+    }
+  for (const p of o.pas || []) {
+    const y = yA - (p.y || 0) * 28,
+      k = p.k || KOL.wyn;
+    const x1 = X(p.a),
+      x2 = X(p.b);
+    s += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="${k}" stroke-width="6" stroke-linecap="butt"/>`;
+    if (p.b === Infinity)
+      s += `<polygon points="${R + 20},${y} ${R + 6},${y - 7} ${R + 6},${y + 7}" fill="${k}"/>`;
+    if (p.a === -Infinity)
+      s += `<polygon points="${L - 16},${y} ${L - 2},${y - 7} ${L - 2},${y + 7}" fill="${k}"/>`;
+    for (const [v, typ] of [
+      [p.a, p.la],
+      [p.b, p.lb],
+    ]) {
+      if (!isFinite(v)) continue;
+      if (p.y)
+        s += `<line x1="${X(v)}" y1="${y}" x2="${X(v)}" y2="${yA}" stroke="${k}" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      s +=
+        typ === "c"
+          ? `<circle cx="${X(v)}" cy="${y}" r="6.5" fill="${k}"/>`
+          : `<circle cx="${X(v)}" cy="${y}" r="6" fill="${KOL.tlo}" stroke="${k}" stroke-width="3"/>`;
+    }
+    if (p.t) {
+      const xm = p.tx !== undefined ? X(p.tx) :
+        isFinite(p.a) && isFinite(p.b)
+          ? (x1 + x2) / 2
+          : isFinite(p.a)
+            ? Math.min(x1 + 44, R - 14)
+            : Math.max(x2 - 44, L + 14);
+      s += `<text x="${xm}" y="${y - 10}" fill="${k}" font-size="13" font-weight="700" text-anchor="middle">${esc(p.t)}</text>`;
+    }
+  }
+  for (const l of o.luk || []) {
+    const x1 = X(l.a),
+      x2 = X(l.b),
+      y = yA - 40;
+    s += `<path d="M${x1},${yA - 8} Q${(x1 + x2) / 2},${y - 10} ${x2},${yA - 8}" fill="none" stroke="${KOL.C}" stroke-width="2.5"/>`;
+    s += `<circle cx="${x2}" cy="${yA - 8}" r="3.5" fill="${KOL.C}"/>`;
+    s += `<text x="${(x1 + x2) / 2}" y="${y - 2}" fill="${KOL.C}" font-size="13" font-weight="700" text-anchor="middle">${esc(l.t)}</text>`;
+  }
+  for (const v of o.kropki || []) {
+    s += `<circle cx="${X(v)}" cy="${yA}" r="5" fill="${KOL.wyn}"/>`;
+    s += `<text x="${X(v)}" y="${yA - 12}" fill="${KOL.wyn}" font-size="12.5" font-weight="700" text-anchor="middle">${fmt(v)}</text>`;
+  }
+  for (const p of o.pkt || []) {
+    const k = p.k || KOL.B;
+    s +=
+      p.typ === "o"
+        ? `<circle cx="${X(p.x)}" cy="${yA}" r="5.5" fill="${KOL.tlo}" stroke="${k}" stroke-width="2.5"/>`
+        : `<circle cx="${X(p.x)}" cy="${yA}" r="5.5" fill="${k}"/>`;
+    if (p.t)
+      s += `<text x="${X(p.x)}" y="${yA - 13 - (p.wyzej ? 16 : 0)}" fill="${k}" font-size="13.5" font-weight="700" text-anchor="middle">${esc(p.t)}</text>`;
+  }
+  const styl = o.mini ? ` style="width:${o.mini}px"` : "";
+  return `<svg class="rys${o.mini ? " mini" : ""}" viewBox="0 0 ${W} ${H}"${styl} role="img">${s}</svg>`;
+}
+
+/* zbiory w zbiorach (np. ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ): warstwy od zewnętrznej, każda z napisem i przykładami */
+function zagn(warstwy) {
+  const W = 340,
+    pas = 32,
+    bok = 14,
+    n = warstwy.length;
+  const H = 60 + (n - 1) * (pas + 8);
+  let s = "";
+  warstwy.forEach((w, i) => {
+    const x = 8 + i * bok,
+      y = 8 + i * pas,
+      wd = W - 16 - 2 * i * bok,
+      h = H - 16 - i * (pas + 8);
+    const k = w.k || KOL.A;
+    s += `<rect x="${x}" y="${y}" width="${wd}" height="${h}" rx="12" fill="${k}" fill-opacity="0.08" stroke="${k}" stroke-width="2.5"/>`;
+    s += `<text x="${x + 12}" y="${y + 21}" fill="${k}" font-size="17" font-weight="800">${esc(w.t)}</text>`;
+    if (w.ex)
+      s += `<text x="${x + 12 + (w.dl || 40)}" y="${y + 21}" fill="${KOL.tx}" font-size="14.5">${esc(w.ex)}</text>`;
+  });
+  return `<svg class="rys" viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;
+}
+
+/* worek: zbiór jako owal z elementami w środku i opcjonalnie rzeczami obok (poza zbiorem) */
+function worek(o) {
+  const chips = (o.el || [])
+    .map((e) => `<span class="chip">${e}</span>`)
+    .join("");
+  const poza = o.poza
+    ? `<div class="poza">${o.poza.map((e) => `<span class="chip ${e.zle ? "zle" : ""}">${e.t || e}</span>`).join("")}</div>`
+    : "";
+  const pusty = !o.el || !o.el.length ? `<span class="pusto">pusto</span>` : "";
+  return `<div class="worek-wrap"><div class="worek" style="--k:${o.k || KOL.A}"><span class="wn">${o.n}</span>${chips}${pusty}</div>${poza}</div>${o.pod ? `<div class="pod">${o.pod}</div>` : ""}`;
+}
+
+/* bramka warunku: skąd bierzemy liczby, warunek i liczby sprawdzane po kolei (ok: true / false / undefined = jeszcze nie) */
+function bramka(o) {
+  const l = o.l
+    .map(
+      (c) =>
+        `<span class="bk ${c.ok === true ? "ok" : c.ok === false ? "zle" : ""}"><b>${c.v}</b><small>${c.o || "&nbsp;"}</small><i>${c.ok === true ? "✓" : c.ok === false ? "✗" : "?"}</i></span>`,
+    )
+    .join("");
+  return `<div class="bramka"><div class="bh"><span>Skąd biorę: <b>${o.pula}</b></span><span>Warunek: <b>${o.war}</b></span></div><div class="bl">${l}</div>${o.wyn ? `<div class="bw">${o.wyn}</div>` : ""}</div>`;
+}
+
+/* pary / podzbiory w rzędach; nowe = podświetlone */
+function pary(rzedy) {
+  return `<div class="pary">${rzedy
+    .map(
+      (r) =>
+        `<div class="pr"><span class="pl">${r.l}</span>${r.p.map((p) => `<span class="pp ${r.nowe ? "nowe" : ""}">${p}</span>`).join("")}</div>`,
+    )
+    .join("")}</div>`;
+}
+
+/* tabela z nagłówkiem */
+function tab(nag, wiersze) {
+  return `<table class="tb"><tr>${nag.map((h) => `<th>${h}</th>`).join("")}</tr>${wiersze
+    .map((w) => `<tr>${w.map((c) => `<td>${c}</td>`).join("")}</tr>`)
+    .join("")}</table>`;
+}
+
+/* karta z napisem; k = kolor ramki */
+const karta = (html, k) =>
+  `<div class="karta" style="--k:${k || KOL.A}">${html}</div>`;
+/* wzór w dużej czcionce na środku rysunku */
+const wzor = (html, k) =>
+  `<div class="wzor" style="color:${k || KOL.tx}">${html}</div>`;
+
+</script>
+    <script>
+      /* ---------- rysunki z atrybutów data-os i data-venn ---------- */
+      function J(s) {
+        return JSON.parse(s, (k, v) =>
+          v === "inf"
+            ? Infinity
+            : v === "-inf"
+              ? -Infinity
+              : typeof v === "string" && v.startsWith("#K")
+                ? KOL[v.slice(2)]
+                : v,
+        );
+      }
+      function rysuj(root) {
+        root
+          .querySelectorAll("[data-os]")
+          .forEach((el) => (el.innerHTML = os(J(el.dataset.os))));
+        root
+          .querySelectorAll("[data-venn]")
+          .forEach((el) => (el.innerHTML = venn(J(el.dataset.venn))));
+        root
+          .querySelectorAll("[data-zagn]")
+          .forEach((el) => (el.innerHTML = zagn(J(el.dataset.zagn))));
+        root
+          .querySelectorAll("[data-pasek]")
+          .forEach((el) => (el.innerHTML = pasek(J(el.dataset.pasek))));
+      }
+
+      /* schemat budżetu do zadań z treścią: stały wydatek, potem kawałki po tej samej cenie, bez wyniku */
+      function pasek(o) {
+        const W = 340,
+          L = 10,
+          R = 330,
+          y = 30,
+          h = 36,
+          sk = (R - L) / o.cal;
+        let g = `<text x="${(L + R) / 2}" y="18" fill="${KOL.mut}" font-size="13" font-weight="700" text-anchor="middle">${esc(o.calT)}</text>`;
+        g += `<rect x="${L}" y="${y}" width="${R - L}" height="${h}" rx="6" fill="none" stroke="${KOL.mut}" stroke-width="2"/>`;
+        const ws = o.stale.w * sk;
+        g += `<rect x="${L}" y="${y}" width="${ws}" height="${h}" rx="6" fill="${KOL.A}" fill-opacity="0.3" stroke="${KOL.A}" stroke-width="2"/>`;
+        g += `<text x="${L + ws / 2}" y="${y + h / 2 + 5}" fill="${KOL.tx}" font-size="13" font-weight="700" text-anchor="middle">${esc(o.stale.t)}</text>`;
+        const wc = Math.max(o.cena * sk, 16);
+        let x = L + ws;
+        for (let i = 0; i < 4; i++) {
+          g += `<rect x="${x + 1.5}" y="${y + 4}" width="${wc - 3}" height="${h - 8}" rx="3" fill="${KOL.B}" fill-opacity="0.45" stroke="${KOL.B}" stroke-width="1.5"/>`;
+          x += wc;
+        }
+        g += `<text x="${x + 8}" y="${y + h / 2 + 7}" fill="${KOL.B}" font-size="22" font-weight="800">…</text>`;
+        g += `<path d="M${L + ws},${y + h + 8} v6 H${R} v-6" fill="none" stroke="${KOL.B}" stroke-width="2"/>`;
+        g += `<text x="${(L + ws + R) / 2}" y="${y + h + 32}" fill="${KOL.B}" font-size="13" font-weight="700" text-anchor="middle">${esc(o.cenaT)}</text>`;
+        return `<svg class="rys" viewBox="0 0 ${W} ${y + h + 42}" role="img">${g}</svg>`;
+      }
+
+      /* ---------- zakładki ---------- */
+      const tabs = document.querySelectorAll("#tabs button");
+      tabs.forEach((b) => {
+        b.onclick = () => {
+          tabs.forEach((x) => x.classList.toggle("on", x === b));
+          document
+            .querySelectorAll(".tab")
+            .forEach((t) => t.classList.toggle("on", t.id === b.dataset.t));
+          window.scrollTo(0, 0);
+          history.replaceState(null, "", "#" + b.dataset.t);
+        };
+      });
+
+      /* ---------- test ---------- */
+      const TEST = [
+        {
+          nr: 1,
+          pkt: 2,
+          t: "$A = \\{-2, 0, 1, 3, 5\\}$. Prawda czy fałsz? Napisz P albo F.",
+          pola: [
+            { l: "a)", t: "$-2 \\notin A$" },
+            { l: "b)", t: "$\\{-2, 4\\} \\subset A$" },
+          ],
+        },
+        {
+          nr: 2,
+          pkt: 2,
+          t: "Wypisz elementy zbioru.",
+          pola: [
+            { l: "a)", t: "$\\{x \\in \\mathbb{Z} : -3 \\lt x \\le 1\\}$" },
+            { l: "b)", t: "$\\{n \\in \\mathbb{N} : 2n \\lt 7\\}$" },
+          ],
+        },
+        {
+          nr: 3,
+          pkt: 4,
+          t: "$A = \\{1, 2, 3, 4, 5, 6\\}$, $B = \\{2, 4, 6, 8\\}$. Wyznacz:",
+          pola: [
+            { l: "a)", t: "$A \\cap B$" },
+            { l: "b)", t: "$A \\cup B$" },
+            { l: "c)", t: "$A \\setminus B$" },
+            { l: "d)", t: "$B \\setminus A$" },
+          ],
+        },
+        {
+          nr: 4,
+          pkt: 2,
+          schemat: {
+            venn: '{"el":{"A":["20 − 9"],"AB":["9"],"B":["18 − 9"],"0":["?"]},"pok":["0"],"nazwy":{"A":"M","B":"H"},"U":"35 graczy"}',
+          },
+          t: "Na serwerze gry jest 35 graczy. 20 ma motocykl, 18 ma helikopter, a 9 ma jedno i drugie. Ilu graczy nie ma ani motocykla, ani helikoptera?",
+          pola: [{ l: "" }],
+        },
+        {
+          nr: 5,
+          pkt: 3,
+          t: "Zapisz jako przedział.",
+          pola: [
+            { l: "a)", t: "$-4 \\lt x \\le 1$" },
+            { l: "b)", t: "$x \\ge -2$" },
+            { l: "c)", t: "$x \\lt 7$" },
+          ],
+        },
+        {
+          nr: 6,
+          pkt: 2,
+          t: "Zapisz przedział zaznaczony na osi.",
+          pola: [
+            {
+              l: "a)",
+              rys: '{"od":-5,"do":4,"pas":[{"a":-3,"b":2,"la":"c","lb":"o","k":"#Kwyn","y":1}]}',
+            },
+            {
+              l: "b)",
+              rys: '{"od":0,"do":8,"pas":[{"a":4,"b":"inf","la":"o","k":"#Kwyn","y":1}]}',
+            },
+          ],
+        },
+        {
+          nr: 7,
+          pkt: 2,
+          t: "Przedział $(-3; 4]$ i przedział $(-2{,}5; 6)$.",
+          pola: [
+            { l: "a)", t: "Ile liczb całkowitych należy do $(-3; 4]$?" },
+            {
+              l: "b)",
+              t: "Jaka jest najmniejsza liczba całkowita w $(-2{,}5; 6)$?",
+            },
+          ],
+        },
+        {
+          nr: 8,
+          pkt: 4,
+          t: "$A = [-1; 4)$, $B = (2; 6]$. Wyznacz:",
+          pola: [
+            { l: "a)", t: "$A \\cap B$" },
+            { l: "b)", t: "$A \\cup B$" },
+            { l: "c)", t: "$A \\setminus B$" },
+            { l: "d)", t: "$B \\setminus A$" },
+          ],
+        },
+        {
+          nr: 9,
+          pkt: 2,
+          t: "$A = (-\\infty; -2)$, $B = [-2; \\infty)$. Wyznacz:",
+          pola: [
+            { l: "a)", t: "$A \\cap B$" },
+            { l: "b)", t: "$A \\cup B$" },
+          ],
+        },
+        {
+          nr: 10,
+          pkt: 2,
+          t: "$A = (-2; 5]$.",
+          pola: [
+            {
+              l: "a)",
+              t: "Zapisz dopełnienie $A'$ (wszystkie liczby rzeczywiste poza A).",
+            },
+            { l: "b)", t: "Wypisz elementy zbioru $\\mathbb{N} \\cap A$." },
+          ],
+        },
+        {
+          nr: 11,
+          pkt: 1,
+          t: "Czy liczba −2 jest rozwiązaniem nierówności $3x + 5 \\ge -1$? Odpowiedz tak albo nie i wpisz, ile wychodzi lewa strona.",
+          pola: [{ l: "" }],
+        },
+        {
+          nr: 12,
+          pkt: 5,
+          t: "Rozwiąż nierówność. Wynik zapisz jako przedział.",
+          pola: [
+            { l: "a)", t: "$4x - 3 \\gt 9$" },
+            { l: "b)", t: "$5 - 2x \\ge 11$" },
+            { l: "c)", t: "$2(x + 3) \\lt 5x - 9$" },
+          ],
+        },
+        {
+          nr: 13,
+          pkt: 2,
+          t: "Rozwiąż nierówność $\\frac{x}{3} - 1 \\le \\frac{x}{4}$. Wynik zapisz jako przedział.",
+          pola: [{ l: "" }],
+        },
+        {
+          nr: 14,
+          pkt: 2,
+          t: "Rozwiąż nierówność. Gdy nie ma rozwiązań, wpisz $\\varnothing$. Gdy każda liczba jest rozwiązaniem, wpisz $\\mathbb{R}$.",
+          pola: [
+            { l: "a)", t: "$3x - 1 \\gt 3x + 2$" },
+            { l: "b)", t: "$2(x - 1) \\le 2x + 1$" },
+          ],
+        },
+        {
+          nr: 15,
+          pkt: 2,
+          t: "Ile liczb naturalnych spełnia nierówność $2x - 5 \\lt 4$? Wypisz je.",
+          pola: [{ l: "" }],
+        },
+        {
+          nr: 16,
+          pkt: 3,
+          schemat: {
+            pasek:
+              '{"cal":5200,"calT":"budżet 5200: wydatek nie może go przekroczyć","stale":{"w":1400,"t":"garaż 1400"},"cena":300,"cenaT":"ulepszenia po 300: ile się zmieści?"}',
+          },
+          t: "Masz w grze 5200 dolarów. Kupujesz garaż za 1400 dolarów i ulepszenia po 300 dolarów za sztukę. Ile najwięcej ulepszeń możesz kupić? Zapisz nierówność, rozwiąż ją i odpowiedz.",
+          pola: [
+            { l: "nierówność:" },
+            { l: "rozwiązanie:" },
+            { l: "odpowiedź:" },
+          ],
+        },
+        {
+          nr: 17,
+          pkt: 3,
+          t: "Na piątkę. Podaj przedział liczb, które spełniają obie nierówności naraz: $3x - 1 \\gt -7$ i $4 - x \\ge 1$.",
+          pola: [{ l: "" }],
+        },
+        {
+          nr: 18,
+          pkt: 2,
+          t: "Wypisz wszystkie podzbiory zbioru $\\{a, b, c\\}$. Ile ich jest?",
+          pola: [{ l: "podzbiory:" }, { l: "ile:" }],
+        },
+      ];
+      const KLAW = [
+        "[",
+        "]",
+        "(",
+        ")",
+        ";",
+        "∞",
+        "−",
+        "{",
+        "}",
+        ",",
+        "∅",
+        "ℝ",
+        "∪",
+        "∩",
+        "≤",
+        "≥",
+        "<",
+        ">",
+      ];
+      const PAM = "powtorka-kartkowka-v1:";
+      const pam = {
+        get: (k) => {
+          try {
+            return localStorage.getItem(PAM + k);
+          } catch (e) {
+            return null;
+          }
+        },
+        set: (k, v) => {
+          try {
+            localStorage.setItem(PAM + k, v);
+          } catch (e) {}
+        },
+      };
+
+      function budujTest() {
+        const box = document.getElementById("test-zad");
+        box.innerHTML = TEST.map(
+          (z) =>
+            `<div class="q">${
+              z.schemat
+                ? Object.entries(z.schemat)
+                    .map(
+                      ([typ, d]) =>
+                        `<div class="rysb" data-${typ}='${d}'></div>`,
+                    )
+                    .join("")
+                : ""
+            }<div class="t"><span class="qn">${z.nr}</span>${z.t} <span class="pkt">(${z.pkt} pkt)</span></div>${z.pola
+              .map(
+                (p, i) =>
+                  `<div class="pole">${p.l ? `<span class="pl2">${p.l}</span>` : ""}<div style="flex:1;min-width:0">${p.t ? `<div class="pt">${p.t}</div>` : ""}${p.rys ? `<div class="rysb" data-os='${p.rys}'></div>` : ""}<textarea data-k="${z.nr}-${i}" rows="1" aria-label="Zadanie ${z.nr} ${p.l}"></textarea><div class="kb">${KLAW.map((k) => `<button type="button">${k}</button>`).join("")}</div></div></div>`,
+              )
+              .join("")}</div>`,
+        ).join("");
+        rysuj(box);
+        box.querySelectorAll("textarea[data-k]").forEach((t) => {
+          const kb = t.parentElement.querySelector(".kb");
+          t.addEventListener("focus", () => {
+            box
+              .querySelectorAll(".kb.on")
+              .forEach((k) => k.classList.remove("on"));
+            kb.classList.add("on");
+          });
+          kb.querySelectorAll("button").forEach((b) => {
+            b.addEventListener("pointerdown", (e) => e.preventDefault());
+            b.onclick = () => {
+              const p0 = t.selectionStart ?? t.value.length,
+                p1 = t.selectionEnd ?? t.value.length;
+              t.setRangeText(b.textContent, p0, p1, "end");
+              t.focus();
+              pam.set(t.dataset.k, t.value);
+            };
+          });
+          t.value = pam.get(t.dataset.k) || "";
+          t.addEventListener("input", () => pam.set(t.dataset.k, t.value));
+        });
+      }
+
+      function tekstOdpowiedzi() {
+        let txt =
+          "Test: zbiory, przedziały, nierówności (powtórka na kartkówkę)\n";
+        TEST.forEach((z) =>
+          z.pola.forEach((p, i) => {
+            const v = document
+              .querySelector(`textarea[data-k="${z.nr}-${i}"]`)
+              .value.trim();
+            txt += `${z.nr}. ${p.l ? p.l + " " : ""}${v || "(puste)"}\n`;
+          }),
+        );
+        return txt;
+      }
+      document.getElementById("wyslij").onclick = async () => {
+        const txt = tekstOdpowiedzi();
+        const pole = document.getElementById("test-tekst"),
+          kom = document.getElementById("test-kom");
+        pole.value = txt;
+        pole.style.display = "block";
+        try {
+          if (navigator.share) {
+            await navigator.share({ text: txt });
+            kom.textContent = "Wysłane.";
+            return;
+          }
+        } catch (e) {}
+        try {
+          await navigator.clipboard.writeText(txt);
+          kom.textContent = "Skopiowane. Wklej tacie w wiadomości.";
+        } catch (e) {
+          kom.textContent = "Zaznacz tekst poniżej i skopiuj go tacie.";
+        }
+      };
+
+      /* ---------- start ---------- */
+      budujTest();
+      rysuj(document.getElementById("pow"));
+      const h = location.hash.slice(1);
+      if (["sci", "test"].includes(h))
+        document.querySelector(`#tabs button[data-t="${h}"]`).click();
+      (function czekaj() {
+        if (window.renderMathInElement)
+          renderMathInElement(document.body, {
+            delimiters: [{ left: "$", right: "$", display: false }],
+            ignoredTags: ["script", "noscript", "style", "textarea"],
+          });
+        else return setTimeout(czekaj, 50);
+        /* kropka albo nawias tuż po wzorze nie spada sam do nowej linii */
+        document.querySelectorAll(".katex").forEach((k) => {
+          const n = k.nextSibling;
+          if (!n || n.nodeType !== 3 || !/^[.,;:)!?]/.test(n.textContent)) return;
+          const zn = n.textContent[0];
+          n.textContent = n.textContent.slice(1);
+          const w = document.createElement("span");
+          w.style.whiteSpace = "nowrap";
+          k.replaceWith(w);
+          w.append(k, zn);
+        });
+      })();
+    </script>
+  </body>
+</html>
